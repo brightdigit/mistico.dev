@@ -20,3 +20,9 @@ open http://localhost:8000/designs/
 ```
 
 Each design swaps light/dark screenshots with `prefers-color-scheme`. The TestFlight link (`testflight.apple.com/join/MISTICO0`) is a dummy; replace it with the real public link. Pricing copy follows `research/monetization.md` (Free, Pro $39.99 one-time with a 14-day trial, Business per seat after launch).
+
+## Next steps
+
+- Pick one design direction and build it as the real site.
+- Give the "CloudKit Console alternative" comparison its own page at `/cloudkit-console-alternative` (better for search than a section) and link it from the home page.
+- Before launch, check the Console column of the comparison table against the live CloudKit Console, and swap the dummy TestFlight link for the real one.
