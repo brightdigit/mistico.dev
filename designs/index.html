@@ -1,0 +1,30 @@
+<title>Mistico Site Directions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: a plain review sheet listing four design directions with thumbnails. */
+:root { --bg: #f6f6fa; --surface: #fff; --ink: #18171f; --muted: #5e5c6e; --line: #e2e1ea; --accent: #5b4bdb; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #131218; --surface: #1c1b24; --ink: #f0eff6; --muted: #a2a0b2; --line: #2d2b38; --accent: #8a7cf5; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #131218; --surface: #1c1b24; --ink: #f0eff6; --muted: #a2a0b2; --line: #2d2b38; --accent: #8a7cf5; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 400 1rem/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); padding-block: 48px; }
+h1 { margin: 0; font-size: 2rem; letter-spacing: -.02em; }
+.intro { color: var(--muted); margin-top: 8px; max-width: 40em; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 32px; }
+a.card { display: grid; gap: 10px; text-decoration: none; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+a.card:hover, a.card:focus-visible { border-color: var(--accent); outline: none; }
+a.card img { display: block; width: 100%; height: auto; border-radius: 8px; }
+a.card b { font-size: 1.1rem; }
+a.card span { color: var(--muted); font-size: .95rem; }
+@media (max-width: 760px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<div class="wrap">
+  <h1>Mistico site directions</h1>
+  <p class="intro">Four landing-page directions for mistico.dev, built on the app screenshots. Pain-point copy comes from research/cloudkit-pain-points.md. Pricing and release copy are placeholders.</p>
+  <div class="grid">
+    <a class="card" href="01-native-mac/index.html"><img src="../assets/screenshots/web/02-main-light.jpg" alt=""><b>Native Mac</b><span>Apple-style product page. Big screenshots, quiet type, the app's violet as the only accent.</span></a>
+    <a class="card" href="02-developer-console/index.html"><img src="../assets/screenshots/web/07-review-diff-dark.jpg" alt=""><b>Diff</b><span>Dark-first and monospace. The page reads like a reviewed changeset, with red and green carrying meaning.</span></a>
+    <a class="card" href="03-blueprint/index.html"><img src="../assets/screenshots/web/05-structure-light.jpg" alt=""><b>Blueprint</b><span>Drafting paper from the app icon's grid, with dimension-line callouts on the screenshots.</span></a>
+    <a class="card" href="04-safety-first/index.html"><img src="../assets/screenshots/web/08-commit-production-light.jpg" alt=""><b>Production Lock</b><span>A three-act story ending in Production, with a working type-to-confirm demo in the hero.</span></a>
+  </div>
+</div>

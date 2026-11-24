@@ -1,0 +1,222 @@
+<title>Mistico · Production Lock</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Public+Sans:wght@400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a story told in three acts (Development → Review → Production). The red dashed "unlocked" rule from the app is the one bold device; a live type-to-confirm demo is the hero. */
+:root {
+  --bg: #fafaf8;
+  --surface: #ffffff;
+  --ink: #18171d;
+  --muted: #5d5b66;
+  --line: #e2e0e6;
+  --accent: #5b4bdb;
+  --danger: #d4352c;
+  --danger-soft: rgba(212, 53, 44, .08);
+  --ok: #1f8a4c;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "Public Sans", -apple-system, "Helvetica Neue", sans-serif;
+  --mono: "Roboto Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #131217; --surface: #1c1b22; --ink: #f2f1f5; --muted: #a8a6b3; --line: #2e2c36;
+  --accent: #8577f2; --danger: #f2615a; --danger-soft: rgba(242, 97, 90, .12); --ok: #5ccf8a;
+  color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #131217; --surface: #1c1b22; --ink: #f2f1f5; --muted: #a8a6b3; --line: #2e2c36;
+  --accent: #8577f2; --danger: #f2615a; --danger-soft: rgba(242, 97, 90, .12); --ok: #5ccf8a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 400 1.05rem/1.6 var(--body); }
+.wrap { max-width: 1140px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.kicker { font: 500 .75rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+.hazard { height: 4px; background: repeating-linear-gradient(90deg, var(--danger) 0 14px, transparent 14px 22px); }
+
+nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 18px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 700 1.15rem var(--display); }
+.brand img { width: 30px; height: 30px; border-radius: 22%; }
+.pill { font: 500 .72rem var(--mono); letter-spacing: .08em; color: var(--danger); border: 1.5px solid var(--danger); border-radius: 999px; padding: 6px 12px; text-decoration: none; }
+
+.hero { padding-block: 56px 72px; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 56px; align-items: center; }
+.hero h1 { font-size: clamp(2.8rem, 6.6vw, 5.4rem); line-height: .94; font-weight: 850; font-stretch: 72%; text-transform: uppercase; letter-spacing: -.01em; }
+.hero h1 .red { color: var(--danger); }
+.hero p { margin-top: 22px; color: var(--muted); font-size: 1.15rem; max-width: 32em; }
+
+.confirm { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; display: grid; gap: 16px; box-shadow: 0 24px 60px -30px rgba(0, 0, 0, .35); }
+.confirm-head { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 14px; align-items: start; }
+.confirm-icon { width: 48px; height: 48px; border-radius: 12px; background: var(--danger-soft); display: grid; place-items: center; }
+.confirm-icon svg { width: 26px; height: 26px; }
+.confirm h2 { font: 700 1.1rem var(--body); }
+.confirm-head p { font-size: .92rem; color: var(--muted); margin-top: 4px; }
+.changes { border: 1px solid var(--line); border-radius: 8px; font: 400 .8rem var(--mono); }
+.changes div { display: flex; gap: 12px; padding: 8px 12px; flex-wrap: wrap; }
+.changes div + div { border-top: 1px solid var(--line); }
+.changes .id { color: var(--muted); }
+.confirm label { font-size: .9rem; }
+.confirm input { width: 100%; padding: 10px 12px; border-radius: 8px; border: 2px solid var(--accent); background: var(--bg); color: var(--ink); font: 400 1rem var(--body); }
+.confirm .fine { font-size: .78rem; color: var(--muted); }
+.confirm-actions { display: flex; justify-content: flex-end; gap: 10px; }
+.confirm button { font: 600 .95rem var(--body); padding: 9px 18px; border-radius: 8px; border: 0; cursor: pointer; }
+#cancel-btn { background: var(--line); color: var(--ink); }
+#commit-btn { background: var(--danger); color: #fff; }
+#commit-btn:disabled { background: var(--line); color: var(--muted); cursor: not-allowed; }
+#commit-result { font: 500 .82rem var(--mono); color: var(--ok); min-height: 1.3em; }
+.demo-tag { font: 500 .68rem var(--mono); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+
+.acts { border-top: 1px solid var(--line); }
+.act { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px; padding-block: 80px; border-bottom: 1px solid var(--line); align-items: start; }
+.act-copy { display: grid; gap: 14px; position: sticky; top: 24px; }
+.act-copy h3 { font-size: clamp(2rem, 4vw, 3rem); line-height: .98; font-weight: 800; font-stretch: 80%; text-transform: uppercase; }
+.act-copy p { color: var(--muted); }
+.act-copy ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: .95rem; }
+.act-copy li { display: flex; gap: 10px; }
+.act-copy li::before { content: "→"; color: var(--accent); font-family: var(--mono); }
+.act.prod .act-copy h3 { color: var(--danger); }
+.act.prod { position: relative; }
+.act.prod::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: repeating-linear-gradient(90deg, var(--danger) 0 14px, transparent 14px 22px); }
+.shot img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+.shot + .shot { margin-top: 20px; }
+
+.why { padding-block: 96px; }
+.why h2 { font-size: clamp(2rem, 4.4vw, 3.4rem); line-height: 1; font-weight: 800; font-stretch: 80%; text-transform: uppercase; max-width: 16ch; }
+.why-grid { margin-top: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: 2px solid var(--ink); }
+.why-item { padding: 24px 24px 24px 0; border-bottom: 1px solid var(--line); display: grid; gap: 8px; align-content: start; }
+.why-item:nth-child(even) { padding-left: 24px; border-left: 1px solid var(--line); }
+.why-item h3 { font: 700 1.15rem var(--body); }
+.why-item p { color: var(--muted); font-size: .97rem; }
+
+.signup { background: var(--ink); color: var(--bg); }
+.signup .wrap { padding-block: 72px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+.signup h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: .98; font-weight: 850; font-stretch: 75%; text-transform: uppercase; }
+.signup form { display: flex; gap: 10px; flex-wrap: wrap; }
+.signup input { flex: 1 1 220px; min-width: 0; padding: 12px 14px; border-radius: 8px; border: 0; background: var(--bg); color: var(--ink); font: 400 1rem var(--body); }
+.signup button { padding: 12px 18px; border-radius: 8px; border: 0; background: var(--accent); color: #fff; font: 600 1rem var(--body); cursor: pointer; }
+#signup-note { width: 100%; font-size: .85rem; opacity: .75; }
+
+footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-block: 24px; font-size: .85rem; color: var(--muted); }
+
+@media (max-width: 860px) {
+  .hero, .act, .signup .wrap, .why-grid { grid-template-columns: minmax(0, 1fr); }
+  .act-copy { position: static; }
+  .why-item, .why-item:nth-child(even) { padding-left: 0; border-left: 0; }
+}
+</style>
+
+<div class="hazard" aria-hidden="true"></div>
+<header class="wrap">
+  <nav>
+    <a class="brand" href="#top"><img src="../../assets/app-icon.png" alt="">Mistico</a>
+    <a class="pill" href="#signup">PRODUCTION · LOCKED</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <div>
+      <span class="kicker">CloudKit database client for macOS</span>
+      <h1 style="margin-top:16px">Edit <span class="red">production</span> without holding your breath.</h1>
+      <p>Mistico keeps Production locked until you mean it, shows you every change before it ships, and refuses to overwrite a record someone else just touched.</p>
+    </div>
+    <form class="confirm" id="confirm-form" aria-label="Try the production commit confirmation">
+      <span class="demo-tag">Try it · interactive demo</span>
+      <div class="confirm-head">
+        <div class="confirm-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--danger)"><circle cx="12" cy="12" r="9" fill="none"></circle><path d="M8 12.5l2.6 2.6L16 9.5" fill="none"></path></svg></div>
+        <div><h2>Commit 2 changes to Production?</h2><p>2 edits to Player in the Public database. These change live data for every user of iCloud.com.example.Tabletop.</p></div>
+      </div>
+      <div class="changes">
+        <div><span class="id">77ED8532-…02</span><span>rating: 1898 → 1750</span></div>
+        <div><span class="id">1624FEEB-…03</span><span>handle: jonas → jonas.w</span></div>
+      </div>
+      <label for="confirm-input">Type <b>Player</b> to commit:</label>
+      <input id="confirm-input" autocomplete="off" placeholder="Record type name" spellcheck="false">
+      <span class="fine">The zone isn't atomic, so each record succeeds or fails on its own.</span>
+      <div class="confirm-actions"><button type="button" id="cancel-btn">Cancel</button><button type="submit" id="commit-btn" disabled>Commit</button></div>
+      <span id="commit-result" aria-live="polite"></span>
+    </form>
+  </section>
+
+  <div class="acts">
+    <section class="wrap act">
+      <div class="act-copy">
+        <span class="kicker">Act one · Development</span>
+        <h3>Work freely.</h3>
+        <p>Connections are grouped by app and badged by environment. Query, filter, and edit test data in a grid that behaves like a Mac app.</p>
+        <ul><li>Public, Private, and Shared databases</li><li>Query conditions and saved queries</li><li>Inspector with asset drop targets</li></ul>
+      </div>
+      <div>
+        <div class="shot"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/screenshots/web/01-connections-dark.jpg"><img src="../../assets/screenshots/web/01-connections-light.jpg" alt="Connections grouped by app with Development and Production badges." loading="lazy" width="1600" height="1000"></picture></div>
+        <div class="shot"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/screenshots/web/02-main-dark.jpg"><img src="../../assets/screenshots/web/02-main-light.jpg" alt="Editing Player records in Development." loading="lazy" width="1600" height="1000"></picture></div>
+      </div>
+    </section>
+    <section class="wrap act">
+      <div class="act-copy">
+        <span class="kicker">Act two · Review</span>
+        <h3>Read the diff.</h3>
+        <p>Every edit and delete is staged. Review Diff lists old and new values side by side, and you can revert any one change.</p>
+        <ul><li>One modifyRecords request per commit</li><li>Original recordChangeTag on every record</li><li>Conflicts come back as conflicts</li></ul>
+      </div>
+      <div class="shot"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/screenshots/web/07-review-diff-dark.jpg"><img src="../../assets/screenshots/web/07-review-diff-light.jpg" alt="The Review Changes sheet." loading="lazy" width="1600" height="1000"></picture></div>
+    </section>
+    <section class="wrap act prod">
+      <div class="act-copy">
+        <span class="kicker">Act three · Production</span>
+        <h3>Unlock on purpose.</h3>
+        <p>Production connections open read-only. When you unlock, a red band runs across the window so you never forget where you are.</p>
+        <ul><li>Server-to-server key, public database only</li><li>Type the record type to confirm</li><li>Exact list of records that will change</li></ul>
+      </div>
+      <div class="shot"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/screenshots/web/08-commit-production-dark.jpg"><img src="../../assets/screenshots/web/08-commit-production-light.jpg" alt="Production unlocked with a commit confirmation." loading="lazy" width="1600" height="1000"></picture></div>
+    </section>
+  </div>
+
+  <section class="wrap why">
+    <span class="kicker">What developers tell us</span>
+    <h2 style="margin-top:14px">The console makes mistakes easy.</h2>
+    <div class="why-grid">
+      <div class="why-item"><h3>Environments look identical</h3><p>The Console shows both environments in one UI. Schema drift between them is the most common way shipped apps break.</p></div>
+      <div class="why-item"><h3>No preview, no undo</h3><p>Saves go straight to iCloud. There is no backup, no history, and no supported way to recover deleted records.</p></div>
+      <div class="why-item"><h3>Schema is a one-way door</h3><p>Apple's docs: "you can't delete record types or fields that are already in production."</p></div>
+      <div class="why-item"><h3>Indexes surprise you</h3><p>Records aren't listable until <code>recordName</code> is Queryable, and index errors can name the wrong field.</p></div>
+    </div>
+  </section>
+
+  <section class="signup" id="signup">
+    <div class="wrap">
+      <h2>Ship CloudKit changes with a second look.</h2>
+      <form id="signup-form">
+        <label for="signup-email" style="position:absolute;left:-9999px">Email</label>
+        <input id="signup-email" type="email" required placeholder="you@example.com" autocomplete="email">
+        <button type="submit">Notify me at launch</button>
+        <p id="signup-note" aria-live="polite">Mistico for macOS. Pricing announced at launch.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>Mistico by BrightDigit</span><span>CloudKit is a trademark of Apple Inc.</span></div></footer>
+
+<script>
+(function () {
+  var input = document.getElementById('confirm-input');
+  var btn = document.getElementById('commit-btn');
+  var out = document.getElementById('commit-result');
+  input.addEventListener('input', function () { btn.disabled = input.value !== 'Player'; out.textContent = ''; });
+  document.getElementById('cancel-btn').addEventListener('click', function () { input.value = ''; btn.disabled = true; out.textContent = 'Cancelled. Nothing changed.'; });
+  document.getElementById('confirm-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (input.value !== 'Player') return;
+    out.textContent = '✓ 2 records saved (demo). Change tags matched, no conflicts.';
+    input.value = ''; btn.disabled = true;
+  });
+  document.getElementById('signup-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('signup-note').textContent = 'Thanks. This is a design mockup, so nothing was sent.';
+  });
+})();
+</script>

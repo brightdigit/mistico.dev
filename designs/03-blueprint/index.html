@@ -1,0 +1,214 @@
+<title>Mistico · Blueprint</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Martian+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: drafting paper taken from the app icon's blueprint grid. Screenshots are "drawings" with dimension-line callouts; the icon's magenta wrench marks annotations. */
+:root {
+  --paper: #edf3ff;
+  --grid: rgba(40, 96, 220, .10);
+  --grid-major: rgba(40, 96, 220, .18);
+  --ink: #0f2257;
+  --muted: #4b5f93;
+  --line: rgba(15, 34, 87, .18);
+  --blue: #2563eb;
+  --mark: #c026d3;
+  --card: rgba(255, 255, 255, .72);
+  --display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --body: "Instrument Sans", system-ui, -apple-system, sans-serif;
+  --mono: "Martian Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #0b1f4d; --grid: rgba(140, 180, 255, .08); --grid-major: rgba(140, 180, 255, .15);
+  --ink: #e8efff; --muted: #a5b8e6; --line: rgba(200, 220, 255, .2); --blue: #7aa7ff; --mark: #f07bf5; --card: rgba(10, 26, 66, .78);
+  color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --paper: #0b1f4d; --grid: rgba(140, 180, 255, .08); --grid-major: rgba(140, 180, 255, .15);
+  --ink: #e8efff; --muted: #a5b8e6; --line: rgba(200, 220, 255, .2); --blue: #7aa7ff; --mark: #f07bf5; --card: rgba(10, 26, 66, .78);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px), linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  color: var(--ink); font: 400 1.05rem/1.6 var(--body);
+}
+.wrap { max-width: 1160px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+a { color: var(--blue); }
+:focus-visible { outline: 2px dashed var(--mark); outline-offset: 4px; }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.label { font: 400 .7rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 20px; }
+.brand { display: flex; gap: 12px; align-items: center; text-decoration: none; color: var(--ink); font: 800 1.3rem var(--display); }
+.brand img { width: 40px; height: 40px; border-radius: 22%; }
+.sheet { font: 400 .7rem var(--mono); color: var(--muted); text-align: right; border: 1px solid var(--line); padding: 6px 10px; }
+
+.hero { padding-block: 48px 24px; display: grid; gap: 28px; }
+.hero h1 { font-size: clamp(2.8rem, 7.4vw, 6rem); line-height: .95; font-weight: 800; letter-spacing: -.03em; max-width: 12ch; }
+.hero h1 span { color: var(--blue); }
+.hero-sub { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; }
+.hero-sub p { font-size: 1.2rem; color: var(--muted); max-width: 36em; }
+.btn { display: inline-block; font: 500 .85rem var(--mono); text-decoration: none; padding: 14px 20px; background: var(--ink); color: var(--paper); border: 0; cursor: pointer; }
+
+/* Annotated drawing */
+.drawing { position: relative; margin-block: 56px 24px; }
+.drawing img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
+.dim { position: absolute; left: 0; right: 0; top: -30px; display: flex; align-items: center; gap: 10px; font: 400 .68rem var(--mono); color: var(--mark); }
+.dim::before, .dim::after { content: ""; flex: 1; height: 1px; background: var(--mark); }
+.call { position: absolute; display: flex; align-items: center; gap: 8px; font: 500 .7rem var(--mono); color: var(--mark); white-space: nowrap; }
+.call i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--mark); background: var(--paper); font-style: normal; font-size: .68rem; }
+.call span { background: var(--paper); padding: 2px 6px; border: 1px solid var(--mark); }
+.call.c1 { left: 1%; top: 17%; }
+.call.c2 { left: 30%; top: 4.5%; }
+.call.c3 { left: 20%; top: 22%; }
+.call.c4 { right: 2%; top: 13%; }
+.call.c5 { right: 2%; bottom: 4%; }
+.legend { display: none; }
+
+.section { padding-block: 96px 0; }
+.section-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: end; border-bottom: 1px solid var(--line); padding-bottom: 20px; margin-bottom: 40px; }
+.section-head h2 { font-size: clamp(2rem, 4.4vw, 3.4rem); line-height: 1; font-weight: 700; letter-spacing: -.02em; }
+.section-head p { color: var(--muted); }
+
+.specs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.spec { background: var(--card); border: 1px solid var(--line); padding: 24px; display: grid; gap: 10px; align-content: start; backdrop-filter: blur(2px); }
+.spec h3 { font-size: 1.3rem; font-weight: 700; }
+.spec p { color: var(--muted); font-size: .97rem; }
+.spec .tol { font: 400 .72rem var(--mono); color: var(--mark); }
+
+.plates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px; }
+.plate { display: grid; gap: 14px; margin: 0; }
+.plate img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+.plate figcaption { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; }
+.plate figcaption .label { grid-row: span 2; padding-top: 4px; color: var(--mark); }
+.plate figcaption b { font: 700 1.2rem var(--display); }
+.plate figcaption span { color: var(--muted); font-size: .95rem; }
+
+.titleblock { margin-block: 112px 0; border: 2px solid var(--ink); display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.titleblock > div { padding: 28px; display: grid; gap: 14px; align-content: start; }
+.titleblock > div + div { border-left: 2px solid var(--ink); }
+.titleblock h2 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); line-height: 1.02; font-weight: 800; }
+.titleblock dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 16px; margin: 0; font: 400 .78rem var(--mono); }
+.titleblock dt { color: var(--muted); }
+.titleblock dd { margin: 0; }
+form { display: flex; gap: 0; flex-wrap: wrap; }
+form input { flex: 1 1 220px; min-width: 0; padding: 14px; border: 2px solid var(--ink); border-right: 0; background: var(--paper); color: var(--ink); font: 400 .95rem var(--body); }
+#signup-note { width: 100%; font: 400 .72rem var(--mono); color: var(--muted); margin-top: 10px; }
+
+footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-block: 28px 40px; font: 400 .7rem var(--mono); color: var(--muted); }
+
+@media (max-width: 860px) {
+  .call, .dim { display: none; }
+  .legend { display: grid; gap: 6px; font: 400 .75rem var(--mono); color: var(--muted); margin-top: 16px; padding: 0; list-style: none; }
+  .legend li b { color: var(--mark); }
+  .hero-sub, .section-head, .specs, .plates, .titleblock { grid-template-columns: minmax(0, 1fr); }
+  .titleblock > div + div { border-left: 0; border-top: 2px solid var(--ink); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .call { animation: pop .5s ease-out both; }
+  .call.c2 { animation-delay: .1s; } .call.c3 { animation-delay: .2s; } .call.c4 { animation-delay: .3s; } .call.c5 { animation-delay: .4s; }
+  @keyframes pop { from { transform: translateY(6px); } to { transform: none; } }
+}
+</style>
+
+<header class="wrap">
+  <nav>
+    <a class="brand" href="#top"><img src="../../assets/app-icon.png" alt="">Mistico</a>
+    <div class="sheet">SHEET 1 OF 1<br>CLOUDKIT · macOS</div>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <span class="label">Drawing no. M-01 · A database client for CloudKit</span>
+    <h1>See how your <span>CloudKit</span> is built.</h1>
+    <div class="hero-sub">
+      <p>Mistico lays your container out like a plan: record types, fields, indexes, references, and the records themselves. Measure twice in Development, then commit once to Production.</p>
+      <a class="btn" href="#signup">Get notified →</a>
+    </div>
+    <div class="drawing">
+      <div class="dim">2880 px · Player · Development · Public database</div>
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="../../assets/screenshots/web/02-main-dark.jpg">
+        <img src="../../assets/screenshots/web/02-main-light.jpg" alt="Mistico's main window showing Player records with staged edits." width="1600" height="1000">
+      </picture>
+      <div class="call c1" aria-hidden="true"><i>A</i><span>Public · Private · Shared</span></div>
+      <div class="call c2" aria-hidden="true"><i>B</i><span>rating ≥ 1400</span></div>
+      <div class="call c3" aria-hidden="true"><i>C</i><span>Edited row</span></div>
+      <div class="call c4" aria-hidden="true"><i>D</i><span>Inspector · was 1898</span></div>
+      <div class="call c5" aria-hidden="true"><i>E</i><span>3 edits, 1 delete</span></div>
+      <ul class="legend">
+        <li><b>A</b> Switch between Public, Private, and Shared databases</li>
+        <li><b>B</b> Query conditions: rating ≥ 1400</li>
+        <li><b>C</b> Edited rows are marked in the grid</li>
+        <li><b>D</b> The inspector keeps the original value</li>
+        <li><b>E</b> Staged changes wait for your review</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <h2>Tolerances the Console doesn't give you.</h2>
+      <p>Production schema can't be undone, records aren't listable without an index, and the Console has no diff or history. Mistico is built around those limits.</p>
+    </div>
+    <div class="specs">
+      <div class="spec"><span class="label">Spec 1 · Indexes</span><h3>Know before you query</h3><p>The Structure view shows Queryable, Sortable, and Searchable for every field, so a missing index isn't a run-time surprise.</p><span class="tol">± 0 failed queries</span></div>
+      <div class="spec"><span class="label">Spec 2 · Changes</span><h3>Diff before you commit</h3><p>Stage edits across many records, read the before and after, and revert any single change.</p><span class="tol">1 request · n records</span></div>
+      <div class="spec"><span class="label">Spec 3 · Environments</span><h3>Production stays locked</h3><p>Every connection is badged. Production is read-only until you unlock it and confirm by name.</p><span class="tol">type "Player" to commit</span></div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <h2>Plates.</h2>
+      <p>Each view of the container, drawn to scale.</p>
+    </div>
+    <div class="plates">
+      <figure class="plate"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/screenshots/web/01-connections-dark.jpg"><img src="../../assets/screenshots/web/01-connections-light.jpg" alt="The Connections window." loading="lazy" width="1600" height="1000"></picture><figcaption><span class="label">Plate 1</span><b>Connections</b><span>Every container and environment, grouped by app, with credentials kept in your Keychain.</span></figcaption></figure>
+      <figure class="plate"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/screenshots/web/04-query-tab-dark.jpg"><img src="../../assets/screenshots/web/04-query-tab-light.jpg" alt="The query tab." loading="lazy" width="1600" height="1000"></picture><figcaption><span class="label">Plate 2</span><b>Query</b><span>Record type, zone, fields, sort, and limit. Save the ones you reuse.</span></figcaption></figure>
+      <figure class="plate"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/screenshots/web/05-structure-dark.jpg"><img src="../../assets/screenshots/web/05-structure-light.jpg" alt="The Structure view." loading="lazy" width="1600" height="1000"></picture><figcaption><span class="label">Plate 3</span><b>Structure</b><span>Field types, indexes, system fields, and security roles from the live schema.</span></figcaption></figure>
+      <figure class="plate"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/screenshots/web/06-references-dark.jpg"><img src="../../assets/screenshots/web/06-references-light.jpg" alt="The References view." loading="lazy" width="1600" height="1000"></picture><figcaption><span class="label">Plate 4</span><b>References</b><span>What a record points to, and what points back. Missing targets are flagged.</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap" id="signup">
+    <div class="titleblock">
+      <div>
+        <span class="label">Release</span>
+        <h2>Mistico is in final drafting.</h2>
+        <form id="signup-form">
+          <label for="signup-email" class="label" style="position:absolute;left:-9999px">Email</label>
+          <input id="signup-email" type="email" required placeholder="you@example.com" autocomplete="email">
+          <button class="btn" type="submit">Notify me</button>
+          <p id="signup-note" aria-live="polite">One email when it ships.</p>
+        </form>
+      </div>
+      <div>
+        <dl>
+          <dt>Product</dt><dd>Mistico</dd>
+          <dt>Platform</dt><dd>macOS</dd>
+          <dt>Backend</dt><dd>CloudKit</dd>
+          <dt>Databases</dt><dd>Public · Private · Shared</dd>
+          <dt>Drawn by</dt><dd>BrightDigit</dd>
+          <dt>Pricing</dt><dd>At launch</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© BrightDigit</span><span>CloudKit is a trademark of Apple Inc.</span></div></footer>
+
+<script>
+document.getElementById('signup-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  document.getElementById('signup-note').textContent = 'Noted. This is a design mockup, so nothing was sent.';
+});
+</script>
