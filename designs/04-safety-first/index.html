@@ -95,15 +95,19 @@ nav { display: flex; justify-content: space-between; align-items: center; gap: 1
 .signup { background: var(--ink); color: var(--bg); }
 .signup .wrap { padding-block: 72px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
 .signup h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: .98; font-weight: 850; font-stretch: 75%; text-transform: uppercase; }
-.signup form { display: flex; gap: 10px; flex-wrap: wrap; }
-.signup input { flex: 1 1 220px; min-width: 0; padding: 12px 14px; border-radius: 8px; border: 0; background: var(--bg); color: var(--ink); font: 400 1rem var(--body); }
-.signup button { padding: 12px 18px; border-radius: 8px; border: 0; background: var(--accent); color: #fff; font: 600 1rem var(--body); cursor: pointer; }
-#signup-note { width: 100%; font-size: .85rem; opacity: .75; }
+.beta { display: grid; gap: 16px; }
+.plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.plan { border: 1px solid color-mix(in srgb, var(--bg) 30%, transparent); border-radius: 10px; padding: 16px; display: grid; gap: 6px; align-content: start; }
+.plan.pro { border-color: var(--danger); }
+.plan h3 { font: 700 1rem var(--body); }
+.plan p { font-size: .9rem; opacity: .8; }
+.join { justify-self: start; padding: 12px 18px; border-radius: 8px; background: var(--accent); color: #fff; font: 600 1rem var(--body); text-decoration: none; }
+.note { font-size: .85rem; opacity: .7; }
 
 footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-block: 24px; font-size: .85rem; color: var(--muted); }
 
 @media (max-width: 860px) {
-  .hero, .act, .signup .wrap, .why-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero, .act, .signup .wrap, .why-grid, .plans { grid-template-columns: minmax(0, 1fr); }
   .act-copy { position: static; }
   .why-item, .why-item:nth-child(even) { padding-left: 0; border-left: 0; }
 }
@@ -113,7 +117,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 <header class="wrap">
   <nav>
     <a class="brand" href="#top"><img src="../../assets/app-icon.png" alt="">Mistico</a>
-    <a class="pill" href="#signup">PRODUCTION · LOCKED</a>
+    <a class="pill" href="https://testflight.apple.com/join/MISTICO0">JOIN THE BETA</a>
   </nav>
 </header>
 
@@ -122,7 +126,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
     <div>
       <span class="kicker">CloudKit database client for macOS</span>
       <h1 style="margin-top:16px">Edit <span class="red">production</span> without holding your breath.</h1>
-      <p>Mistico keeps Production locked until you mean it, shows you every change before it ships, and refuses to overwrite a record someone else just touched.</p>
+      <p>Mistico keeps Production locked until you mean it, shows you every change before it ships, and won't overwrite a record someone else changed after you loaded it.</p>
     </div>
     <form class="confirm" id="confirm-form" aria-label="Try the production commit confirmation">
       <span class="demo-tag">Try it · interactive demo</span>
@@ -160,7 +164,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
         <span class="kicker">Act two · Review</span>
         <h3>Read the diff.</h3>
         <p>Every edit and delete is staged. Review Diff lists old and new values side by side, and you can revert any one change.</p>
-        <ul><li>One modifyRecords request per commit</li><li>Original recordChangeTag on every record</li><li>Conflicts come back as conflicts</li></ul>
+        <ul><li>Batched modifyRecords requests</li><li>Original recordChangeTag on every record</li><li>Conflicts come back as conflicts</li></ul>
       </div>
       <div class="shot"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/screenshots/web/07-review-diff-dark.jpg"><img src="../../assets/screenshots/web/07-review-diff-light.jpg" alt="The Review Changes sheet." loading="lazy" width="1600" height="1000"></picture></div>
     </section>
@@ -189,12 +193,14 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   <section class="signup" id="signup">
     <div class="wrap">
       <h2>Ship CloudKit changes with a second look.</h2>
-      <form id="signup-form">
-        <label for="signup-email" style="position:absolute;left:-9999px">Email</label>
-        <input id="signup-email" type="email" required placeholder="you@example.com" autocomplete="email">
-        <button type="submit">Notify me at launch</button>
-        <p id="signup-note" aria-live="polite">Mistico for macOS. Pricing announced at launch.</p>
-      </form>
+      <div class="beta">
+        <div class="plans">
+          <div class="plan"><h3>Free</h3><p>Everything in Development. Production stays read-only.</p></div>
+          <div class="plan pro"><h3>Pro · $39.99 once</h3><p>Commit to Production with type-to-confirm, unlimited saved queries, export. 14-day trial.</p></div>
+        </div>
+        <a class="join" href="https://testflight.apple.com/join/MISTICO0">Join the TestFlight beta</a>
+        <p class="note">Business seats come after launch. Dummy TestFlight link.</p>
+      </div>
     </div>
   </section>
 </main>
@@ -213,10 +219,6 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
     if (input.value !== 'Player') return;
     out.textContent = '✓ 2 records saved (demo). Change tags matched, no conflicts.';
     input.value = ''; btn.disabled = true;
-  });
-  document.getElementById('signup-form').addEventListener('submit', function (e) {
-    e.preventDefault();
-    document.getElementById('signup-note').textContent = 'Thanks. This is a design mockup, so nothing was sent.';
   });
 })();
 </script>

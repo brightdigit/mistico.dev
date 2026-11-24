@@ -99,6 +99,8 @@ nav { display: flex; justify-content: space-between; align-items: center; gap: 1
 .titleblock dd { margin: 0; }
 form { display: flex; gap: 0; flex-wrap: wrap; }
 form input { flex: 1 1 220px; min-width: 0; padding: 14px; border: 2px solid var(--ink); border-right: 0; background: var(--paper); color: var(--ink); font: 400 .95rem var(--body); }
+.beta-copy { color: var(--muted); max-width: 36em; }
+.titleblock .btn { justify-self: start; }
 #signup-note { width: 100%; font: 400 .72rem var(--mono); color: var(--muted); margin-top: 10px; }
 
 footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-block: 28px 40px; font: 400 .7rem var(--mono); color: var(--muted); }
@@ -130,7 +132,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
     <h1>See how your <span>CloudKit</span> is built.</h1>
     <div class="hero-sub">
       <p>Mistico lays your container out like a plan: record types, fields, indexes, references, and the records themselves. Measure twice in Development, then commit once to Production.</p>
-      <a class="btn" href="#signup">Get notified →</a>
+      <a class="btn" href="https://testflight.apple.com/join/MISTICO0">Join the TestFlight beta →</a>
     </div>
     <div class="drawing">
       <div class="dim">2880 px · Player · Development · Public database</div>
@@ -156,11 +158,11 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   <section class="wrap section">
     <div class="section-head">
       <h2>Tolerances the Console doesn't give you.</h2>
-      <p>Production schema can't be undone, records aren't listable without an index, and the Console has no diff or history. Mistico is built around those limits.</p>
+      <p>Production schema can't be undone, records aren't listable without an index, and the Console has no diff or history. Keep the Console for logs and deploys; Mistico is built for the data.</p>
     </div>
     <div class="specs">
       <div class="spec"><span class="label">Spec 1 · Indexes</span><h3>Know before you query</h3><p>The Structure view shows Queryable, Sortable, and Searchable for every field, so a missing index isn't a run-time surprise.</p><span class="tol">± 0 failed queries</span></div>
-      <div class="spec"><span class="label">Spec 2 · Changes</span><h3>Diff before you commit</h3><p>Stage edits across many records, read the before and after, and revert any single change.</p><span class="tol">1 request · n records</span></div>
+      <div class="spec"><span class="label">Spec 2 · Changes</span><h3>Diff before you commit</h3><p>Stage edits across many records, read the before and after, and revert any single change.</p><span class="tol">change tag on every record</span></div>
       <div class="spec"><span class="label">Spec 3 · Environments</span><h3>Production stays locked</h3><p>Every connection is badged. Production is read-only until you unlock it and confirm by name.</p><span class="tol">type "Player" to commit</span></div>
     </div>
   </section>
@@ -171,7 +173,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
       <p>Each view of the container, drawn to scale.</p>
     </div>
     <div class="plates">
-      <figure class="plate"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/screenshots/web/01-connections-dark.jpg"><img src="../../assets/screenshots/web/01-connections-light.jpg" alt="The Connections window." loading="lazy" width="1600" height="1000"></picture><figcaption><span class="label">Plate 1</span><b>Connections</b><span>Every container and environment, grouped by app, with credentials kept in your Keychain.</span></figcaption></figure>
+      <figure class="plate"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/screenshots/web/01-connections-dark.jpg"><img src="../../assets/screenshots/web/01-connections-light.jpg" alt="The Connections window." loading="lazy" width="1600" height="1000"></picture><figcaption><span class="label">Plate 1</span><b>Connections</b><span>Every container and environment, grouped by app and colour-tagged. Credentials stay on the Mac that added them.</span></figcaption></figure>
       <figure class="plate"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/screenshots/web/04-query-tab-dark.jpg"><img src="../../assets/screenshots/web/04-query-tab-light.jpg" alt="The query tab." loading="lazy" width="1600" height="1000"></picture><figcaption><span class="label">Plate 2</span><b>Query</b><span>Record type, zone, fields, sort, and limit. Save the ones you reuse.</span></figcaption></figure>
       <figure class="plate"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/screenshots/web/05-structure-dark.jpg"><img src="../../assets/screenshots/web/05-structure-light.jpg" alt="The Structure view." loading="lazy" width="1600" height="1000"></picture><figcaption><span class="label">Plate 3</span><b>Structure</b><span>Field types, indexes, system fields, and security roles from the live schema.</span></figcaption></figure>
       <figure class="plate"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/screenshots/web/06-references-dark.jpg"><img src="../../assets/screenshots/web/06-references-light.jpg" alt="The References view." loading="lazy" width="1600" height="1000"></picture><figcaption><span class="label">Plate 4</span><b>References</b><span>What a record points to, and what points back. Missing targets are flagged.</span></figcaption></figure>
@@ -182,13 +184,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
     <div class="titleblock">
       <div>
         <span class="label">Release</span>
-        <h2>Mistico is in final drafting.</h2>
-        <form id="signup-form">
-          <label for="signup-email" class="label" style="position:absolute;left:-9999px">Email</label>
-          <input id="signup-email" type="email" required placeholder="you@example.com" autocomplete="email">
-          <button class="btn" type="submit">Notify me</button>
-          <p id="signup-note" aria-live="polite">One email when it ships.</p>
-        </form>
+        <h2>Mistico is in beta.</h2>
+        <p class="beta-copy">Install the TestFlight build, connect a Development container, and mark up what's wrong. Free for Development; Pro unlocks Production commits.</p>
+        <a class="btn" href="https://testflight.apple.com/join/MISTICO0">Join the TestFlight beta →</a>
+        <p id="signup-note">Dummy link for the mockup.</p>
       </div>
       <div>
         <dl>
@@ -197,7 +196,9 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
           <dt>Backend</dt><dd>CloudKit</dd>
           <dt>Databases</dt><dd>Public · Private · Shared</dd>
           <dt>Drawn by</dt><dd>BrightDigit</dd>
-          <dt>Pricing</dt><dd>At launch</dd>
+          <dt>Free</dt><dd>Development, read-only Production</dd>
+          <dt>Pro</dt><dd>$39.99 once · 14-day trial</dd>
+          <dt>Business</dt><dd>Per seat, after launch</dd>
         </dl>
       </div>
     </div>
@@ -206,9 +207,3 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 
 <footer><div class="wrap"><span>© BrightDigit</span><span>CloudKit is a trademark of Apple Inc.</span></div></footer>
 
-<script>
-document.getElementById('signup-form').addEventListener('submit', function (e) {
-  e.preventDefault();
-  document.getElementById('signup-note').textContent = 'Noted. This is a design mockup, so nothing was sent.';
-});
-</script>

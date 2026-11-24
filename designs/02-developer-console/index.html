@@ -100,12 +100,13 @@ pre.code .c { color: var(--muted); }
 pre.code .s { color: var(--add); }
 
 .commit { margin-top: 32px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: center; }
-form { display: grid; gap: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px; font-family: var(--mono); }
-form label { font-size: .82rem; color: var(--muted); }
-form .row { display: flex; gap: 10px; flex-wrap: wrap; }
-form input { flex: 1 1 200px; min-width: 0; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; font: 400 .95rem var(--mono); }
-form button { background: var(--accent); color: var(--bg); border: 0; border-radius: 6px; padding: 10px 16px; font: 500 .9rem var(--mono); cursor: pointer; }
-#signup-note { font-size: .8rem; color: var(--muted); }
+.plans { display: grid; gap: 14px; font-family: var(--mono); font-size: .86rem; }
+.plan { display: grid; gap: 2px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.plan b { color: var(--accent); font-weight: 500; margin-bottom: 4px; }
+.plan span { color: var(--add); }
+.plan span.ctx { color: var(--muted); }
+.plans .join { justify-self: start; background: var(--accent); color: var(--bg); padding: 10px 16px; border-radius: 6px; text-decoration: none; font-weight: 500; }
+.plans .note { color: var(--muted); font-size: .78rem; }
 
 footer.site { border-top: 1px solid var(--line); }
 footer.site .wrap { padding-block: 24px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font: 400 .8rem var(--mono); color: var(--muted); }
@@ -119,7 +120,7 @@ footer.site .wrap { padding-block: 24px; display: flex; justify-content: space-b
 <div class="topbar"><div class="wrap">
   <img src="../../assets/app-icon.png" alt="">
   <span class="path">iCloud.com.example.Tabletop › <b>Development</b> › Public › Player</span>
-  <a class="cta" href="#commit">Get Mistico</a>
+  <a class="cta" href="https://testflight.apple.com/join/MISTICO0">Join beta</a>
 </div></div>
 
 <main>
@@ -127,7 +128,7 @@ footer.site .wrap { padding-block: 24px; display: flex; justify-content: space-b
     <div>
       <h1>Edit CloudKit records like you review code: <span class="strike">blind</span> <span class="ins">with a diff.</span></h1>
       <p>Mistico is a native Mac client for CloudKit. Query your public, private, and shared databases, stage edits, and read the exact change set before a single byte goes to iCloud.</p>
-      <div class="actions"><a class="primary" href="#commit">$ notify --at-launch</a><a class="secondary" href="#hunks">Read the changeset ↓</a></div>
+      <div class="actions"><a class="primary" href="https://testflight.apple.com/join/MISTICO0">$ testflight join mistico</a><a class="secondary" href="#hunks">Read the changeset ↓</a></div>
     </div>
     <div class="diff" aria-label="Example staged changes">
       <header><span>Review Changes · Player · Public database</span><span>4 changes</span></header>
@@ -150,12 +151,13 @@ footer.site .wrap { padding-block: 24px; display: flex; justify-content: space-b
 
   <section class="wrap" id="hunks">
     <div class="hunk-head">@@ -console +mistico @@ <span>why this exists</span></div>
-    <h2>The CloudKit Console works. It just wasn't built for the way you debug.</h2>
+    <h2>Keep the Console for logs and deploys. Debug your data in Mistico.</h2>
     <p class="intro">These are the complaints that come up again and again on the Apple Developer Forums from people who manage containers by hand.</p>
     <div class="issues">
       <div class="issue"><span class="id">ERR · QUERY</span><div><h3>"Field 'recordName' is not marked queryable"</h3><p>Nothing is listable until you add the index, indexes build asynchronously, and the error sometimes names a field the query never used.</p></div><div class="fix"><b>+ Structure view</b>See Queryable, Sortable, and Searchable for every field. Sort pickers only list Sortable fields.</div></div>
       <div class="issue"><span class="id">RISK · PROD</span><div><h3>Production is one dropdown away</h3><p>Development and Production look the same in the Console. Schema deployed to Production can never be removed.</p></div><div class="fix"><b>+ Production lock</b>Production opens read-only. Unlock on purpose, then type the record type name to commit.</div></div>
       <div class="issue"><span class="id">SLOW · BULK</span><div><h3>No bulk edit, no undo</h3><p>No batch edit, no preview of what changed, and no audit trail. Deleted data can't be recovered.</p></div><div class="fix"><b>+ Staged edits</b>Edit many rows, review the diff, revert any single change, commit once.</div></div>
+      <div class="issue"><span class="id">OPAQUE · CD_</span><div><h3>Core Data writes records you never designed</h3><p>Mirrored <code>CD_</code> types and fields land in CloudKit, and Apple's own advice is to check the Console to see what synced.</p></div><div class="fix"><b>+ Server view</b>Browse the server copy of every record, not the device copy, and see what actually reached iCloud.</div></div>
       <div class="issue"><span class="id">RACE · SYNC</span><div><h3>Silent overwrites</h3><p>A write that ignores <code>recordChangeTag</code> replaces whatever a user just saved.</p></div><div class="fix"><b>+ Change tags</b>Every commit sends each record's original recordChangeTag. Conflicts come back as conflicts.</div></div>
     </div>
   </section>
@@ -196,23 +198,19 @@ footer.site .wrap { padding-block: 24px; display: flex; justify-content: space-b
 
   <section class="wrap" id="commit">
     <div class="hunk-head">@@ production @@ <span>Type to confirm</span></div>
-    <h2>Production commits ask you to type the record type. On purpose.</h2>
+    <h2>Free for Development. Pro when it's Production.</h2>
     <div class="commit">
       <figure class="shot" style="margin:0"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/screenshots/web/08-commit-production-dark.jpg"><img src="../../assets/screenshots/web/08-commit-production-light.jpg" alt="Committing two changes to Production." loading="lazy" width="1600" height="1000"></picture><figcaption>PRODUCTION · UNLOCKED · 2 edits</figcaption></figure>
-      <form id="signup-form">
-        <label for="signup-email">Type your email to get notified when Mistico ships:</label>
-        <div class="row"><input id="signup-email" type="email" required placeholder="you@example.com" autocomplete="email"><button type="submit">Commit</button></div>
-        <p id="signup-note" aria-live="polite">Pricing and release date: announced at launch.</p>
-      </form>
+      <div class="plans">
+        <div class="plan"><b>@@ free @@</b><span>+ unlimited connections</span><span>+ Public, Private, Shared</span><span>+ queries, Structure, References</span><span>+ edits and commits in Development</span><span class="ctx">  Production read-only</span></div>
+        <div class="plan"><b>@@ pro · $39.99 once @@</b><span>+ commit to Production</span><span>+ unlimited saved queries</span><span>+ export and bulk actions</span><span class="ctx">  14-day free trial</span></div>
+        <div class="plan"><b>@@ business · per seat @@</b><span class="ctx">  after launch; tell us in the beta</span></div>
+        <a class="join" href="https://testflight.apple.com/join/MISTICO0">$ testflight join mistico</a>
+        <p class="note">Dummy TestFlight link. Keys and tokens stay on the Mac that added them.</p>
+      </div>
     </div>
   </section>
 </main>
 
 <footer class="site"><div class="wrap"><span>Mistico · BrightDigit</span><span>CloudKit is a trademark of Apple Inc.</span></div></footer>
 
-<script>
-document.getElementById('signup-form').addEventListener('submit', function (e) {
-  e.preventDefault();
-  document.getElementById('signup-note').textContent = '✓ staged locally. This is a mockup, so nothing was sent.';
-});
-</script>

@@ -19,4 +19,4 @@ python3 -m http.server 8000
 open http://localhost:8000/designs/
 ```
 
-Each design swaps light/dark screenshots with `prefers-color-scheme`. Signup forms are mockups and send nothing. Pricing and release copy are placeholders.
+Each design swaps light/dark screenshots with `prefers-color-scheme`. The TestFlight link (`testflight.apple.com/join/MISTICO0`) is a dummy; replace it with the real public link. Pricing copy follows `research/monetization.md` (Free, Pro $39.99 one-time with a 14-day trial, Business per seat after launch).
