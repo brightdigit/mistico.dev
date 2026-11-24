@@ -1,5 +1,6 @@
 <title>Mistico · Diff</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Mistico is a native Mac app for CloudKit and a CloudKit Console alternative for your data: browse and query records, review every edit as a diff, and keep Production locked until you mean it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
@@ -115,6 +116,19 @@ footer.site .wrap { padding-block: 24px; display: flex; justify-content: space-b
   .hero, .split, .commit { grid-template-columns: minmax(0, 1fr); }
   .issue { grid-template-columns: minmax(0, 1fr); gap: 8px; }
 }
+
+.vs { display: grid; gap: 16px; }
+.vs-eyebrow { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.vs h2 { margin: 0; }
+.vs-intro { color: var(--muted); max-width: 44em; }
+.vs-table { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+.vs table { width: 100%; min-width: 460px; border-collapse: collapse; font-size: .95rem; }
+.vs th, .vs td { padding: 12px 16px; text-align: left; border-top: 1px solid var(--line); }
+.vs thead th { border-top: 0; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.vs tbody th { font-weight: 500; }
+.vs td { width: 7.5rem; text-align: center; color: var(--muted); }
+.vs td:first-of-type { color: var(--accent, var(--blue)); font-weight: 600; }
+.vs-note { font-size: .9rem; color: var(--muted); }
 </style>
 
 <div class="topbar"><div class="wrap">
@@ -151,7 +165,7 @@ footer.site .wrap { padding-block: 24px; display: flex; justify-content: space-b
 
   <section class="wrap" id="hunks">
     <div class="hunk-head">@@ -console +mistico @@ <span>why this exists</span></div>
-    <h2>Keep the Console for logs and deploys. Debug your data in Mistico.</h2>
+    <h2>Where the CloudKit Console slows you down.</h2>
     <p class="intro">These are the complaints that come up again and again on the Apple Developer Forums from people who manage containers by hand.</p>
     <div class="issues">
       <div class="issue"><span class="id">ERR · QUERY</span><div><h3>"Field 'recordName' is not marked queryable"</h3><p>Nothing is listable until you add the index, indexes build asynchronously, and the error sometimes names a field the query never used.</p></div><div class="fix"><b>+ Structure view</b>See Queryable, Sortable, and Searchable for every field. Sort pickers only list Sortable fields.</div></div>
@@ -193,6 +207,32 @@ footer.site .wrap { padding-block: 24px; display: flex; justify-content: space-b
   <span class="k">GRANT READ TO</span> "_world"
 );</pre>
       <figure class="shot" style="margin:0"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/screenshots/web/06-references-dark.jpg"><img src="../../assets/screenshots/web/06-references-light.jpg" alt="The References view in Mistico." loading="lazy" width="1600" height="1000"></picture><figcaption>match-001 → players (2), winner · referenced by Match.rematchOf</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap" id="console">
+    <div class="vs">
+      <span class="vs-eyebrow">Mistico and the CloudKit Console</span>
+      <h2>Looking for a CloudKit Console alternative?</h2>
+      <p class="vs-intro">Mistico covers the work you do with records every day, in a Mac app built for it. Apple's CloudKit Console still handles keys, schema deploys, and logs.</p>
+      <div class="vs-table">
+        <table>
+          <thead><tr><th scope="col">Task</th><th scope="col">Mistico</th><th scope="col">CloudKit Console</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Browse and query records</th><td>✓</td><td>✓</td></tr>
+          <tr><th scope="row">Native Mac app</th><td>✓</td><td>Web</td></tr>
+          <tr><th scope="row">Stage edits and review a diff before saving</th><td>✓</td><td>—</td></tr>
+          <tr><th scope="row">Production read-only until you unlock it</th><td>✓</td><td>—</td></tr>
+          <tr><th scope="row">Conflict-safe saves with change tags</th><td>✓</td><td>—</td></tr>
+          <tr><th scope="row">Export to CSV and JSON</th><td>Pro</td><td>—</td></tr>
+          <tr><th scope="row">Create server-to-server keys and API tokens</th><td>—</td><td>✓</td></tr>
+          <tr><th scope="row">Deploy and reset schema</th><td>—</td><td>✓</td></tr>
+          <tr><th scope="row">Logs, telemetry, and alerts</th><td>—</td><td>✓</td></tr>
+          <tr><th scope="row">Act As another iCloud user</th><td>—</td><td>✓</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="vs-note">You'll create the server-to-server key or API token that Mistico connects with in Apple's CloudKit Console.</p>
     </div>
   </section>
 

@@ -1,5 +1,6 @@
 <title>Mistico · Native Mac</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Mistico is a native Mac app for CloudKit and a CloudKit Console alternative for your data: browse and query records, review every edit as a diff, and keep Production locked until you mean it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
@@ -124,12 +125,25 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .hero-shot { margin-right: 0; }
   section.block { padding-block: 72px 0; }
 }
+
+.vs { display: grid; gap: 16px; }
+.vs-eyebrow { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.vs h2 { margin: 0; }
+.vs-intro { color: var(--muted); max-width: 44em; }
+.vs-table { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+.vs table { width: 100%; min-width: 460px; border-collapse: collapse; font-size: .95rem; }
+.vs th, .vs td { padding: 12px 16px; text-align: left; border-top: 1px solid var(--line); }
+.vs thead th { border-top: 0; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.vs tbody th { font-weight: 500; }
+.vs td { width: 7.5rem; text-align: center; color: var(--muted); }
+.vs td:first-of-type { color: var(--accent, var(--blue)); font-weight: 600; }
+.vs-note { font-size: .9rem; color: var(--muted); }
 </style>
 
 <header class="wrap">
   <nav>
     <a class="brand" href="#top"><img src="../../assets/app-icon.png" alt="">Mistico</a>
-    <div class="nav-links"><a href="#why">Why Mistico</a><a href="#features">Features</a><a href="#production">Production</a><a href="#pricing">Pricing</a></div>
+    <div class="nav-links"><a href="#why">Why Mistico</a><a href="#features">Features</a><a href="#production">Production</a><a href="#console">vs. Console</a><a href="#pricing">Pricing</a></div>
     <a class="btn btn-primary" href="https://testflight.apple.com/join/MISTICO0">Join the beta</a>
   </nav>
 </header>
@@ -139,7 +153,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <div class="hero-copy">
       <span class="eyebrow">A CloudKit database client for macOS</span>
       <h1>Your CloudKit data, in an app <em>that feels like a Mac.</em></h1>
-      <p class="lede">Browse records, query with real conditions, read your schema, and review every edit as a diff before it reaches iCloud. Keep the CloudKit Console for logs and schema deploys. Use Mistico for the data.</p>
+      <p class="lede">Browse records, query with real conditions, read your schema, and review every edit as a diff before it reaches iCloud.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://testflight.apple.com/join/MISTICO0">Join the TestFlight beta</a>
         <a class="btn btn-ghost" href="#features">See the features</a>
@@ -229,6 +243,32 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <div class="env"><span class="badge prod">PRODUCTION</span><h3>Slow down in Production</h3><p>Production stays read-only until you unlock it. Committing asks you to type the record type's name, and the dialog lists exactly which records will change.</p></div>
     </div>
     <div class="shot" style="margin-top:40px"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/screenshots/web/08-commit-production-dark.jpg"><img src="../../assets/screenshots/web/08-commit-production-light.jpg" alt="The commit confirmation for Production, asking to type Player to commit two edits." loading="lazy" width="1600" height="1000"></picture></div>
+  </section>
+
+  <section class="block wrap" id="console">
+    <div class="vs">
+      <span class="vs-eyebrow">Mistico and the CloudKit Console</span>
+      <h2>Looking for a CloudKit Console alternative?</h2>
+      <p class="vs-intro">Mistico covers the work you do with records every day, in a Mac app built for it. Apple's CloudKit Console still handles keys, schema deploys, and logs.</p>
+      <div class="vs-table">
+        <table>
+          <thead><tr><th scope="col">Task</th><th scope="col">Mistico</th><th scope="col">CloudKit Console</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Browse and query records</th><td>✓</td><td>✓</td></tr>
+          <tr><th scope="row">Native Mac app</th><td>✓</td><td>Web</td></tr>
+          <tr><th scope="row">Stage edits and review a diff before saving</th><td>✓</td><td>—</td></tr>
+          <tr><th scope="row">Production read-only until you unlock it</th><td>✓</td><td>—</td></tr>
+          <tr><th scope="row">Conflict-safe saves with change tags</th><td>✓</td><td>—</td></tr>
+          <tr><th scope="row">Export to CSV and JSON</th><td>Pro</td><td>—</td></tr>
+          <tr><th scope="row">Create server-to-server keys and API tokens</th><td>—</td><td>✓</td></tr>
+          <tr><th scope="row">Deploy and reset schema</th><td>—</td><td>✓</td></tr>
+          <tr><th scope="row">Logs, telemetry, and alerts</th><td>—</td><td>✓</td></tr>
+          <tr><th scope="row">Act As another iCloud user</th><td>—</td><td>✓</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="vs-note">You'll create the server-to-server key or API token that Mistico connects with in Apple's CloudKit Console.</p>
+    </div>
   </section>
 
   <section class="block wrap" id="pricing">
