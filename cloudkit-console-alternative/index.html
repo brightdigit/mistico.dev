@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mistico vs CloudKit Console</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Looking for a CloudKit Console alternative? Mistico is a native Mac app for browsing, querying, and safely editing CloudKit records, with staged diffs and a Production lock. Here's what it does, and what you'll still use Apple's Console for.">
+<link rel="icon" href="../assets/app-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+
+<header class="wrap">
+  <nav class="site">
+    <a class="brand" href="../index.html"><img src="../assets/app-icon.png" alt="">Mistico</a>
+    <div class="nav-links"><a href="../index.html#features">Features</a><a href="../index.html#production">Production</a><a href="index.html" aria-current="page">vs. CloudKit Console</a><a href="../index.html#pricing">Pricing</a></div>
+    <a class="btn btn-primary" href="https://testflight.apple.com/join/MISTICO0">Join the beta</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <span class="eyebrow">CloudKit Console alternative</span>
+      <h1>The CloudKit Console, <em>for your data.</em></h1>
+      <p class="lede">Mistico is a native Mac app for the work you do with CloudKit records every day: browsing, querying, fixing, and committing changes safely. Apple's Console still handles keys, schema deploys, and logs.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://testflight.apple.com/join/MISTICO0">Join the TestFlight beta</a>
+        <a class="btn btn-ghost" href="#compare">Compare features</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="compare">
+    <div class="section-head">
+      <span class="eyebrow">Side by side</span>
+      <h2>What Mistico does, and what stays in the Console.</h2>
+      <p>Most developers use both. Mistico for the data, the CloudKit Console for setup and operations.</p>
+    </div>
+    <div class="vs-table">
+      <table>
+        <thead><tr><th scope="col">Task</th><th scope="col">Mistico</th><th scope="col">CloudKit Console</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Browse and query records</th><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><th scope="row">Public, Private, and Shared databases</th><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><th scope="row">Native Mac app</th><td class="yes">✓</td><td>Web</td></tr>
+          <tr><th scope="row">Stage edits and review a diff before saving</th><td class="yes">✓</td><td>—</td></tr>
+          <tr><th scope="row">Revert a single change before committing</th><td class="yes">✓</td><td>—</td></tr>
+          <tr><th scope="row">Production read-only until you unlock it</th><td class="yes">✓</td><td>—</td></tr>
+          <tr><th scope="row">Conflict-safe saves with change tags</th><td class="yes">✓</td><td>—</td></tr>
+          <tr><th scope="row">Export to CSV and JSON</th><td class="yes">Pro</td><td>—</td></tr>
+          <tr><th scope="row">Create server-to-server keys and API tokens</th><td>—</td><td class="yes">✓</td></tr>
+          <tr><th scope="row">Deploy and reset schema</th><td>—</td><td class="yes">✓</td></tr>
+          <tr><th scope="row">Logs, telemetry, and alerts</th><td>—</td><td class="yes">✓</td></tr>
+          <tr><th scope="row">Act As another iCloud user</th><td>—</td><td class="yes">✓</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">You'll create the server-to-server key or API token that Mistico connects with in Apple's CloudKit Console.</p>
+  </section>
+
+  <section class="block wrap" id="workflow">
+    <div class="section-head">
+      <span class="eyebrow">How it works</span>
+      <h2>Development, review, Production.</h2>
+      <p>Mistico is built around the path a change should take before it reaches your users.</p>
+    </div>
+    <div class="acts">
+      <div class="act">
+        <span class="eyebrow">Development</span>
+        <h3>Work freely.</h3>
+        <p>Connections are grouped by app and badged by environment. Query, filter, and edit test data in a grid that behaves like a Mac app.</p>
+        <div class="shot"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/screenshots/web/01-connections-dark.jpg"><img src="../assets/screenshots/web/01-connections-light.jpg" alt="Connections grouped by app with Development and Production badges." loading="lazy" width="1600" height="1000"></picture></div>
+      </div>
+      <div class="act">
+        <span class="eyebrow">Review</span>
+        <h3>Read the diff.</h3>
+        <p>Every edit and delete is staged. Review Diff lists old and new values, and you can revert any one change before you commit.</p>
+        <div class="shot"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/screenshots/web/07-review-diff-dark.jpg"><img src="../assets/screenshots/web/07-review-diff-light.jpg" alt="The Review Changes sheet." loading="lazy" width="1600" height="1000"></picture></div>
+      </div>
+      <div class="act prod">
+        <span class="eyebrow">Production</span>
+        <h3>Unlock on purpose.</h3>
+        <p>Production opens read-only. When you unlock it, a red band marks the window, and committing asks you to type the record type's name.</p>
+        <div class="shot"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/screenshots/web/08-commit-production-dark.jpg"><img src="../assets/screenshots/web/08-commit-production-light.jpg" alt="Production unlocked with a commit confirmation." loading="lazy" width="1600" height="1000"></picture></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="faq">
+    <div class="section-head">
+      <span class="eyebrow">Questions</span>
+      <h2>Switching from the CloudKit Console</h2>
+    </div>
+    <div class="faq">
+      <details open><summary>Does Mistico replace the CloudKit Console?</summary><p>For working with records, mostly yes: browsing, querying, editing, and committing. You'll still use the CloudKit Console to create keys and tokens, deploy or reset schema, read logs and telemetry, and use Act As.</p></details>
+      <details><summary>Which credentials does Mistico need?</summary><p>A server-to-server key for the Public database. For the Private and Shared databases, an API token plus web sign-in with your iCloud account. A management token is optional and lets Mistico read the live schema. Keys and tokens are stored in your iCloud Keychain.</p></details>
+      <details><summary>Can I see my users' private data?</summary><p>No. CloudKit doesn't allow it, and Mistico doesn't try. With web sign-in you see the private and shared data of the iCloud account you signed in with.</p></details>
+      <details><summary>What happens if someone else changed a record I'm editing?</summary><p>Mistico sends each record's original change tag when you commit. If the record changed on the server after you loaded it, CloudKit returns a conflict instead of overwriting the newer version.</p></details>
+      <details><summary>Is it safe to point Mistico at Production?</summary><p>Production connections open read-only. You unlock them on purpose, and every commit lists the exact records that will change and asks you to type the record type's name. You can also mark any connection as read-only.</p></details>
+      <details><summary>How much does it cost?</summary><p>Mistico is free to download and works fully in Development. Pro is a one-time $39.99 purchase with a 14-day free trial, and adds Production commits, unlimited saved queries, and export to CSV and JSON.</p></details>
+    </div>
+  </section>
+
+  <section class="beta-band">
+    <div class="wrap">
+      <div>
+        <h2>Try it next to your Console.</h2>
+        <p>The beta is open on TestFlight. Connect a Development container and see your records in a real Mac app.</p>
+      </div>
+      <div class="beta">
+        <a class="btn btn-primary" href="https://testflight.apple.com/join/MISTICO0">Join the TestFlight beta</a>
+        <p>Free to download · Pro is a one-time $39.99</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap"><span>Mistico by BrightDigit</span><span>CloudKit and iCloud are trademarks of Apple Inc.</span></div></footer>
+</body>
+</html>
