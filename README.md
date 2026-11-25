@@ -26,6 +26,12 @@ Node 24 (see `.mise.toml`).
 | `research/cloudkit-pain-points.md` | What developers find painful about managing CloudKit containers, with sources. Source material for site copy and guides. |
 | `designs/` | The four original design directions (open `designs/index.html` from a local server at the repo root). Not deployed. |
 
+## Deploy
+
+`.github/workflows/deploy.yml` builds the site and publishes `dist/` to GitHub Pages on every push to `main` (or run it by hand from the Actions tab). Only `dist/` is published, so `designs/`, `media/` and `research/` never go live.
+
+One-time setup in the repo: **Settings ▸ Pages ▸ Source: GitHub Actions**.
+
 ## Before launch
 
 The **Site launch** milestone tracks what's left: GitHub Pages deploy, the domain, the real TestFlight link, privacy/support/terms pages, SEO and link previews, analytics, CI checks, press kit, and guides.
