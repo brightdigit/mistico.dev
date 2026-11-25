@@ -9,7 +9,10 @@
     "preview": "astro preview",
     "astro": "astro",
     "check:links": "node scripts/check-links.js",
-    "generate:icons": "node scripts/generate-favicons.js"
+    "generate:icons": "node scripts/generate-favicons.js",
+    "check:schema": "node scripts/validate-schema.mjs",
+    "check": "npm run check:links && npm run check:schema",
+    "lighthouse": "lhci autorun"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
@@ -19,6 +22,7 @@
     "astro": "^7.4.13"
   },
   "devDependencies": {
+    "@lhci/cli": "^0.15.1",
     "sharp": "^0.34.5"
   }
 }
