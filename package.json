@@ -12,7 +12,9 @@
     "generate:icons": "node scripts/generate-favicons.js",
     "check:schema": "node scripts/validate-schema.mjs",
     "check": "npm run check:links && npm run check:schema",
-    "lighthouse": "lhci autorun"
+    "lighthouse": "lhci autorun",
+    "generate:press-kit": "node scripts/generate-press-kit-zip.js",
+    "prebuild": "npm run generate:press-kit"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
@@ -23,6 +25,7 @@
   },
   "devDependencies": {
     "@lhci/cli": "^0.15.1",
+    "archiver": "^7.0.1",
     "sharp": "^0.34.5"
   }
 }

@@ -23,13 +23,17 @@ Node 24 (see `.mise.toml`).
 | `src/styles/global.css` | Site styles and light/dark tokens |
 | `public/assets/` | App icon, generated icons and share image, and 1600px web screenshots (light and dark) |
 | `src/data/` | Comparison table, FAQs, JSON-LD and llms.txt content shared by pages |
-| `media/screenshots/` | Original 2880px screenshots from build v0.26.1101, for the press kit. Not deployed. |
+| `media/screenshots/` | Original 2880px screenshots from build v0.26.1101. Not deployed directly; zipped into the press kit. |
 | `research/cloudkit-pain-points.md` | What developers find painful about managing CloudKit containers, with sources. Source material for site copy and guides. |
 | `designs/` | The four original design directions (open `designs/index.html` from a local server at the repo root). Not deployed. |
 
 ## Icons and share image
 
 `npm run generate:icons` builds `public/favicon-32.png`, `public/apple-touch-icon.png`, `public/assets/icon-64.png`, `public/assets/icon-512.png` and the 1200×628 `public/assets/og-image.png`. It reads `media/app-icon-1024.png` if it exists, otherwise the 164px `public/assets/app-icon.png`. Export the real 1024px icon from the app's asset catalog to `media/app-icon-1024.png` and rerun it. The outputs are committed.
+
+## Press kit
+
+`npm run build` first runs `npm run generate:press-kit`, which zips the icons, the 2880px screenshots, the share image and a README into `public/press/mistico-press-kit.zip` (not committed) for `/press/`. Add `media/app-icon-1024.png` and `media/brightdigit-logo.svg` (or `.png`) and they're included.
 
 ## Deploy
 
