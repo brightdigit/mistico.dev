@@ -204,6 +204,15 @@ section.block { padding-block: 112px 0; }
 .press-shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
 .press-shots figure { margin: 0; display: grid; gap: 8px; }
 .press-shots figcaption { color: var(--muted); font-size: .9rem; }
+.guide-list { list-style: none; padding: 0 !important; display: grid; gap: 12px; }
+.guide-list li { margin: 0 !important; }
+.guide-list a { display: grid; gap: 4px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); text-decoration: none; }
+.guide-list a:hover { border-color: var(--accent); }
+.guide-list b { font: 600 1.05rem var(--display); }
+.guide-list span { color: var(--muted); font-size: .95rem; }
+.related { max-width: 720px; margin-top: 64px; }
+.related h2 { font-size: 1.4rem; margin-bottom: 16px; }
+.crumbs a { color: inherit; }
 .quick-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; padding: 0 !important; list-style: none; }
 .quick-links li { margin: 0 !important; }
 .quick-links a { display: block; height: 100%; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); text-decoration: none; font-weight: 600; }

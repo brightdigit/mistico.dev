@@ -32,7 +32,7 @@ export const SUPPORT_FAQ: FaqTopic[] = [
     items: [
       ['When are my edits saved to CloudKit?', 'Only when you commit. Edits and deletes are staged on your Mac first, and Review Diff shows every old and new value. You can revert any single change before committing.'],
       ['What is a conflict?', 'Mistico sends each record\'s original change tag when it commits. If someone changed the record on the server after you loaded it, CloudKit returns a conflict instead of overwriting their change. Reload the record, then re-apply your edit.'],
-      ['Why did some records save and others fail?', 'Commits to the default zone aren\'t atomic, so each record succeeds or fails on its own. Mistico keeps the failed ones staged with the error so you can fix and retry them.'],
+      ['Why did some records save and others fail?', 'Commits to the default zone aren\'t atomic, so each record succeeds or fails on its own. Check the error for each failed record, fix it, and commit again.'],
     ],
   },
   {

@@ -24,6 +24,8 @@ Node 24 (see `.mise.toml`).
 | `public/assets/` | App icon, generated icons and share image, and 1600px web screenshots (light and dark) |
 | `src/data/` | Comparison table, FAQs, JSON-LD and llms.txt content shared by pages |
 | `media/screenshots/` | Original 2880px screenshots from build v0.26.1101. Not deployed directly; zipped into the press kit. |
+| `src/content/guides/` | CloudKit guides (Markdown), published at `/guides/<slug>/`. See `docs/content-guide.md` |
+| `docs/` | `positioning.md` (what we claim and never claim) and `content-guide.md` (how guides are written) |
 | `research/cloudkit-pain-points.md` | What developers find painful about managing CloudKit containers, with sources. Source material for site copy and guides. |
 | `designs/` | The four original design directions (open `designs/index.html` from a local server at the repo root). Not deployed. |
 
