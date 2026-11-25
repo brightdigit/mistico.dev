@@ -2,6 +2,7 @@
 // The primary call to action. TestFlight during the beta; the Mac App Store badge once PRIMARY_CTA is 'appstore'.
 import AppStoreBadge from './AppStoreBadge.astro';
 import { CTA, PRIMARY_CTA } from '../config';
+import { ctaClasses } from '../data/analytics';
 
 interface Props {
   position: string; // analytics label: hero, nav, pricing, beta, comparison...
@@ -13,5 +14,5 @@ const { position, short = false } = Astro.props;
 {PRIMARY_CTA === 'appstore' && !short ? (
   <AppStoreBadge position={position} />
 ) : (
-  <a class="btn btn-primary" href={CTA.url} data-cta={position}>{short ? CTA.short : CTA.label}</a>
+  <a class:list={['btn btn-primary', ...ctaClasses(position)]} href={CTA.url} data-cta={position}>{short ? CTA.short : CTA.label}</a>
 )}

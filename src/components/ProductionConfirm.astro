@@ -28,14 +28,21 @@
 </form>
 
 <script>
+  import { track } from '../scripts/analytics';
+
   const form = document.getElementById('confirm-form') as HTMLFormElement | null;
   if (form) {
     const input = document.getElementById('confirm-input') as HTMLInputElement;
     const commit = document.getElementById('confirm-commit') as HTMLButtonElement;
     const out = document.getElementById('confirm-result') as HTMLElement;
     const expected = form.dataset.expected ?? 'Player';
+    let startedTyping = false;
 
     input.addEventListener('input', () => {
+      if (!startedTyping && input.value !== '') {
+        startedTyping = true;
+        track('Demo Typing Started');
+      }
       commit.disabled = input.value !== expected;
       out.textContent = '';
     });
@@ -47,6 +54,7 @@
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       if (input.value !== expected) return;
+      track('Demo Committed');
       out.textContent = '✓ 2 records saved (demo). Change tags matched, no conflicts.';
       input.value = '';
       commit.disabled = true;

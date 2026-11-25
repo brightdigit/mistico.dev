@@ -146,6 +146,7 @@ section.block { padding-block: 112px 0; }
 .vs-table tbody th { font-weight: 500; }
 .vs-table td { width: 9rem; text-align: center; color: var(--muted); }
 .vs-table td.yes { color: var(--accent); font-weight: 600; }
+.plans-cta { margin-top: 32px; }
 .note { font-size: .92rem; color: var(--muted); margin-top: 16px; }
 
 /* FAQ */

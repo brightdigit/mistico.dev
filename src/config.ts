@@ -33,6 +33,9 @@ export const PRICING = {
 } as const;
 export const PRICE_LINE = `Free to download · Pro is a one-time ${PRICING.pro}`;
 
+// Plausible Analytics (cookieless). Set to '' to turn analytics off.
+export const PLAUSIBLE_DOMAIN = 'mistico.dev';
+
 // Support, privacy, terms and press pages use this. Set up the mailbox or forwarding (mistico.dev#7).
 export const SUPPORT_EMAIL = 'support@mistico.dev';
 // Shown as "Last updated" on the privacy policy and terms.

@@ -4,6 +4,7 @@ import { APP_NAME, SUPPORT_EMAIL, CTA } from '../config';
 import { SUPPORT_FAQ } from '../data/support';
 import Schema from '../components/Schema.astro';
 import { faqPage } from '../data/schema';
+import { ctaClasses } from '../data/analytics';
 ---
 
 <Prose
@@ -18,7 +19,7 @@ import { faqPage } from '../data/schema';
   <h2 id="quick-links">Quick links</h2>
   <ul class="quick-links">
     <li><a href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`${APP_NAME} support`)}`}>Email support<span>{SUPPORT_EMAIL}</span></a></li>
-    <li><a href={CTA.url} data-cta="support">{CTA.label}<span>Get the latest build</span></a></li>
+    <li><a class:list={ctaClasses('support')} href={CTA.url} data-cta="support">{CTA.label}<span>Get the latest build</span></a></li>
     <li><a href="/cloudkit-console-alternative/#faq">Switching from the Console<span>What stays in Apple's CloudKit Console</span></a></li>
     <li><a href="/privacy/">Privacy Policy<span>Where your keys and data go</span></a></li>
   </ul>

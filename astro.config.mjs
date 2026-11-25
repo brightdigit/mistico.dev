@@ -8,4 +8,10 @@ export default defineConfig({
   // Keep whitespace-safe minification (Astro 7 defaults to 'jsx').
   compressHTML: true,
   integrations: [sitemap()],
+  vite: {
+    build: {
+      // Emit every script as a file in /_astro/ instead of inlining it, so the CSP can be script-src 'self'.
+      assetsInlineLimit: 0,
+    },
+  },
 });

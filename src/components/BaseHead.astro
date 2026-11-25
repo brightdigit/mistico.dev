@@ -1,5 +1,15 @@
 ---
-import { APP_NAME, APP_STORE_ID, WEBSITE_URL } from '../config';
+import { APP_NAME, APP_STORE_ID, PLAUSIBLE_DOMAIN, WEBSITE_URL } from '../config';
+// Self-hosted fonts (latin subsets), so font-src stays 'self' and no request goes to Google.
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/inter-tight/latin-500.css';
+import '@fontsource/inter-tight/latin-600.css';
+import '@fontsource/inter-tight/latin-700.css';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/jetbrains-mono/latin-500.css';
+import '@fontsource/jetbrains-mono/latin-600.css';
 
 interface Props {
   title: string;
@@ -20,10 +30,25 @@ const {
 } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, WEBSITE_URL).href;
+
+const plausible = PLAUSIBLE_DOMAIN ? 'https://plausible.io' : '';
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' ${plausible}`.trim(),
+  `connect-src 'self' ${plausible}`.trim(),
+  "img-src 'self' data:",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "object-src 'none'",
+].join('; ');
 ---
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta http-equiv="Content-Security-Policy" content={csp} />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>{title}</title>
 <meta name="description" content={description} />
 {noindex && <meta name="robots" content="noindex" />}
@@ -48,5 +73,6 @@ const ogImage = new URL(image, WEBSITE_URL).href;
 <meta name="twitter:image" content={ogImage} />
 <meta name="twitter:image:alt" content={imageAlt} />
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+{PLAUSIBLE_DOMAIN && (
+  <script defer data-domain={PLAUSIBLE_DOMAIN} src="https://plausible.io/js/script.outbound-links.tagged-events.js" is:inline></script>
+)}

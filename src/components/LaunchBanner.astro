@@ -1,11 +1,12 @@
 ---
 // Dismissible "now on the Mac App Store" banner, shown when SHOW_LAUNCH_BANNER is true.
 import { APP_NAME, CTA } from '../config';
+import { ctaClasses } from '../data/analytics';
 ---
 
 <div class="launch-banner" id="launch-banner" hidden>
   <div class="wrap">
-    <p><b>{APP_NAME} is now on the Mac App Store.</b> <a href={CTA.url} data-cta="launch-banner">Download it free</a></p>
+    <p><b>{APP_NAME} is now on the Mac App Store.</b> <a class:list={ctaClasses('launch-banner')} href={CTA.url} data-cta="launch-banner">Download it free</a></p>
     <button type="button" id="launch-banner-close" aria-label="Dismiss">×</button>
   </div>
 </div>
