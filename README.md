@@ -72,4 +72,14 @@ Every "Join the beta" / "Download" button comes from `src/config.ts`:
 
 ## Before launch
 
-The **Site launch** milestone tracks what's left: GitHub Pages deploy, the domain, the real TestFlight link, privacy/support/terms pages, SEO and link previews, analytics, CI checks, press kit, and guides.
+Done in code; these steps need a person:
+
+- [ ] Ask GitHub Support to delete closed PRs #1 and #2 (they show private research) **before** making the repo public (#3).
+- [ ] Settings ▸ Pages ▸ Source: GitHub Actions; merge to `main` (#3).
+- [ ] Verify the domain, set DNS and turn on Enforce HTTPS (see Domain above, #4).
+- [ ] Create the public TestFlight link and set `TESTFLIGHT_URL`; then set the repo variable `REQUIRE_REAL_CTA=1` (#5).
+- [ ] Check every Console claim on `/cloudkit-console-alternative/` against the live CloudKit Console (#6).
+- [ ] Check `/privacy/` and the support FAQ against the app, set up `support@mistico.dev`, and enter the privacy and support URLs in App Store Connect (#7).
+- [ ] Export the 1024px icon to `media/app-icon-1024.png`, run `npm run generate:icons`; add `media/brightdigit-logo.svg` for the press kit (#8, #13).
+- [ ] Add the site in Plausible (#11).
+- [ ] Check link previews in Slack/iMessage and Google's Rich Results Test once live (#8); run `npm run qa` on Safari/iOS devices by hand (#9).
