@@ -1,0 +1,10 @@
+---
+// One JSON-LD block. Pass a schema.org object; @context is added.
+interface Props {
+  data: Record<string, unknown>;
+}
+const { data } = Astro.props;
+const json = JSON.stringify({ '@context': 'https://schema.org', ...data }).replace(/</g, '\\u003c');
+---
+
+<script type="application/ld+json" set:html={json} />

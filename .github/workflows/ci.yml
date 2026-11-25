@@ -1,0 +1,34 @@
+# Checks every pull request: internal links, JSON-LD and Lighthouse budgets.
+# pull_request only (not also push), so a PR's commits don't run twice. deploy.yml handles push to main.
+name: CI
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Internal links
+        # Set the repo variable REQUIRE_REAL_CTA=1 once the real TestFlight link is in config (#5).
+        run: npm run check:links
+        env:
+          REQUIRE_REAL_CTA: ${{ vars.REQUIRE_REAL_CTA }}
+      - name: JSON-LD
+        run: npm run check:schema
+      - name: Lighthouse
+        run: npm run lighthouse

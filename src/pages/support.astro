@@ -1,0 +1,59 @@
+---
+import Prose from '../layouts/Prose.astro';
+import { APP_NAME, SUPPORT_EMAIL, CTA } from '../config';
+import { SUPPORT_FAQ } from '../data/support';
+import Schema from '../components/Schema.astro';
+import { faqPage } from '../data/schema';
+import { ctaClasses } from '../data/analytics';
+---
+
+<Prose
+  title={`Support · ${APP_NAME}`}
+  description={`Get help with ${APP_NAME}: setting up CloudKit credentials, fixing query errors, committing safely to Production, purchases and restores.`}
+  eyebrow="Support"
+  heading="How can we help?"
+>
+  <Schema slot="head" data={faqPage(SUPPORT_FAQ.flatMap((t) => t.items))} />
+  <p>Most questions are answered below. If yours isn't, email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> and a person will reply.</p>
+
+  <h2 id="quick-links">Quick links</h2>
+  <ul class="quick-links">
+    <li><a href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`${APP_NAME} support`)}`}>Email support<span>{SUPPORT_EMAIL}</span></a></li>
+    <li><a class:list={ctaClasses('support')} href={CTA.url} data-cta="support">{CTA.label}<span>Get the latest build</span></a></li>
+    <li><a href="/cloudkit-console-alternative/#faq">Switching from the Console<span>What stays in Apple's CloudKit Console</span></a></li>
+    <li><a href="/privacy/">Privacy Policy<span>Where your keys and data go</span></a></li>
+  </ul>
+
+  <h2 id="faq">Frequently asked questions</h2>
+  {SUPPORT_FAQ.map((topic) => (
+    <>
+      <h3 id={topic.id}>{topic.title}</h3>
+      <div class="faq">
+        {topic.items.map(([q, a]) => (
+          <details>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </>
+  ))}
+
+  <h2 id="troubleshooting">Troubleshooting</h2>
+  <ul>
+    <li><strong>Authentication failed</strong>: check the key ID and private key match the container and environment, and that the key hasn't been revoked in the CloudKit Console. API tokens are tied to one container and environment.</li>
+    <li><strong>Web sign-in keeps asking again</strong>: sign out of the connection and sign in again. Web sign-in tokens expire, and changing your Apple Account password revokes them.</li>
+    <li><strong>"Request throttled" or "service unavailable"</strong>: CloudKit limits how fast a container can be called. Wait the number of seconds CloudKit suggests and retry. Smaller commits help.</li>
+    <li><strong>A field is missing from the grid</strong>: CloudKit only returns fields that have a value. If the schema isn't loaded (no management token), Mistico infers columns from the records it has fetched.</li>
+    <li><strong>A reference shows "Not found"</strong>: the referenced record was deleted, is in another zone, or is in a database you aren't connected to.</li>
+  </ul>
+
+  <h2 id="known-limitations">Known limitations</h2>
+  <p>{APP_NAME} works with records. Keep using Apple's CloudKit Console to create keys and tokens, deploy or reset schema, read logs and telemetry, and use Act As.</p>
+
+  <h2 id="feedback">Feedback and bug reports</h2>
+  <p>In the TestFlight beta, use <strong>Send Beta Feedback</strong> in TestFlight to attach a screenshot. Otherwise email <a href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`${APP_NAME} bug report`)}`}>{SUPPORT_EMAIL}</a> with your macOS version, the {APP_NAME} version (from About {APP_NAME}), what you did and what happened. Please don't send keys or tokens.</p>
+
+  <h2 id="feature-requests">Feature requests</h2>
+  <p>Tell us what you'd use {APP_NAME} for if it could do one more thing: <a href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`${APP_NAME} feature request`)}`}>{SUPPORT_EMAIL}</a>. Requests from people using the beta shape what we build next.</p>
+</Prose>

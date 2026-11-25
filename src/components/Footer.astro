@@ -1,0 +1,22 @@
+---
+import { APP_NAME, COMPANY_NAME, COMPANY_WEBSITE_URL } from '../config';
+
+const links = [
+  { href: '/cloudkit-console-alternative/', label: 'CloudKit Console alternative' },
+  { href: '/guides/', label: 'Guides' },
+  { href: '/support/', label: 'Support' },
+  { href: '/privacy/', label: 'Privacy' },
+  { href: '/terms/', label: 'Terms' },
+  { href: '/press/', label: 'Press' },
+];
+---
+
+<footer class="site">
+  <div class="wrap">
+    <span>{APP_NAME} by <a href={COMPANY_WEBSITE_URL}>{COMPANY_NAME}</a></span>
+    <nav class="footer-links" aria-label="Footer">
+      {links.map((l, i) => (<>{i > 0 && ' · '}<a href={l.href}>{l.label}</a></>))}
+    </nav>
+    <span class="trademark">CloudKit and iCloud are trademarks of Apple Inc.</span>
+  </div>
+</footer>

@@ -1,0 +1,44 @@
+---
+import Prose from '../layouts/Prose.astro';
+import { APP_NAME, COMPANY_NAME, COMPANY_WEBSITE_URL, SUPPORT_EMAIL, LEGAL_UPDATED, PRICING } from '../config';
+---
+
+<Prose
+  title={`Terms of Use · ${APP_NAME}`}
+  description={`Terms of Use for ${APP_NAME}, including the Pro purchase, the ${PRICING.trial} and Apple's Standard EULA.`}
+  eyebrow="Terms"
+  heading="Terms of Use"
+  updated={LEGAL_UPDATED}
+>
+  <p>These terms cover {APP_NAME} for macOS and this website. {APP_NAME} is made by <a href={COMPANY_WEBSITE_URL}>{COMPANY_NAME}</a>.</p>
+
+  <h2>Licence</h2>
+  <p>{APP_NAME} is licensed to you under Apple's <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Licensed Application End User License Agreement</a> (the Standard EULA). These terms add to it. If they conflict, the Standard EULA wins.</p>
+
+  <h2>{APP_NAME} Pro</h2>
+  <ul>
+    <li>{APP_NAME} is free to download. Pro is a <strong>one-time purchase of {PRICING.pro}</strong> (or the local equivalent shown in the App Store), not a subscription.</li>
+    <li>The <strong>{PRICING.trial}</strong> unlocks Pro features. When it ends, Pro features lock until you buy Pro. Your connections, saved queries and data stay as they are.</li>
+    <li>Purchases are processed by Apple. Refunds are handled by Apple at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</li>
+    <li>Use <strong>Restore Purchases</strong> in the app to unlock Pro on another Mac signed in to the same Apple Account.</li>
+  </ul>
+
+  <h2>Your data and your responsibility</h2>
+  <p>{APP_NAME} reads and writes data in CloudKit containers you have access to, using credentials you provide. You're responsible for the changes you commit, especially in Production. {APP_NAME} adds safeguards (read-only Production by default, staged diffs, type-to-confirm and change-tag conflict checks), but it can't undo a change after CloudKit accepts it, and neither can we. Keep backups or exports of data you can't afford to lose.</p>
+  <p>Your use of CloudKit is also governed by Apple's terms for the Apple Developer Program and iCloud.</p>
+
+  <h2>Beta versions</h2>
+  <p>TestFlight builds are pre-release software. They may have bugs, change or expire. Use them with Development containers where you can.</p>
+
+  <h2>No warranty</h2>
+  <p>{APP_NAME} is provided "as is", to the extent the law allows, as described in the Standard EULA.</p>
+
+  <h2>Trademarks</h2>
+  <p>Apple, CloudKit, iCloud, Mac, macOS and TestFlight are trademarks of Apple Inc. {APP_NAME} is not made or endorsed by Apple.</p>
+
+  <h2>Changes</h2>
+  <p>We may update these terms. The date at the top shows the latest version.</p>
+
+  <h2>Contact</h2>
+  <p><a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a></p>
+</Prose>
