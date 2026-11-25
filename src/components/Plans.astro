@@ -1,0 +1,37 @@
+---
+import { PRICING } from '../config';
+---
+
+<div class="plans">
+  <div class="plan">
+    <h3>Free</h3>
+    <p class="price">$0</p>
+    <ul class="ticks">
+      <li>Unlimited connections</li>
+      <li>Public, Private, and Shared databases</li>
+      <li>Queries, Structure, and References</li>
+      <li>Staged edits and commits in Development</li>
+      <li>Production in read-only mode</li>
+    </ul>
+  </div>
+  <div class="plan featured">
+    <h3>Pro</h3>
+    <p class="price">{PRICING.pro} <span>one-time</span></p>
+    <ul class="ticks">
+      <li>Everything in Free</li>
+      <li>Commit to Production, with type-to-confirm</li>
+      <li>Unlimited saved queries</li>
+      <li>Export to CSV and JSON</li>
+      <li>{PRICING.trial}</li>
+    </ul>
+  </div>
+  <div class="plan">
+    <h3>Business</h3>
+    <p class="price">Per seat</p>
+    <ul class="ticks">
+      <li>Licences for your whole team</li>
+      <li>Invoices for procurement</li>
+      <li>Coming after launch. Tell us what your team needs in the beta.</li>
+    </ul>
+  </div>
+</div>

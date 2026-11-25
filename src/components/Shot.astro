@@ -1,0 +1,15 @@
+---
+// A screenshot that swaps to its dark variant with the system appearance.
+interface Props {
+  name: string; // e.g. "02-main" → /assets/screenshots/web/02-main-{light,dark}.jpg
+  alt: string;
+  eager?: boolean;
+}
+const { name, alt, eager = false } = Astro.props;
+const base = `/assets/screenshots/web/${name}`;
+---
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset={`${base}-dark.jpg`} />
+  <img src={`${base}-light.jpg`} alt={alt} width="1600" height="1000" loading={eager ? 'eager' : 'lazy'} />
+</picture>

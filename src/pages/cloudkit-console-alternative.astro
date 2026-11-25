@@ -1,0 +1,105 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Shot from '../components/Shot.astro';
+import BetaBand from '../components/BetaBand.astro';
+import CtaButton from '../components/CtaButton.astro';
+import Schema from '../components/Schema.astro';
+import { faqPage } from '../data/schema';
+import { PRICE_LINE } from '../config';
+import { CONSOLE_COMPARISON as rows, CONSOLE_FAQ as faq } from '../data/console';
+
+const title = 'Mistico vs CloudKit Console';
+const description =
+  "Looking for a CloudKit Console alternative? Mistico is a native Mac app for browsing, querying, and safely editing CloudKit records, with staged diffs and a Production lock. Here's what it does, and what you'll still use Apple's Console for.";
+
+const cell = (v: string) => (v === 'yes' ? '✓' : v === 'no' ? '—' : v);
+const positive = (v: string) => v !== 'no' && v !== 'Web';
+---
+
+<Layout title={title} description={description}>
+  <Schema slot="head" data={faqPage(faq)} />
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <span class="eyebrow">CloudKit Console alternative</span>
+      <h1>The CloudKit Console, <em>for your data.</em></h1>
+      <p class="lede">Mistico is a native Mac app for the work you do with CloudKit records every day: browsing, querying, fixing, and committing changes safely. Apple's Console still handles keys, schema deploys, and logs.</p>
+      <div class="cta-row">
+        <CtaButton position="comparison-hero" />
+        <a class="btn btn-ghost" href="#compare">Compare features</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="compare">
+    <div class="section-head">
+      <span class="eyebrow">Side by side</span>
+      <h2>What Mistico does, and what stays in the Console.</h2>
+      <p>Most developers use both. Mistico for the data, the CloudKit Console for setup and operations.</p>
+    </div>
+    <div class="vs-table">
+      <table>
+        <thead><tr><th scope="col">Task</th><th scope="col">Mistico</th><th scope="col">CloudKit Console</th></tr></thead>
+        <tbody>
+          {rows.map(([task, mistico, consoleValue]) => (
+            <tr>
+              <th scope="row">{task}</th>
+              <td class={positive(mistico) ? 'yes' : undefined}>{cell(mistico)}</td>
+              <td class={positive(consoleValue) ? 'yes' : undefined}>{cell(consoleValue)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="note">You'll create the server-to-server key or API token that Mistico connects with in Apple's CloudKit Console.</p>
+  </section>
+
+  <section class="block wrap" id="workflow">
+    <div class="section-head">
+      <span class="eyebrow">How it works</span>
+      <h2>Development, review, Production.</h2>
+      <p>Mistico is built around the path a change should take before it reaches your users.</p>
+    </div>
+    <div class="acts">
+      <div class="act">
+        <span class="eyebrow">Development</span>
+        <h3>Work freely.</h3>
+        <p>Connections are grouped by app and badged by environment. Query, filter, and edit test data in a grid that behaves like a Mac app.</p>
+        <div class="shot"><Shot name="01-connections" alt="Connections grouped by app with Development and Production badges." /></div>
+      </div>
+      <div class="act">
+        <span class="eyebrow">Review</span>
+        <h3>Read the diff.</h3>
+        <p>Every edit and delete is staged. Review Diff lists old and new values, and you can revert any one change before you commit.</p>
+        <div class="shot"><Shot name="07-review-diff" alt="The Review Changes sheet." /></div>
+      </div>
+      <div class="act prod">
+        <span class="eyebrow">Production</span>
+        <h3>Unlock on purpose.</h3>
+        <p>Production opens read-only. When you unlock it, a red band marks the window, and committing asks you to type the record type's name.</p>
+        <div class="shot"><Shot name="08-commit-production" alt="Production unlocked with a commit confirmation." /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="faq">
+    <div class="section-head">
+      <span class="eyebrow">Questions</span>
+      <h2>Switching from the CloudKit Console</h2>
+    </div>
+    <div class="faq">
+      {faq.map(([q, a], i) => (
+        <details open={i === 0}>
+          <summary>{q}</summary>
+          <p>{a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <BetaBand
+    title="Try it next to your Console."
+    body="The beta is open on TestFlight. Connect a Development container and see your records in a real Mac app."
+    note={PRICE_LINE}
+    position="comparison-beta"
+  />
+</Layout>

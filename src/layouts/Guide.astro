@@ -1,0 +1,79 @@
+---
+// A guide page: article header, body, "where to next" related guides and the CTA band.
+import type { CollectionEntry } from 'astro:content';
+import { getEntry } from 'astro:content';
+import Layout from './Layout.astro';
+import Schema from '../components/Schema.astro';
+import BetaBand from '../components/BetaBand.astro';
+import { APP_NAME, COMPANY_NAME, COMPANY_WEBSITE_URL, PRICE_LINE, WEBSITE_URL } from '../config';
+import { CLUSTERS } from '../data/guides';
+
+interface Props {
+  guide: CollectionEntry<'guides'>;
+}
+
+const { guide } = Astro.props;
+const { title, description, published, updated, cluster, related } = guide.data;
+const relatedGuides = (await Promise.all(related.map((slug) => getEntry('guides', slug))))
+  .filter((g): g is CollectionEntry<'guides'> => g !== undefined && !g.data.draft);
+
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+const url = `${WEBSITE_URL}/guides/${guide.id}/`;
+
+const article = {
+  '@type': 'Article',
+  headline: title,
+  description,
+  datePublished: iso(published),
+  dateModified: iso(updated ?? published),
+  url,
+  mainEntityOfPage: url,
+  image: `${WEBSITE_URL}/assets/og-image.png`,
+  author: { '@type': 'Organization', name: COMPANY_NAME, url: COMPANY_WEBSITE_URL },
+  publisher: { '@type': 'Organization', name: COMPANY_NAME, url: COMPANY_WEBSITE_URL },
+};
+const breadcrumbs = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Guides', item: `${WEBSITE_URL}/guides/` },
+    { '@type': 'ListItem', position: 2, name: title, item: url },
+  ],
+};
+---
+
+<Layout title={`${title} · ${APP_NAME}`} description={description} type="article">
+  <Schema slot="head" data={article} />
+  <Schema slot="head" data={breadcrumbs} />
+  <article class="prose-page wrap">
+    <header class="prose-head">
+      <nav class="eyebrow crumbs" aria-label="Breadcrumb"><a href="/guides/">Guides</a> · {CLUSTERS[cluster]}</nav>
+      <h1>{title}</h1>
+      <p class="updated">
+        <time datetime={iso(published)}>{fmt(published)}</time>
+        {updated && <> · updated <time datetime={iso(updated)}>{fmt(updated)}</time></>}
+      </p>
+    </header>
+    <div class="prose">
+      <slot />
+    </div>
+
+    {relatedGuides.length > 0 && (
+      <aside class="related" aria-labelledby="related-heading">
+        <h2 id="related-heading">Related guides</h2>
+        <ul class="guide-list">
+          {relatedGuides.map((g) => (
+            <li><a href={`/guides/${g.id}/`}><b>{g.data.title}</b><span>{g.data.description}</span></a></li>
+          ))}
+        </ul>
+      </aside>
+    )}
+  </article>
+
+  <BetaBand
+    title="See your indexes before CloudKit complains."
+    body={`${APP_NAME} is a native Mac app for your CloudKit data: query records, read the schema behind every query, and review each edit as a diff before it reaches iCloud.`}
+    note={PRICE_LINE}
+    position={`guide-${guide.id}`}
+  />
+</Layout>

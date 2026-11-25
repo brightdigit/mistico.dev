@@ -1,0 +1,67 @@
+---
+import Prose from '../layouts/Prose.astro';
+import Shot from '../components/Shot.astro';
+import { APP_NAME, COMPANY_NAME, COMPANY_WEBSITE_URL, PRICING, SUPPORT_EMAIL, WEBSITE_URL } from '../config';
+
+const facts: [string, string][] = [
+  ['Platform', 'macOS'],
+  ['Works with', 'Apple CloudKit: Public, Private and Shared databases'],
+  ['Price', `Free to download. ${APP_NAME} Pro is a one-time ${PRICING.pro} purchase with a ${PRICING.trial}.`],
+  ['Developer', COMPANY_NAME],
+  ['Website', WEBSITE_URL.replace('https://', '')],
+  ['Press contact', SUPPORT_EMAIL],
+];
+
+const shots: [string, string][] = [
+  ['02-main', 'Records in a Development public database, with edits staged.'],
+  ['07-review-diff', 'Review Changes: every edit and delete before it is committed.'],
+  ['08-commit-production', 'Committing to Production asks you to type the record type.'],
+  ['05-structure', 'The Structure view: fields, indexes and security roles.'],
+];
+---
+
+<Prose
+  title={`Press Kit · ${APP_NAME}`}
+  description={`Press kit for ${APP_NAME}, the native Mac app for CloudKit: description, key facts, features, app icon and screenshots.`}
+  eyebrow="Press"
+  heading={`${APP_NAME} press kit`}
+>
+  <p><a class="btn btn-primary" href="/press/mistico-press-kit.zip" download>Download the press kit (.zip, 11 MB)</a></p>
+  <p>App icon in several sizes, 2880px screenshots in light and dark, a 1200×628 share image and this text.</p>
+
+  <h2 id="about">About {APP_NAME}</h2>
+  <p>{APP_NAME} is a native Mac app for CloudKit databases, made by <a href={COMPANY_WEBSITE_URL}>{COMPANY_NAME}</a>. Developers use it to browse and query the records in their app's CloudKit container, read the live schema, review every edit as a diff before it reaches iCloud, and commit to Production only after unlocking it on purpose. It's the day-to-day data tool that Apple's web-based CloudKit Console isn't.</p>
+
+  <h2 id="facts">Key facts</h2>
+  <table>
+    <tbody>
+      {facts.map(([k, v]) => (<tr><th scope="row">{k}</th><td>{v}</td></tr>))}
+    </tbody>
+  </table>
+
+  <h2 id="features">Features</h2>
+  <ul>
+    <li>Query builder with field, operator and value conditions, zones, sorting and saved queries</li>
+    <li>Structure view with each field's Queryable, Sortable and Searchable indexes and security roles</li>
+    <li>References in both directions, with broken references flagged</li>
+    <li>Staged edits, Review Diff and conflict-safe commits using change tags</li>
+    <li>Production opens read-only; commits ask you to type the record type's name</li>
+    <li>Export to CSV and JSON (Pro)</li>
+    <li>Keys and tokens stored in the user's iCloud Keychain; requests go only to Apple</li>
+  </ul>
+
+  <h2 id="screenshots">Screenshots</h2>
+  <p>Full-resolution light and dark versions are in the press kit.</p>
+  <div class="press-shots">
+    {shots.map(([name, caption]) => (
+      <figure class="shot">
+        <Shot name={name} alt={caption} />
+        <figcaption>{caption}</figcaption>
+      </figure>
+    ))}
+  </div>
+
+  <h2 id="contact">Contact</h2>
+  <p>For interviews, review builds or anything else: <a href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`${APP_NAME} press`)}`}>{SUPPORT_EMAIL}</a>.</p>
+  <p class="note">Apple, CloudKit, iCloud, Mac and macOS are trademarks of Apple Inc.</p>
+</Prose>

@@ -1,0 +1,63 @@
+---
+// Interactive copy of Mistico's Production commit dialog. Nothing is sent anywhere.
+---
+
+<form class="confirm" id="confirm-form" data-expected="Player" aria-label="Try the production commit confirmation">
+  <span class="demo-tag">Try it · interactive demo</span>
+  <div class="confirm-head">
+    <div class="confirm-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none"></circle><path d="M8 12.5l2.6 2.6L16 9.5" fill="none"></path></svg>
+    </div>
+    <div>
+      <h3>Commit 2 changes to Production?</h3>
+      <p>2 edits to Player in the Public database. These change live data for every user of iCloud.com.example.Tabletop.</p>
+    </div>
+  </div>
+  <div class="changes">
+    <div><span class="id">77ED8532-…02</span><span>rating: 1898 → 1750</span></div>
+    <div><span class="id">1624FEEB-…03</span><span>handle: jonas → jonas.w</span></div>
+  </div>
+  <label for="confirm-input">Type <b>Player</b> to commit:</label>
+  <input id="confirm-input" autocomplete="off" placeholder="Record type name" spellcheck="false" />
+  <span class="fine">The zone isn't atomic, so each record succeeds or fails on its own.</span>
+  <div class="confirm-actions">
+    <button type="button" class="cancel" id="confirm-cancel">Cancel</button>
+    <button type="submit" class="commit" id="confirm-commit" disabled>Commit</button>
+  </div>
+  <span class="result" id="confirm-result" aria-live="polite"></span>
+</form>
+
+<script>
+  import { track } from '../scripts/analytics';
+
+  const form = document.getElementById('confirm-form') as HTMLFormElement | null;
+  if (form) {
+    const input = document.getElementById('confirm-input') as HTMLInputElement;
+    const commit = document.getElementById('confirm-commit') as HTMLButtonElement;
+    const out = document.getElementById('confirm-result') as HTMLElement;
+    const expected = form.dataset.expected ?? 'Player';
+    let startedTyping = false;
+
+    input.addEventListener('input', () => {
+      if (!startedTyping && input.value !== '') {
+        startedTyping = true;
+        track('Demo Typing Started');
+      }
+      commit.disabled = input.value !== expected;
+      out.textContent = '';
+    });
+    document.getElementById('confirm-cancel')?.addEventListener('click', () => {
+      input.value = '';
+      commit.disabled = true;
+      out.textContent = 'Cancelled. Nothing changed.';
+    });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (input.value !== expected) return;
+      track('Demo Committed');
+      out.textContent = '✓ 2 records saved (demo). Change tags matched, no conflicts.';
+      input.value = '';
+      commit.disabled = true;
+    });
+  }
+</script>

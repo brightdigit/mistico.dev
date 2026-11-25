@@ -1,0 +1,24 @@
+---
+import CtaButton from './CtaButton.astro';
+import { APP_NAME } from '../config';
+const path = Astro.url.pathname;
+const links = [
+  { href: '/#features', label: 'Features' },
+  { href: '/#production', label: 'Production' },
+  { href: '/cloudkit-console-alternative/', label: 'vs. CloudKit Console' },
+  { href: '/#pricing', label: 'Pricing' },
+  { href: '/guides/', label: 'Guides' },
+];
+---
+
+<header class="wrap">
+  <nav class="site">
+    <a class="brand" href="/"><img src="/assets/icon-64.png" alt="" width="32" height="32" />{APP_NAME}</a>
+    <div class="nav-links">
+      {links.map((l) => (
+        <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a>
+      ))}
+    </div>
+    <CtaButton position="nav" short />
+  </nav>
+</header>
