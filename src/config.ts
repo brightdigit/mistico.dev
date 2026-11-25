@@ -9,12 +9,18 @@ export const COMPANY_WEBSITE_URL = 'https://brightdigit.com';
 export const TESTFLIGHT_URL = 'https://testflight.apple.com/join/MISTICO0';
 // Empty until the app is live on the Mac App Store.
 export const APP_STORE_URL = '';
+// Numeric App Store ID (from App Store Connect). Adds the apple-itunes-app Smart App Banner meta when set.
+export const APP_STORE_ID = '';
+
 // Every primary call to action points here. Switch to 'appstore' at launch.
 export const PRIMARY_CTA: 'testflight' | 'appstore' = 'testflight';
 
 if (PRIMARY_CTA === 'appstore' && APP_STORE_URL.trim() === '') {
   throw new Error('APP_STORE_URL is required when PRIMARY_CTA is "appstore"');
 }
+
+// The dismissible "now on the Mac App Store" banner shows on every page once the CTA is the App Store.
+export const SHOW_LAUNCH_BANNER = PRIMARY_CTA === 'appstore';
 
 export const CTA = PRIMARY_CTA === 'appstore'
   ? { url: APP_STORE_URL, label: 'Download on the Mac App Store', short: 'Download' }

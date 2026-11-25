@@ -5,6 +5,9 @@
 // the target has no file in dist/. Paths listed in scripts/check-links.allow
 // are skipped — that is how we can cross-link an article before it is written.
 //
+// With REQUIRE_REAL_CTA=1 it also fails if the dummy TestFlight link
+// (testflight.apple.com/join/MISTICO0) is still on any page (mistico.dev#5).
+//
 // Usage: npm run check:links  (after npm run build)
 
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
@@ -72,10 +75,13 @@ function resolves(path) {
 const allow = readAllowlist();
 const HREF = /\bhref\s*=\s*"([^"]*)"|\bhref\s*=\s*'([^']*)'/gi;
 const broken = new Map(); // path -> Set of source pages
+const DUMMY_CTA = 'testflight.apple.com/join/MISTICO0';
+const dummyPages = [];
 
 for (const file of htmlFiles(DIST)) {
   const html = readFileSync(file, 'utf8');
   const source = '/' + file.slice(DIST.length + 1);
+  if (html.includes(DUMMY_CTA)) dummyPages.push(source);
   let match;
   while ((match = HREF.exec(html)) !== null) {
     const raw = (match[1] ?? match[2] ?? '').trim();
@@ -101,6 +107,16 @@ if (broken.size > 0) {
     '\nFix the link, or add the path to scripts/check-links.allow if the page is coming in a later PR.',
   );
   process.exit(1);
+}
+
+if (dummyPages.length > 0) {
+  const message = `check:links — the dummy TestFlight link (${DUMMY_CTA}) is on ${dummyPages.length} page(s). Set TESTFLIGHT_URL in src/config.ts.`;
+  if (process.env.REQUIRE_REAL_CTA === '1') {
+    console.error(message);
+    for (const page of dummyPages.sort()) console.error(`      ${page}`);
+    process.exit(1);
+  }
+  console.warn(message);
 }
 
 console.log('check:links — all internal links resolve.');

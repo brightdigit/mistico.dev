@@ -1,0 +1,25 @@
+---
+// Dismissible "now on the Mac App Store" banner, shown when SHOW_LAUNCH_BANNER is true.
+import { APP_NAME, CTA } from '../config';
+---
+
+<div class="launch-banner" id="launch-banner" hidden>
+  <div class="wrap">
+    <p><b>{APP_NAME} is now on the Mac App Store.</b> <a href={CTA.url} data-cta="launch-banner">Download it free</a></p>
+    <button type="button" id="launch-banner-close" aria-label="Dismiss">×</button>
+  </div>
+</div>
+
+<script>
+  const KEY = 'mistico-launch-banner-dismissed';
+  const banner = document.getElementById('launch-banner');
+  if (banner) {
+    let dismissed = false;
+    try { dismissed = localStorage.getItem(KEY) === '1'; } catch {}
+    if (!dismissed) banner.hidden = false;
+    document.getElementById('launch-banner-close')?.addEventListener('click', () => {
+      banner.hidden = true;
+      try { localStorage.setItem(KEY, '1'); } catch {}
+    });
+  }
+</script>

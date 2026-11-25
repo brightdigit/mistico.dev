@@ -172,6 +172,13 @@ section.block { padding-block: 112px 0; }
 .beta { display: grid; gap: 12px; justify-items: start; }
 .beta p { font-size: .9rem; margin: 0; }
 
+/* Launch banner and App Store badge */
+.launch-banner { background: var(--accent); color: var(--accent-ink); font-size: .95rem; }
+.launch-banner .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 10px; }
+.launch-banner a { color: inherit; font-weight: 600; }
+.launch-banner button { background: transparent; border: 0; color: inherit; font-size: 1.4rem; line-height: 1; cursor: pointer; padding: 4px 8px; border-radius: 6px; }
+.appstore-badge img { display: block; height: 52px; width: auto; }
+
 /* Long-form pages */
 .prose-page { padding-block: 56px 0; }
 .prose-head { display: grid; gap: 14px; max-width: 760px; margin-bottom: 40px; }

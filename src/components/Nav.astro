@@ -1,5 +1,6 @@
 ---
-import { APP_NAME, CTA } from '../config';
+import CtaButton from './CtaButton.astro';
+import { APP_NAME } from '../config';
 const path = Astro.url.pathname;
 const links = [
   { href: '/#features', label: 'Features' },
@@ -17,6 +18,6 @@ const links = [
         <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a>
       ))}
     </div>
-    <a class="btn btn-primary" href={CTA.url}>{CTA.short}</a>
+    <CtaButton position="nav" short />
   </nav>
 </header>

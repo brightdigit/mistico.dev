@@ -48,6 +48,13 @@ One-time setup in the repo: **Settings ▸ Pages ▸ Source: GitHub Actions**.
 
 4. Turn on **Enforce HTTPS** once the certificate is issued. `.dev` is HSTS-preloaded, so the site doesn't load over plain HTTP at all.
 
+## Calls to action
+
+Every "Join the beta" / "Download" button comes from `src/config.ts`:
+
+- **Beta**: set `TESTFLIGHT_URL` to the public TestFlight link. Until then it's the dummy `…/join/MISTICO0`; `npm run check:links` warns about it, and `REQUIRE_REAL_CTA=1 npm run check:links` fails.
+- **Launch**: set `APP_STORE_URL` and `APP_STORE_ID`, then `PRIMARY_CTA = 'appstore'`. Buttons become the Mac App Store badge, the `apple-itunes-app` Smart App Banner meta is added, and a dismissible "now on the Mac App Store" banner appears on every page. Put Apple's official badge artwork in `public/assets/badges/` (`mac-app-store-black.svg` and `mac-app-store-white.svg`, from Apple's marketing tools); without it the badge falls back to a text button.
+
 ## Before launch
 
 The **Site launch** milestone tracks what's left: GitHub Pages deploy, the domain, the real TestFlight link, privacy/support/terms pages, SEO and link previews, analytics, CI checks, press kit, and guides.

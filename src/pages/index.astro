@@ -4,7 +4,8 @@ import Shot from '../components/Shot.astro';
 import Plans from '../components/Plans.astro';
 import BetaBand from '../components/BetaBand.astro';
 import ProductionConfirm from '../components/ProductionConfirm.astro';
-import { CTA, PRICE_LINE } from '../config';
+import CtaButton from '../components/CtaButton.astro';
+import { PRICE_LINE } from '../config';
 
 const title = 'Mistico';
 const description =
@@ -18,7 +19,7 @@ const description =
       <h1>Your CloudKit data, in an app <em>that feels like a Mac.</em></h1>
       <p class="lede">Browse records, query with real conditions, read your schema, and review every edit as a diff before it reaches iCloud.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href={CTA.url}>{CTA.label}</a>
+        <CtaButton position="hero" />
         <a class="btn btn-ghost" href="#features">See the features</a>
         <small>{PRICE_LINE}</small>
       </div>

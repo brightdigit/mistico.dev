@@ -1,0 +1,25 @@
+---
+// "Download on the Mac App Store" badge. Uses Apple's official artwork when it's in
+// public/assets/badges/ (download from https://tools.applemarketingtools.com, black and white,
+// as mac-app-store-black.svg and mac-app-store-white.svg). Falls back to a plain button.
+import { existsSync } from 'node:fs';
+import { APP_STORE_URL } from '../config';
+
+interface Props {
+  position: string; // analytics label: hero, nav, pricing, beta, comparison...
+}
+const { position } = Astro.props;
+const dir = new URL('../../public/assets/badges/', import.meta.url);
+const hasArtwork = existsSync(new URL('mac-app-store-black.svg', dir)) && existsSync(new URL('mac-app-store-white.svg', dir));
+---
+
+<a class:list={['appstore-badge', { 'btn btn-primary': !hasArtwork }]} href={APP_STORE_URL} data-cta={position}>
+  {hasArtwork ? (
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="/assets/badges/mac-app-store-white.svg" />
+      <img src="/assets/badges/mac-app-store-black.svg" alt="Download on the Mac App Store" width="156" height="40" />
+    </picture>
+  ) : (
+    'Download on the Mac App Store'
+  )}
+</a>

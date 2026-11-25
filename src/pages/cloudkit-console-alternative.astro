@@ -2,7 +2,8 @@
 import Layout from '../layouts/Layout.astro';
 import Shot from '../components/Shot.astro';
 import BetaBand from '../components/BetaBand.astro';
-import { CTA, PRICE_LINE, PRICING } from '../config';
+import CtaButton from '../components/CtaButton.astro';
+import { PRICE_LINE, PRICING } from '../config';
 
 const title = 'Mistico vs CloudKit Console';
 const description =
@@ -43,7 +44,7 @@ const faq: [string, string][] = [
       <h1>The CloudKit Console, <em>for your data.</em></h1>
       <p class="lede">Mistico is a native Mac app for the work you do with CloudKit records every day: browsing, querying, fixing, and committing changes safely. Apple's Console still handles keys, schema deploys, and logs.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href={CTA.url}>{CTA.label}</a>
+        <CtaButton position="comparison-hero" />
         <a class="btn btn-ghost" href="#compare">Compare features</a>
       </div>
     </div>
@@ -119,5 +120,6 @@ const faq: [string, string][] = [
     title="Try it next to your Console."
     body="The beta is open on TestFlight. Connect a Development container and see your records in a real Mac app."
     note={PRICE_LINE}
+    position="comparison-beta"
   />
 </Layout>

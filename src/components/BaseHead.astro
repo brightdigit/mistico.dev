@@ -1,5 +1,5 @@
 ---
-import { APP_NAME, WEBSITE_URL } from '../config';
+import { APP_NAME, APP_STORE_ID, WEBSITE_URL } from '../config';
 
 interface Props {
   title: string;
@@ -16,6 +16,7 @@ const ogImage = `${WEBSITE_URL}/assets/app-icon.png`;
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>{title}</title>
 <meta name="description" content={description} />
+{APP_STORE_ID && <meta name="apple-itunes-app" content={`app-id=${APP_STORE_ID}`} />}
 <link rel="canonical" href={canonicalURL.href} />
 <link rel="icon" href="/assets/app-icon.png" type="image/png" />
 <link rel="apple-touch-icon" href="/assets/app-icon.png" />
