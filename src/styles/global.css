@@ -172,6 +172,31 @@ section.block { padding-block: 112px 0; }
 .beta { display: grid; gap: 12px; justify-items: start; }
 .beta p { font-size: .9rem; margin: 0; }
 
+/* Long-form pages */
+.prose-page { padding-block: 56px 0; }
+.prose-head { display: grid; gap: 14px; max-width: 760px; margin-bottom: 40px; }
+.prose-head h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.05; }
+.prose-head .updated { color: var(--muted); font-size: .92rem; }
+.prose { max-width: 720px; }
+.prose > * + * { margin-top: 16px; }
+.prose h2 { font-size: clamp(1.5rem, 3vw, 1.9rem); line-height: 1.15; margin-top: 48px; }
+.prose h3 { font-size: 1.2rem; margin-top: 32px; }
+.prose p, .prose li { color: var(--ink); }
+.prose ul, .prose ol { padding-left: 1.3em; }
+.prose li + li { margin-top: 6px; }
+.prose pre { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; overflow-x: auto; font: 400 .86rem/1.55 var(--mono); }
+.prose pre code { font-size: inherit; }
+.prose blockquote { margin-left: 0; padding-left: 16px; border-left: 3px solid var(--line); color: var(--muted); }
+.prose table { width: 100%; border-collapse: collapse; font-size: .95rem; display: block; overflow-x: auto; }
+.prose th, .prose td { text-align: left; padding: 10px 12px; border-top: 1px solid var(--line); vertical-align: top; }
+.prose thead th { border-top: 0; font: 500 .78rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.prose .faq { margin-top: 16px; }
+.quick-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; padding: 0 !important; list-style: none; }
+.quick-links li { margin: 0 !important; }
+.quick-links a { display: block; height: 100%; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); text-decoration: none; font-weight: 600; }
+.quick-links a span { display: block; font-weight: 400; color: var(--muted); font-size: .9rem; margin-top: 2px; }
+.quick-links a:hover { border-color: var(--accent); }
+
 footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-block: 32px; color: var(--muted); font-size: .9rem; }
 footer.site a { color: var(--muted); }
 

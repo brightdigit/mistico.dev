@@ -26,3 +26,8 @@ export const PRICING = {
   trial: '14-day free trial',
 } as const;
 export const PRICE_LINE = `Free to download · Pro is a one-time ${PRICING.pro}`;
+
+// Support, privacy, terms and press pages use this. Set up the mailbox or forwarding (mistico.dev#7).
+export const SUPPORT_EMAIL = 'support@mistico.dev';
+// Shown as "Last updated" on the privacy policy and terms.
+export const LEGAL_UPDATED = '2026-11-25';
