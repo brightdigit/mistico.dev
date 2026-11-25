@@ -14,7 +14,8 @@
     "check": "npm run check:links && npm run check:schema",
     "lighthouse": "lhci autorun",
     "generate:press-kit": "node scripts/generate-press-kit-zip.js",
-    "prebuild": "npm run generate:press-kit"
+    "prebuild": "npm run generate:press-kit",
+    "qa": "node scripts/qa.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",

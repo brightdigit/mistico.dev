@@ -8,8 +8,12 @@ Marketing site for **Mistico**, a native macOS client for CloudKit databases. Bu
 npm install
 npm run dev          # http://localhost:4321
 npm run build        # static site in dist/
-npm run check:links  # after a build
+npm run check        # links + JSON-LD, after a build
+npm run lighthouse   # Lighthouse CI budgets, after a build
+npm run qa           # screenshots at 4 widths × light/dark, demo, keyboard and overflow checks
 ```
+
+`npm run qa` needs Playwright with Chromium (`npm i --no-save playwright`); it writes screenshots to `qa-output/`.
 
 Node 24 (see `.mise.toml`).
 
