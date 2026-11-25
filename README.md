@@ -21,10 +21,15 @@ Node 24 (see `.mise.toml`).
 | `src/components/` | Head tags, nav, footer, screenshots, pricing, beta band, the Production type-to-confirm demo |
 | `src/config.ts` | Links, pricing and the primary call to action, in one place |
 | `src/styles/global.css` | Site styles and light/dark tokens |
-| `public/assets/` | App icon and 1600px web screenshots (light and dark) |
+| `public/assets/` | App icon, generated icons and share image, and 1600px web screenshots (light and dark) |
+| `src/data/` | Comparison table, FAQs, JSON-LD and llms.txt content shared by pages |
 | `media/screenshots/` | Original 2880px screenshots from build v0.26.1101, for the press kit. Not deployed. |
 | `research/cloudkit-pain-points.md` | What developers find painful about managing CloudKit containers, with sources. Source material for site copy and guides. |
 | `designs/` | The four original design directions (open `designs/index.html` from a local server at the repo root). Not deployed. |
+
+## Icons and share image
+
+`npm run generate:icons` builds `public/favicon-32.png`, `public/apple-touch-icon.png`, `public/assets/icon-64.png`, `public/assets/icon-512.png` and the 1200×628 `public/assets/og-image.png`. It reads `media/app-icon-1024.png` if it exists, otherwise the 164px `public/assets/app-icon.png`. Export the real 1024px icon from the app's asset catalog to `media/app-icon-1024.png` and rerun it. The outputs are committed.
 
 ## Deploy
 

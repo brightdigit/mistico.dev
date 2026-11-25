@@ -2,6 +2,8 @@
 import Prose from '../layouts/Prose.astro';
 import { APP_NAME, SUPPORT_EMAIL, CTA } from '../config';
 import { SUPPORT_FAQ } from '../data/support';
+import Schema from '../components/Schema.astro';
+import { faqPage } from '../data/schema';
 ---
 
 <Prose
@@ -10,6 +12,7 @@ import { SUPPORT_FAQ } from '../data/support';
   eyebrow="Support"
   heading="How can we help?"
 >
+  <Schema slot="head" data={faqPage(SUPPORT_FAQ.flatMap((t) => t.items))} />
   <p>Most questions are answered below. If yours isn't, email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> and a person will reply, usually within two working days.</p>
 
   <h2 id="quick-links">Quick links</h2>

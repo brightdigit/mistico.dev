@@ -5,6 +5,8 @@ import Plans from '../components/Plans.astro';
 import BetaBand from '../components/BetaBand.astro';
 import ProductionConfirm from '../components/ProductionConfirm.astro';
 import CtaButton from '../components/CtaButton.astro';
+import Schema from '../components/Schema.astro';
+import { softwareApplication } from '../data/schema';
 import { PRICE_LINE } from '../config';
 
 const title = 'Mistico';
@@ -13,6 +15,7 @@ const description =
 ---
 
 <Layout title={title} description={description}>
+  <Schema slot="head" data={softwareApplication(description)} />
   <section class="hero wrap">
     <div class="hero-copy">
       <span class="eyebrow">A CloudKit database client for macOS</span>

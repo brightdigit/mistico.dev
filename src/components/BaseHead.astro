@@ -4,33 +4,49 @@ import { APP_NAME, APP_STORE_ID, WEBSITE_URL } from '../config';
 interface Props {
   title: string;
   description: string;
+  image?: string; // path under the site, 1200×628
+  imageAlt?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
 }
 
-const { title, description } = Astro.props;
+const {
+  title,
+  description,
+  image = '/assets/og-image.png',
+  imageAlt = `${APP_NAME}, a native Mac app for CloudKit, showing records in a Development database.`,
+  type = 'website',
+  noindex = false,
+} = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-// Placeholder share image until the 1200×628 Open Graph image exists (mistico.dev#8).
-const ogImage = `${WEBSITE_URL}/assets/app-icon.png`;
+const ogImage = new URL(image, WEBSITE_URL).href;
 ---
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>{title}</title>
 <meta name="description" content={description} />
+{noindex && <meta name="robots" content="noindex" />}
 {APP_STORE_ID && <meta name="apple-itunes-app" content={`app-id=${APP_STORE_ID}`} />}
 <link rel="canonical" href={canonicalURL.href} />
-<link rel="icon" href="/assets/app-icon.png" type="image/png" />
-<link rel="apple-touch-icon" href="/assets/app-icon.png" />
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="sitemap" href="/sitemap-index.xml" />
 
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:type" content="website" />
+<meta property="og:type" content={type} />
 <meta property="og:url" content={canonicalURL.href} />
 <meta property="og:site_name" content={APP_NAME} />
 <meta property="og:image" content={ogImage} />
-<meta name="twitter:card" content="summary" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="628" />
+<meta property="og:image:alt" content={imageAlt} />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImage} />
+<meta name="twitter:image:alt" content={imageAlt} />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" />

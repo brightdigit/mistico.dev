@@ -6,18 +6,16 @@ import LaunchBanner from '../components/LaunchBanner.astro';
 import { SHOW_LAUNCH_BANNER } from '../config';
 import '../styles/global.css';
 
-interface Props {
-  title: string;
-  description: string;
-}
+type Props = import('astro').ComponentProps<typeof BaseHead>;
 
-const { title, description } = Astro.props;
+const props = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <BaseHead title={title} description={description} />
+    <BaseHead {...props} />
+    <slot name="head" />
   </head>
   <body>
     {SHOW_LAUNCH_BANNER && <LaunchBanner />}

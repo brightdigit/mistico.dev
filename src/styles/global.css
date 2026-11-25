@@ -179,6 +179,8 @@ section.block { padding-block: 112px 0; }
 .launch-banner button { background: transparent; border: 0; color: inherit; font-size: 1.4rem; line-height: 1; cursor: pointer; padding: 4px 8px; border-radius: 6px; }
 .appstore-badge img { display: block; height: 52px; width: auto; }
 
+.not-found { padding-block: 96px 40px; }
+
 /* Long-form pages */
 .prose-page { padding-block: 56px 0; }
 .prose-head { display: grid; gap: 14px; max-width: 760px; margin-bottom: 40px; }
