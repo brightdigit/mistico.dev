@@ -1,0 +1,22 @@
+---
+import { APP_NAME, CTA } from '../config';
+const path = Astro.url.pathname;
+const links = [
+  { href: '/#features', label: 'Features' },
+  { href: '/#production', label: 'Production' },
+  { href: '/cloudkit-console-alternative/', label: 'vs. CloudKit Console' },
+  { href: '/#pricing', label: 'Pricing' },
+];
+---
+
+<header class="wrap">
+  <nav class="site">
+    <a class="brand" href="/"><img src="/assets/app-icon.png" alt="" width="32" height="32" />{APP_NAME}</a>
+    <div class="nav-links">
+      {links.map((l) => (
+        <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a>
+      ))}
+    </div>
+    <a class="btn btn-primary" href={CTA.url}>{CTA.short}</a>
+  </nav>
+</header>

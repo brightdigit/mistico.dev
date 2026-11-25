@@ -1,0 +1,22 @@
+---
+import { CTA } from '../config';
+interface Props {
+  title: string;
+  body: string;
+  note: string;
+}
+const { title, body, note } = Astro.props;
+---
+
+<section class="beta-band" id="beta">
+  <div class="wrap">
+    <div>
+      <h2>{title}</h2>
+      <p>{body}</p>
+    </div>
+    <div class="beta">
+      <a class="btn btn-primary" href={CTA.url}>{CTA.label}</a>
+      <p>{note}</p>
+    </div>
+  </div>
+</section>

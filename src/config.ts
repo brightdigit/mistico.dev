@@ -1,0 +1,28 @@
+// The one place for links, pricing and brand strings. Pages and components read these.
+
+export const APP_NAME = 'Mistico';
+export const WEBSITE_URL = 'https://mistico.dev';
+export const COMPANY_NAME = 'BrightDigit';
+export const COMPANY_WEBSITE_URL = 'https://brightdigit.com';
+
+// Dummy until the public TestFlight link exists (mistico.dev#5).
+export const TESTFLIGHT_URL = 'https://testflight.apple.com/join/MISTICO0';
+// Empty until the app is live on the Mac App Store.
+export const APP_STORE_URL = '';
+// Every primary call to action points here. Switch to 'appstore' at launch.
+export const PRIMARY_CTA: 'testflight' | 'appstore' = 'testflight';
+
+if (PRIMARY_CTA === 'appstore' && APP_STORE_URL.trim() === '') {
+  throw new Error('APP_STORE_URL is required when PRIMARY_CTA is "appstore"');
+}
+
+export const CTA = PRIMARY_CTA === 'appstore'
+  ? { url: APP_STORE_URL, label: 'Download on the Mac App Store', short: 'Download' }
+  : { url: TESTFLIGHT_URL, label: 'Join the TestFlight beta', short: 'Join the beta' };
+
+// Keep identical to App Store Connect (brightdigit/Mistico#172).
+export const PRICING = {
+  pro: '$39.99',
+  trial: '14-day free trial',
+} as const;
+export const PRICE_LINE = `Free to download · Pro is a one-time ${PRICING.pro}`;

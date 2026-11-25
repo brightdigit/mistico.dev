@@ -1,0 +1,134 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Shot from '../components/Shot.astro';
+import Plans from '../components/Plans.astro';
+import BetaBand from '../components/BetaBand.astro';
+import ProductionConfirm from '../components/ProductionConfirm.astro';
+import { CTA, PRICE_LINE } from '../config';
+
+const title = 'Mistico';
+const description =
+  'Mistico is a native Mac app for CloudKit and a CloudKit Console alternative for your data: browse and query records, review every edit as a diff, and keep Production locked until you mean it.';
+---
+
+<Layout title={title} description={description}>
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <span class="eyebrow">A CloudKit database client for macOS</span>
+      <h1>Your CloudKit data, in an app <em>that feels like a Mac.</em></h1>
+      <p class="lede">Browse records, query with real conditions, read your schema, and review every edit as a diff before it reaches iCloud.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href={CTA.url}>{CTA.label}</a>
+        <a class="btn btn-ghost" href="#features">See the features</a>
+        <small>{PRICE_LINE}</small>
+      </div>
+    </div>
+    <div class="hero-shot">
+      <Shot name="02-main" eager alt="Mistico showing the Player record type in a development public database, with three edited rows and one deleted row staged." />
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="wrap">
+      <div><b>Public, Private, Shared</b><span>All three databases, one sidebar</span></div>
+      <div><b>Live schema</b><span>Indexes and security roles</span></div>
+      <div><b>Staged edits</b><span>Review the diff, then commit</span></div>
+      <div><b>Production lock</b><span>Unlock on purpose, confirm by name</span></div>
+    </div>
+  </div>
+
+  <section class="block wrap" id="why">
+    <div class="section-head">
+      <span class="eyebrow">Why it exists</span>
+      <h2>CloudKit is a great backend with a hard-to-love console.</h2>
+      <p>Developers keep running into the same walls when they manage a container by hand in the CloudKit Console.</p>
+    </div>
+    <div class="pains">
+      <article class="pain">
+        <h3>Queries fail without an index</h3>
+        <p>Records can't even be listed until <code>recordName</code> has a Queryable index, and the errors don't always name the right field. You find out after you hit Run.</p>
+        <p class="quote">Field 'recordName' is not marked queryable</p>
+      </article>
+      <article class="pain">
+        <h3>Production changes are forever</h3>
+        <p>Schema deployed to Production can't be removed, and Development and Production look the same in the CloudKit Console. One wrong tab changes live data for every user.</p>
+        <p class="quote">"you can't delete record types or fields that are already in production"</p>
+      </article>
+      <article class="pain">
+        <h3>No preview, no undo</h3>
+        <p>The CloudKit Console has no batch edit, no diff, and no history. Developers who delete or overwrite the wrong records are told the data can't be recovered.</p>
+        <p class="quote">serverRecordChanged</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="block wrap" id="features">
+    <div class="section-head">
+      <span class="eyebrow">Features</span>
+      <h2>Everything in your container, a click apart.</h2>
+    </div>
+
+    <div class="feature">
+      <div class="feature-copy">
+        <h3>Query the way you think about the data.</h3>
+        <p>Build conditions from fields, operators, and values. Pick a zone, sort by any Sortable field, and save the queries you run every week.</p>
+        <ul class="ticks"><li>Field, operator, value conditions</li><li>Zone picker and sort order</li><li>Saved queries in folders</li><li>Count Exactly when you need the real total</li></ul>
+      </div>
+      <div class="shot"><Shot name="04-query-tab" alt="The query tab with Match records sorted by startedAt, descending." /></div>
+    </div>
+
+    <div class="feature flip">
+      <div class="feature-copy">
+        <h3>See the schema behind every query.</h3>
+        <p>The Structure view lists each field's type with its Queryable, Sortable, and Searchable indexes, plus the system fields and security roles for <code>_creator</code>, <code>_icloud</code>, and <code>_world</code>.</p>
+        <ul class="ticks"><li>Live schema with a management token</li><li>Or read a .ckdb file, or infer it from results</li><li>Know why a query will fail before you run it</li></ul>
+      </div>
+      <div class="shot"><Shot name="05-structure" alt="The Structure view for Player, listing fields, indexes and security roles." /></div>
+    </div>
+
+    <div class="feature">
+      <div class="feature-copy">
+        <h3>Follow references in both directions.</h3>
+        <p>Select a record and see what it points to and what points back. Mistico tells you when a reference target is missing, or when a field can't be searched because it isn't Queryable.</p>
+        <ul class="ticks"><li>Points to and Referenced by panes</li><li>Broken references flagged as Not found</li></ul>
+      </div>
+      <div class="shot"><Shot name="06-references" alt="The References view for a Match record." /></div>
+    </div>
+
+    <div class="feature flip">
+      <div class="feature-copy">
+        <h3>Review every change before you commit.</h3>
+        <p>Edits stage locally. Review Diff shows each field's old and new value, and you can revert any single change. Commits carry each record's original change tag, so if someone changed a record after you loaded it, you get a conflict instead of silently overwriting their work.</p>
+      </div>
+      <div class="shot"><Shot name="07-review-diff" alt="The Review Changes sheet listing three edits and one delete." /></div>
+    </div>
+  </section>
+
+  <section class="prod-band" id="production">
+    <div class="wrap">
+      <div class="prod-copy">
+        <span class="pill">PRODUCTION · LOCKED</span>
+        <h2>Edit <span>production</span> without holding your breath.</h2>
+        <p>Every connection carries its environment badge. Production opens read-only, a red band runs across the window when you unlock it, and committing asks you to type the record type's name.</p>
+        <div class="badges"><span class="badge dev">DEVELOPMENT</span><span class="badge prod">PRODUCTION</span></div>
+      </div>
+      <ProductionConfirm />
+    </div>
+  </section>
+
+  <section class="block wrap" id="pricing">
+    <div class="section-head">
+      <span class="eyebrow">Pricing</span>
+      <h2>Free for Development. Pro when it's Production.</h2>
+      <p>Download Mistico free. Try Pro for 14 days, then buy it once.</p>
+    </div>
+    <Plans />
+    <p class="note">Coming from the CloudKit Console? <a href="/cloudkit-console-alternative/">See how Mistico compares</a>.</p>
+  </section>
+
+  <BetaBand
+    title="Try Mistico before it ships."
+    body="The beta is open on TestFlight. Connect a Development container, poke around, and tell us what breaks."
+    note="Needs TestFlight for Mac. Keys and tokens are stored in your iCloud Keychain."
+  />
+</Layout>
