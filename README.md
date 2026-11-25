@@ -32,6 +32,22 @@ Node 24 (see `.mise.toml`).
 
 One-time setup in the repo: **Settings ▸ Pages ▸ Source: GitHub Actions**.
 
+## Domain
+
+`public/CNAME` tells GitHub Pages to serve the site at `mistico.dev`. The rest is set up by hand:
+
+1. Verify `mistico.dev` for the brightdigit org (**Org settings ▸ Pages ▸ Verified domains**) so nobody else can claim it.
+2. Set the custom domain to `mistico.dev` in **Settings ▸ Pages**.
+3. DNS at the registrar:
+
+   | Host | Type | Value |
+   | --- | --- | --- |
+   | `@` | A | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` |
+   | `@` | AAAA | `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` |
+   | `www` | CNAME | `brightdigit.github.io` |
+
+4. Turn on **Enforce HTTPS** once the certificate is issued. `.dev` is HSTS-preloaded, so the site doesn't load over plain HTTP at all.
+
 ## Before launch
 
 The **Site launch** milestone tracks what's left: GitHub Pages deploy, the domain, the real TestFlight link, privacy/support/terms pages, SEO and link previews, analytics, CI checks, press kit, and guides.
