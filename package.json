@@ -28,6 +28,7 @@
   "devDependencies": {
     "@lhci/cli": "^0.15.1",
     "archiver": "^7.0.1",
+    "astro-agentation": "github:gautierlp/astro-agentation",
     "sharp": "^0.34.5"
   }
 }
