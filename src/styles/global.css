@@ -1,5 +1,5 @@
 /* mistico.dev — Native Mac base with the Production Lock section.
-   Layout: left-aligned copy, oversized screenshots that bleed right, alternating feature rows;
+   Layout: left-aligned copy, screenshots inside the content column, alternating feature rows;
    the Production section is the one loud moment (red dashed band + live type-to-confirm demo). */
 :root {
   --bg: #f7f7fb;
@@ -63,7 +63,7 @@ nav.site { display: flex; align-items: center; justify-content: space-between; g
 .lede { font-size: 1.25rem; color: var(--muted); max-width: 40em; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .cta-row small { color: var(--muted); font-size: .9rem; }
-.hero-shot { margin-top: 56px; margin-right: calc(-1 * max(24px, (100vw - 1180px) / 2 + 24px)); }
+.hero-shot { margin-top: 56px; }
 .hero-shot img, .shot img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: var(--shadow); }
 
 /* Strip */
@@ -227,7 +227,6 @@ footer.site a { color: var(--muted); }
   .strip .wrap, .pains, .plans, .acts, .beta-band .wrap, .prod-band .wrap { grid-template-columns: minmax(0, 1fr); }
   .feature, .feature.flip { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: 40px; }
   .feature.flip .feature-copy { order: 0; }
-  .hero-shot { margin-right: 0; }
   section.block { padding-block: 72px 0; }
 }
 @media (prefers-reduced-motion: no-preference) {

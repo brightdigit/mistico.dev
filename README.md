@@ -5,6 +5,13 @@ Marketing site for **Mistico**, a native macOS client for CloudKit databases. Bu
 ## Develop
 
 ```sh
+make                 # install dependencies if needed, then run the dev server
+make help            # list all targets (setup, build, preview, check, lighthouse, qa, icons, clean)
+```
+
+Or call npm directly:
+
+```sh
 npm install
 npm run dev          # http://localhost:4321
 npm run build        # static site in dist/
