@@ -2,6 +2,7 @@
 # Uses mise (see .mise.toml) for Node 24 when it is installed, otherwise the npm on PATH.
 
 NPM := $(if $(shell command -v mise 2>/dev/null),mise exec -- npm,npm)
+PORT ?=
 
 .DEFAULT_GOAL := dev
 .PHONY: help setup install dev build preview check lighthouse qa icons assets clean
@@ -19,8 +20,8 @@ node_modules: package.json package-lock.json
 
 install: node_modules ## Install npm dependencies if package files changed
 
-dev: node_modules ## Start the dev server at http://localhost:4321
-	$(NPM) run dev
+dev: node_modules ## Start the dev server at http://localhost:4321 (override with PORT=4322)
+	$(NPM) run dev$(if $(PORT), -- --port $(PORT))
 
 build: node_modules ## Build the static site into dist/
 	$(NPM) run build
