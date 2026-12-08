@@ -2,8 +2,9 @@
 // Generates the favicon set and the Open Graph share image from the app icon.
 //
 // Source icon: media/app-icon-1024.png if present (export it from the app's asset
-// catalog), otherwise public/assets/app-icon.png. The icon is masked to the macOS
-// rounded-rect shape so stray background in the corners never shows.
+// catalog), otherwise public/assets/app-icon.png. An icon exported by Icon Composer
+// (the app repo's `make icons`) already has Apple's shape and transparent corners and is
+// used as-is; a square source is masked to a rounded rect so stray background never shows.
 //
 // Outputs (committed, so the build doesn't need sharp):
 //   public/favicon-32.png, public/apple-touch-icon.png (180px),
@@ -22,8 +23,16 @@ const FALLBACK = join(ROOT, 'public', 'assets', 'app-icon.png');
 const source = existsSync(HI_RES) ? HI_RES : FALLBACK;
 const HERO = join(ROOT, 'media', 'screenshots', '02-main-dark.png');
 
-/** The icon at `size`px, clipped to a rounded rect (macOS icon corner radius ≈ 22.5%). */
+/** True if the source's top-left pixel is transparent, i.e. it is already shaped. */
+async function isShaped() {
+  const { data, info } = await sharp(source).ensureAlpha().extract({ left: 0, top: 0, width: 1, height: 1 }).raw().toBuffer({ resolveWithObject: true });
+  return data[info.channels - 1] === 0;
+}
+const SHAPED = await isShaped();
+
+/** The icon at `size`px; a square source is clipped to a rounded rect (corner radius ≈ 22.5%). */
 async function icon(size) {
+  if (SHAPED) return sharp(source).resize(size, size, { fit: 'cover', kernel: 'lanczos3' }).png().toBuffer();
   const r = Math.round(size * 0.225);
   const mask = Buffer.from(
     `<svg width="${size}" height="${size}"><rect width="${size}" height="${size}" rx="${r}" ry="${r}"/></svg>`,
@@ -76,7 +85,7 @@ async function ogImage() {
   return sharp(out).extract({ left: 0, top: 0, width: W, height: H }).toBuffer();
 }
 
-console.log(`generate:icons — from ${source.slice(ROOT.length + 1)}`);
+console.log(`generate:icons — from ${source.slice(ROOT.length + 1)}${SHAPED ? ' (already shaped, not masked)' : ''}`);
 await write(await icon(32), 'public/favicon-32.png');
 await write(await sharp(await icon(180)).flatten({ background: '#ffffff' }).toBuffer(), 'public/apple-touch-icon.png');
 await write(await icon(64), 'public/assets/icon-64.png');

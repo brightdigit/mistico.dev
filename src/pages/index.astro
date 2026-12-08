@@ -7,7 +7,7 @@ import ProductionConfirm from '../components/ProductionConfirm.astro';
 import CtaButton from '../components/CtaButton.astro';
 import Schema from '../components/Schema.astro';
 import { softwareApplication } from '../data/schema';
-import { PRICE_LINE } from '../config';
+import { PRICE_LINE, PRICING } from '../config';
 
 const title = 'Mistico';
 const description =
@@ -124,7 +124,7 @@ const description =
     <div class="section-head">
       <span class="eyebrow">Pricing</span>
       <h2>Free for Development. Pro when it's Production.</h2>
-      <p>Download Mistico free. Try Pro for 14 days, then buy it once.</p>
+      <p>Download Mistico free. {PRICING.summary}.</p>
     </div>
     <Plans />
     <div class="cta-row plans-cta"><CtaButton position="pricing" /><small>{PRICE_LINE}</small></div>

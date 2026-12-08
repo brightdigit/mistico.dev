@@ -5,6 +5,13 @@ Marketing site for **Mistico**, a native macOS client for CloudKit databases. Bu
 ## Develop
 
 ```sh
+make                 # install dependencies if needed, then run the dev server
+make help            # list all targets (setup, build, preview, check, lighthouse, qa, icons, clean)
+```
+
+Or call npm directly:
+
+```sh
 npm install
 npm run dev          # http://localhost:4321
 npm run build        # static site in dist/
@@ -27,15 +34,26 @@ Node 24 (see `.mise.toml`).
 | `src/styles/global.css` | Site styles and light/dark tokens |
 | `public/assets/` | App icon, generated icons and share image, and 1600px web screenshots (light and dark) |
 | `src/data/` | Comparison table, FAQs, JSON-LD and llms.txt content shared by pages |
-| `media/screenshots/` | Original 2880px screenshots from build v0.26.1101. Not deployed directly; zipped into the press kit. |
+| `media/app-assets/` | Icons, screenshots and `manifest.json` copied by hand from the app repo's `Marketing/Web/`. See App assets below. |
+| `media/screenshots/` | Original 2880px screenshots (the build is in `media/app-assets.json`). Not deployed directly; zipped into the press kit. |
 | `src/content/guides/` | CloudKit guides (Markdown), published at `/guides/<slug>/`. See `docs/content-guide.md` |
 | `docs/` | `positioning.md` (what we claim and never claim) and `content-guide.md` (how guides are written) |
 | `research/cloudkit-pain-points.md` | What developers find painful about managing CloudKit containers, with sources. Source material for site copy and guides. |
 | `designs/` | The four original design directions (open `designs/index.html` from a local server at the repo root). Not deployed. |
 
-## Icons and share image
+## App assets: icons and screenshots
 
-`npm run generate:icons` builds `public/favicon-32.png`, `public/apple-touch-icon.png`, `public/assets/icon-64.png`, `public/assets/icon-512.png` and the 1200×628 `public/assets/og-image.png`. It reads `media/app-icon-1024.png` if it exists, otherwise the 164px `public/assets/app-icon.png`. Export the real 1024px icon from the app's asset catalog to `media/app-icon-1024.png` and rerun it. The outputs are committed.
+The app repo (Mistico) exports the icon and screenshots. Copying them here is a manual step:
+
+1. In the app repo, run `make web-assets`. It runs `make icons` (exports from Icon Composer) and `make screenshots` (takes over the screen), and writes `Marketing/Web/`. To update only the icon, run `make icons`.
+2. Copy the contents of the app repo's `Marketing/Web/` (`icons/`, `screenshots/`, `manifest.json`) into `media/app-assets/` here, using Finder or `cp -R`.
+3. Run `make assets`. It:
+   - copies `icons/app-icon-1024.png` (already rounded by Icon Composer, so it isn't masked again) and any `app-icon-macos-*.png` into `media/`
+   - copies the 2880px screenshots into `media/screenshots/` and writes 1600px JPGs into `public/assets/screenshots/web/`
+   - records the app build in `media/app-assets.json`
+   - then runs `npm run generate:icons`, which builds `public/favicon-32.png`, `public/apple-touch-icon.png`, `public/assets/icon-64.png`, `public/assets/icon-512.png` and the 1200×628 `public/assets/og-image.png` from `media/app-icon-1024.png` (falling back to the 164px `public/assets/app-icon.png`)
+
+If you add a new screenshot, also add it to the page with `Shot.astro`.
 
 ## Press kit
 
@@ -80,6 +98,6 @@ Done in code; these steps need a person:
 - [ ] Create the public TestFlight link and set `TESTFLIGHT_URL`; then set the repo variable `REQUIRE_REAL_CTA=1` (#5).
 - [ ] Check every Console claim on `/cloudkit-console-alternative/` against the live CloudKit Console (#6).
 - [ ] Check `/privacy/` and the support FAQ against the app, set up `support@mistico.dev`, and enter the privacy and support URLs in App Store Connect (#7).
-- [ ] Export the 1024px icon to `media/app-icon-1024.png`, run `npm run generate:icons`; add `media/brightdigit-logo.svg` for the press kit (#8, #13).
+- [ ] Import the 1024px icon (see App assets above); add `media/brightdigit-logo.svg` for the press kit (#8, #13).
 - [ ] Add the site in Plausible (#11).
 - [ ] Check link previews in Slack/iMessage and Google's Rich Results Test once live (#8); run `npm run qa` on Safari/iOS devices by hand (#9).

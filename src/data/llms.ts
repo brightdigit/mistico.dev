@@ -8,7 +8,7 @@ const summary = `# ${APP_NAME}
 > ${APP_NAME} is a native macOS app for CloudKit databases, made by ${COMPANY_NAME}. It's a CloudKit Console alternative for working with records: browse and query the Public, Private and Shared databases, read the live schema, stage edits and review them as a diff, and commit to Production only after unlocking it on purpose and typing the record type's name.
 
 - Platform: macOS
-- Price: free to download; ${APP_NAME} Pro is a one-time ${PRICING.pro} purchase with a ${PRICING.trial}
+- Price: free to download; ${PRICING.summary}
 - Get it: ${CTA.url}
 - Website: ${WEBSITE_URL}
 - Support: ${SUPPORT_EMAIL}
@@ -45,7 +45,7 @@ const features = `## Features
 ## Pricing
 
 - Free: unlimited connections, all three databases, queries, Structure and References, staged edits and commits in Development, Production read-only
-- Pro (${PRICING.pro} one-time, ${PRICING.trial}): Production commits, unlimited saved queries, CSV and JSON export
+- Pro (pricing coming soon, with a free trial): Production commits, unlimited saved queries, CSV and JSON export
 - Business (per seat): planned after launch
 
 ## What stays in Apple's CloudKit Console

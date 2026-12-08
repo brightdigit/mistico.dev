@@ -26,12 +26,13 @@ export const CTA = PRIMARY_CTA === 'appstore'
   ? { url: APP_STORE_URL, label: 'Download on the Mac App Store', short: 'Download' }
   : { url: TESTFLIGHT_URL, label: 'Join the TestFlight beta', short: 'Join the beta' };
 
-// Keep identical to App Store Connect (brightdigit/Mistico#172).
+// Pro pricing isn't final (one-time vs subscription: brightdigit/Mistico#172), so the site says
+// "coming soon" for now. Set the real price and model before 1.0: checklist in mistico.dev#18.
 export const PRICING = {
-  pro: '$39.99',
-  trial: '14-day free trial',
+  pro: 'Coming soon', // shown as the Pro card's price
+  summary: 'Pro pricing is coming soon, with a free trial',
 } as const;
-export const PRICE_LINE = `Free to download · Pro is a one-time ${PRICING.pro}`;
+export const PRICE_LINE = 'Free to download · Pro pricing coming soon';
 
 // Plausible Analytics (cookieless). Set to '' to turn analytics off.
 export const PLAUSIBLE_DOMAIN = 'mistico.dev';
@@ -39,4 +40,4 @@ export const PLAUSIBLE_DOMAIN = 'mistico.dev';
 // Support, privacy, terms and press pages use this. Set up the mailbox or forwarding (mistico.dev#7).
 export const SUPPORT_EMAIL = 'support@mistico.dev';
 // Shown as "Last updated" on the privacy policy and terms.
-export const LEGAL_UPDATED = '2026-11-25';
+export const LEGAL_UPDATED = '2026-12-07';

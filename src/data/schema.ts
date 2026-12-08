@@ -1,7 +1,5 @@
 // schema.org helpers shared by pages.
-import { APP_NAME, WEBSITE_URL, COMPANY_NAME, COMPANY_WEBSITE_URL, PRICING, CTA } from '../config';
-
-const price = (s: string) => s.replace(/[^0-9.]/g, '');
+import { APP_NAME, WEBSITE_URL, COMPANY_NAME, COMPANY_WEBSITE_URL, CTA } from '../config';
 
 export const softwareApplication = (description: string) => ({
   '@type': 'SoftwareApplication',
@@ -14,9 +12,9 @@ export const softwareApplication = (description: string) => ({
   operatingSystem: 'macOS',
   downloadUrl: CTA.url,
   author: { '@type': 'Organization', name: COMPANY_NAME, url: COMPANY_WEBSITE_URL },
+  // Add the Pro offer back once its price is set (see PRICING in config.ts).
   offers: [
     { '@type': 'Offer', name: 'Free', price: '0', priceCurrency: 'USD' },
-    { '@type': 'Offer', name: `${APP_NAME} Pro`, description: `One-time purchase with a ${PRICING.trial}`, price: price(PRICING.pro), priceCurrency: 'USD' },
   ],
 });
 

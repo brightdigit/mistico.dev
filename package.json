@@ -10,6 +10,7 @@
     "astro": "astro",
     "check:links": "node scripts/check-links.js",
     "generate:icons": "node scripts/generate-favicons.js",
+    "import:app-assets": "node scripts/import-app-assets.js",
     "check:schema": "node scripts/validate-schema.mjs",
     "check": "npm run check:links && npm run check:schema",
     "lighthouse": "lhci autorun",

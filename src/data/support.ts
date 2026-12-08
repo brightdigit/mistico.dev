@@ -47,7 +47,7 @@ export const SUPPORT_FAQ: FaqTopic[] = [
     id: 'purchases',
     title: 'Purchases and Restore',
     items: [
-      ['What does Pro add?', `Production commits, unlimited saved queries, and export to CSV and JSON. Pro is a one-time ${PRICING.pro} purchase with a ${PRICING.trial}.`],
+      ['What does Pro add?', `Production commits, unlimited saved queries, and export to CSV and JSON. ${PRICING.summary}.`],
       ['How do I unlock Pro on another Mac?', 'Sign in to the Mac App Store with the same Apple Account and choose Restore Purchases in Mistico\'s settings.'],
       ['How do I get a refund?', 'Purchases go through Apple, so refunds do too. Request one at reportaproblem.apple.com.'],
     ],

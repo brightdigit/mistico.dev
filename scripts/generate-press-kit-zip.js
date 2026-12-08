@@ -3,7 +3,8 @@
 // The zip is generated, not committed (see .gitignore).
 //
 // Contents:
-//   icon/      app icon at 1024 (if media/app-icon-1024.png exists), 512, 180, 64 and 32px
+//   icon/      app icon at 1024 (if media/app-icon-1024.png exists), 512, 180, 64 and 32px,
+//              plus the macOS renditions (light, dark, tinted) in media/app-icon-macos-*.png
 //   screenshots/  the 2880px originals from media/screenshots/, light and dark
 //   share/     the 1200×628 Open Graph image
 //   logo/      the BrightDigit logo, if media/brightdigit-logo.* exists
@@ -23,6 +24,9 @@ const files = [];
 const add = (src, name) => { if (existsSync(join(ROOT, src))) files.push([join(ROOT, src), name]); };
 
 add('media/app-icon-1024.png', 'icon/mistico-icon-1024.png');
+for (const name of readdirSync(join(ROOT, 'media')).filter((n) => /^app-icon-macos-.*\.png$/.test(n)).sort()) {
+  add(`media/${name}`, `icon/mistico-${name.slice('app-'.length)}`);
+}
 add('public/assets/icon-512.png', 'icon/mistico-icon-512.png');
 add('public/apple-touch-icon.png', 'icon/mistico-icon-180.png');
 add('public/assets/icon-64.png', 'icon/mistico-icon-64.png');

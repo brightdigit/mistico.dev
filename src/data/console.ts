@@ -24,5 +24,5 @@ export const CONSOLE_FAQ: [string, string][] = [
   ["Can I see my users' private data?", "No. CloudKit doesn't allow it, and Mistico doesn't try. With web sign-in you see the private and shared data of the iCloud account you signed in with."],
   ["What happens if someone else changed a record I'm editing?", "Mistico sends each record's original change tag when you commit. If the record changed on the server after you loaded it, CloudKit returns a conflict instead of overwriting the newer version."],
   ['Is it safe to point Mistico at Production?', "Production connections open read-only. You unlock them on purpose, and every commit lists the exact records that will change and asks you to type the record type's name. You can also mark any connection as read-only."],
-  ['How much does it cost?', `Mistico is free to download and works fully in Development. Pro is a one-time ${PRICING.pro} purchase with a ${PRICING.trial}, and adds Production commits, unlimited saved queries, and export to CSV and JSON.`],
+  ['How much does it cost?', `Mistico is free to download and works fully in Development. ${PRICING.summary}. Pro adds Production commits, unlimited saved queries, and export to CSV and JSON.`],
 ];
