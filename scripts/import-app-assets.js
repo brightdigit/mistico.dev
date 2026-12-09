@@ -5,6 +5,7 @@
 //   icons/app-icon-1024.png            1024px icon, shaped by Icon Composer (required)
 //   icons/app-icon-macos-*.png         macOS renditions, for the press kit (optional)
 //   screenshots/NN-slug-<light|dark>.png  2880px screenshots (optional)
+//   hero/NN-<light|dark>.png           frames for the homepage hero animation, in order (optional)
 //   manifest.json                      app version, git SHA, file list (optional)
 // Copy that folder's contents into media/app-assets/, then run `make assets`.
 //
@@ -12,11 +13,12 @@
 //   media/app-icon-1024.png, media/app-icon-macos-*.png  (read by generate-favicons / press kit)
 //   media/screenshots/*.png                              (press kit originals)
 //   public/assets/screenshots/web/*.jpg                  (1600px site screenshots)
+//   public/assets/screenshots/hero/NN-<light|dark>.jpg   (1600px hero frames; not in the press kit)
 //   media/app-assets.json                                (which app build these came from)
 //
 // Usage: npm run import:app-assets (then npm run generate:icons)
 
-import { copyFileSync, existsSync, readdirSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { join, dirname, resolve, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
@@ -26,6 +28,9 @@ const DROP = join(ROOT, 'media', 'app-assets');
 const ICONS = join(DROP, 'icons');
 const SHOTS = join(DROP, 'screenshots');
 const WEB_SHOTS = join(ROOT, 'public', 'assets', 'screenshots', 'web');
+const HERO = join(DROP, 'hero');
+const WEB_HERO = join(ROOT, 'public', 'assets', 'screenshots', 'hero');
+const HERO_NAME = /^\d{2}-(light|dark)\.png$/;
 const WEB_WIDTH = 1600;
 const SHOT_NAME = /^\d{2}-[a-z0-9-]+-(light|dark)\.png$/;
 
@@ -81,6 +86,26 @@ if (shots.length === 0) {
   const stale = [...existingWeb].filter((n) => !imported.has(n)).sort();
   if (stale.length) {
     console.warn(`  ⚠️  Not in this import, left as they were: ${stale.join(', ')}`);
+  }
+}
+
+// Hero frames: replace the whole set, so a shorter sequence doesn't leave old frames behind.
+const frames = existsSync(HERO) ? readdirSync(HERO).filter((n) => n.endsWith('.png')).sort() : [];
+if (frames.length > 0) {
+  mkdirSync(WEB_HERO, { recursive: true });
+  for (const old of readdirSync(WEB_HERO).filter((n) => n.endsWith('.jpg'))) rmSync(join(WEB_HERO, old));
+  for (const name of frames) {
+    if (!HERO_NAME.test(name)) {
+      console.warn(`  ⚠️  Skipping hero/${name}: expected NN-light.png or NN-dark.png.`);
+      continue;
+    }
+    const dest = join(WEB_HERO, name.replace(/\.png$/, '.jpg'));
+    await sharp(join(HERO, name))
+      .resize({ width: WEB_WIDTH })
+      .keepIccProfile()
+      .jpeg({ quality: 84, mozjpeg: true })
+      .toFile(dest);
+    console.log(`  ${rel(dest)}`);
   }
 }
 

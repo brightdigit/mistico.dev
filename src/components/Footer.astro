@@ -1,5 +1,7 @@
 ---
+import BrightDigitWordmark from './BrightDigitWordmark.astro';
 import { APP_NAME, COMPANY_NAME, COMPANY_WEBSITE_URL } from '../config';
+import { SOCIAL_ICONS, SOCIAL_LINKS } from '../data/social';
 
 const links = [
   { href: '/cloudkit-console-alternative/', label: 'CloudKit Console alternative' },
@@ -9,14 +11,34 @@ const links = [
   { href: '/terms/', label: 'Terms' },
   { href: '/press/', label: 'Press' },
 ];
+const socials = SOCIAL_LINKS.filter((s) => s.url.trim() !== '');
+const year = new Date().getFullYear();
 ---
 
 <footer class="site">
   <div class="wrap">
-    <span>{APP_NAME} by <a href={COMPANY_WEBSITE_URL}>{COMPANY_NAME}</a></span>
+    <img class="footer-icon" src="/assets/icon-64.png" alt="" width="40" height="40" loading="lazy" />
+    <a class="footer-credit" href={COMPANY_WEBSITE_URL}>
+      <span>{APP_NAME} is developed by</span>
+      <BrightDigitWordmark />
+    </a>
+    <ul class="socials" aria-label={`${COMPANY_NAME} elsewhere`}>
+      {socials.map((s) => {
+        const icon = SOCIAL_ICONS[s.icon];
+        return (
+          <li>
+            <a href={s.url} aria-label={s.label} title={s.label} rel={s.rel ? `${s.rel} noopener` : 'noopener'}>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox={icon.viewBox} fill="currentColor" aria-hidden="true">
+                {icon.paths.map((d) => <path d={d} />)}
+              </svg>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
     <nav class="footer-links" aria-label="Footer">
       {links.map((l, i) => (<>{i > 0 && ' · '}<a href={l.href}>{l.label}</a></>))}
     </nav>
-    <span class="trademark">CloudKit and iCloud are trademarks of Apple Inc.</span>
+    <p class="fine">© {year} {COMPANY_NAME}. All rights reserved. CloudKit and iCloud are trademarks of Apple Inc.</p>
   </div>
 </footer>

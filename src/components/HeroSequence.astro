@@ -1,0 +1,47 @@
+---
+// The hero window, animated by scrolling: the window pins in place and steps through a sequence of
+// app screenshots, like a flip book. Frames come from the app repo (`make web-assets` → hero/NN-<light|dark>.png,
+// imported by `make assets` into public/assets/screenshots/hero/). Until those exist, it steps through
+// three existing screenshots: staged edits → review diff → commit to Production.
+//
+// Without JavaScript, on narrow screens, or with reduced motion, only the first frame shows and nothing pins.
+import { existsSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+
+const HERO_DIR = join(process.cwd(), 'public', 'assets', 'screenshots', 'hero');
+const FALLBACK = ['web/02-main', 'web/07-review-diff', 'web/08-commit-production'];
+
+const imported = existsSync(HERO_DIR)
+  ? readdirSync(HERO_DIR)
+      .filter((n) => /^\d{2}-light\.jpg$/.test(n))
+      .sort()
+      .map((n) => `hero/${n.replace(/-light\.jpg$/, '')}`)
+  : [];
+const frames = (imported.length > 0 ? imported : FALLBACK).map((f) => `/assets/screenshots/${f}`);
+
+// Scroll distance while pinned: about 40% of a screen per frame, capped so long sequences don't drag.
+const scrollVh = Math.min(160, frames.length * 40);
+const alt = 'Mistico editing Player records in a Development database: edits are staged, reviewed as a diff, then committed.';
+---
+
+<div class="hero-seq" data-hero-seq style={`--seq-scroll: ${scrollVh}vh`}>
+  <div class="hero-seq-stage">
+    {frames.map((base, i) => (
+      <picture class="hero-frame" data-frame={i} aria-hidden={i > 0 ? 'true' : undefined}>
+        <source media="(prefers-color-scheme: dark)" srcset={`${base}-dark.jpg`} />
+        <img
+          src={`${base}-light.jpg`}
+          alt={i === 0 ? alt : ''}
+          width="1600"
+          height="1000"
+          loading={i === 0 ? 'eager' : 'lazy'}
+          decoding="async"
+        />
+      </picture>
+    ))}
+  </div>
+</div>
+
+<script>
+  import '../scripts/hero-sequence';
+</script>

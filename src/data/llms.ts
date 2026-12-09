@@ -16,7 +16,7 @@ const summary = `# ${APP_NAME}
 
 const links = `## Pages
 
-- [Home](${WEBSITE_URL}/): features, Production lock, pricing
+- [Home](${WEBSITE_URL}/): features, Production lock
 - [CloudKit Console alternative](${WEBSITE_URL}/cloudkit-console-alternative/): side-by-side comparison with Apple's CloudKit Console and FAQ
 - [Guides](${WEBSITE_URL}/guides/): fixes for common CloudKit problems
 - [Support](${WEBSITE_URL}/support/): setup, querying, commits, purchases
