@@ -3,6 +3,8 @@
 
 NPM := $(if $(shell command -v mise 2>/dev/null),mise exec -- npm,npm)
 PORT ?=
+# Force sharp to use prebuilt binaries even when Homebrew libvips is installed.
+export SHARP_IGNORE_GLOBAL_LIBVIPS := 1
 
 .DEFAULT_GOAL := dev
 .PHONY: help setup install dev build preview check lighthouse qa icons assets clean
