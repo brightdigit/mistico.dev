@@ -90,7 +90,9 @@ if (seq && stage && frames.length > 1) {
     const travel = Math.max(1, seqRect.height - stageH);
     const progress = clamp((stickyTop - seqRect.top) / travel, 0, 1);
 
-    if (progress > 0.005) preloadFrames();
+    // Only once the page has actually scrolled: on a tall phone viewport the sequence can
+    // start past 0 at load, and fetching every frame then competes with first paint.
+    if (progress > 0.005 && window.scrollY > 0) preloadFrames();
 
     // Before pinning starts: frame 0 static, cursor hidden.
     if (progress <= 0.005) {

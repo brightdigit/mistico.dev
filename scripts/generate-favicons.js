@@ -8,7 +8,7 @@
 //
 // Outputs (committed, so the build doesn't need sharp):
 //   public/favicon-32.png, public/apple-touch-icon.png (180px),
-//   public/assets/icon-64.png (nav), public/assets/icon-512.png, public/assets/og-image.png (1200×628)
+//   public/assets/icon-64.png (nav), public/assets/icon-320.png (hero, 160px @2x), public/assets/icon-512.png, public/assets/og-image.png (1200×628)
 //
 // Usage: npm run generate:icons
 
@@ -91,6 +91,7 @@ console.log(`generate:icons — from ${source.slice(ROOT.length + 1)}${SHAPED ? 
 await write(await icon(32), 'public/favicon-32.png');
 await write(await sharp(await icon(180)).flatten({ background: '#ffffff' }).toBuffer(), 'public/apple-touch-icon.png');
 await write(await icon(64), 'public/assets/icon-64.png');
+await write(await icon(320), 'public/assets/icon-320.png');
 await write(await icon(512), 'public/assets/icon-512.png');
 await write(await ogImage(), 'public/assets/og-image.png');
 

@@ -14,6 +14,7 @@
 //   media/screenshots/*.png                              (press kit originals)
 //   public/assets/screenshots/web/*.jpg                  (1600px site screenshots)
 //   public/assets/screenshots/hero/NN-<light|dark>.jpg   (1600px hero frames; not in the press kit)
+//   (then generate-responsive-screenshots writes the 800px copies in .../800/)
 //   media/app-assets.json                                (which app build these came from)
 //
 // Usage: npm run import:app-assets (then npm run generate:icons)

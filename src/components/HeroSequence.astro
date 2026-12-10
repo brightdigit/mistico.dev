@@ -33,10 +33,14 @@ const imported: HeroFrame[] = existsSync(HERO_DIR)
       .sort()
       .map((n) => ({ base: `hero/${n.replace(/-light\.jpg$/, '')}` }))
   : [];
-const frames = (imported.length > 0 ? imported : FALLBACK).map((f) => ({
-  ...f,
-  base: `/assets/screenshots/${f.base}`,
-}));
+const frames = (imported.length > 0 ? imported : FALLBACK).map((f) => {
+  const [set, name] = f.base.split('/');
+  return { ...f, dir: `/assets/screenshots/${set}`, name };
+});
+// 800px copies for phones (npm run generate:responsive); the stage is never wider than the 1180px wrap.
+const srcset = (f: { dir: string; name: string }, scheme: string) =>
+  `${f.dir}/800/${f.name}-${scheme}.jpg 800w, ${f.dir}/${f.name}-${scheme}.jpg 1600w`;
+const sizes = '(max-width: 1180px) 100vw, 1132px';
 
 const alt = 'Mistico editing Player records in a Development database: edits are staged, reviewed as a diff, then committed.';
 ---
@@ -52,9 +56,11 @@ const alt = 'Mistico editing Player records in a Development database: edits are
         data-dwell={frame.dwell}
         aria-hidden={i > 0 ? 'true' : undefined}
       >
-        <source media="(prefers-color-scheme: dark)" srcset={`${frame.base}-dark.jpg`} />
+        <source media="(prefers-color-scheme: dark)" srcset={srcset(frame, 'dark')} sizes={sizes} />
         <img
-          src={`${frame.base}-light.jpg`}
+          src={`${frame.dir}/${frame.name}-light.jpg`}
+          srcset={srcset(frame, 'light')}
+          sizes={sizes}
           alt={i === 0 ? alt : ''}
           width="1600"
           height="1000"
