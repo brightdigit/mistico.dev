@@ -1,0 +1,89 @@
+---
+// The hero window, scrubbing through a sequence of app screenshots as the user scrolls down:
+// an animated cursor glides to each frame's interactive target, clicks, and advances to the next frame.
+// Frames come from the app repo (`make web-assets` → hero/NN-<light|dark>.png, imported by
+// `make assets` into public/assets/screenshots/hero/). Until those exist, it steps through three
+// existing screenshots: staged edits → review diff → commit to Production.
+//
+// Without JavaScript or with prefers-reduced-motion: reduce, only the first frame shows statically.
+import { existsSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+
+interface HeroFrame {
+  base: string;
+  targetX?: number;
+  targetY?: number;
+  dwell?: number;
+}
+
+const HERO_DIR = join(process.cwd(), 'public', 'assets', 'screenshots', 'hero');
+// Coordinates are percentages of the 1600×1000 screenshot canvas pointing at real UI controls:
+//   02-main: "Review Diff" button in bottom status bar
+//   07-review-diff: "Commit..." primary button in the Review Changes sheet
+//   08-commit-production: "Cancel" button to close the sheet and loop back cleanly
+const FALLBACK: HeroFrame[] = [
+  { base: 'web/02-main', targetX: 61.0, targetY: 98.1, dwell: 1300 },
+  { base: 'web/07-review-diff', targetX: 70.2, targetY: 66.8, dwell: 1800 },
+  { base: 'web/08-commit-production', targetX: 57.2, targetY: 60.5, dwell: 2100 },
+];
+
+const imported: HeroFrame[] = existsSync(HERO_DIR)
+  ? readdirSync(HERO_DIR)
+      .filter((n) => /^\d{2}-light\.jpg$/.test(n))
+      .sort()
+      .map((n) => ({ base: `hero/${n.replace(/-light\.jpg$/, '')}` }))
+  : [];
+const frames = (imported.length > 0 ? imported : FALLBACK).map((f) => {
+  const [set, name] = f.base.split('/');
+  return { ...f, dir: `/assets/screenshots/${set}`, name };
+});
+// 800px copies for phones (npm run generate:responsive); the stage is never wider than the 1180px wrap.
+const srcset = (f: { dir: string; name: string }, scheme: string) =>
+  `${f.dir}/800/${f.name}-${scheme}.jpg 800w, ${f.dir}/${f.name}-${scheme}.jpg 1600w`;
+const sizes = '(max-width: 1180px) 100vw, 1132px';
+
+const alt = 'Mistico editing Player records in a Development database: edits are staged, reviewed as a diff, then committed.';
+---
+
+<div class="hero-seq" data-hero-seq data-start-x="89" data-start-y="41">
+  <div class="hero-seq-stage">
+    {frames.map((frame, i) => (
+      <picture
+        class="hero-frame"
+        data-frame={i}
+        data-target-x={frame.targetX}
+        data-target-y={frame.targetY}
+        data-dwell={frame.dwell}
+        aria-hidden={i > 0 ? 'true' : undefined}
+      >
+        <source media="(prefers-color-scheme: dark)" srcset={srcset(frame, 'dark')} sizes={sizes} />
+        <img
+          src={`${frame.dir}/${frame.name}-light.jpg`}
+          srcset={srcset(frame, 'light')}
+          sizes={sizes}
+          alt={i === 0 ? alt : ''}
+          width="1600"
+          height="1000"
+          loading={i === 0 ? 'eager' : 'lazy'}
+          decoding="async"
+        />
+      </picture>
+    ))}
+    <div class="hero-cursor" data-hero-cursor aria-hidden="true">
+      <span class="hero-cursor-ripple" data-hero-ripple></span>
+      <svg class="hero-cursor-pointer" viewBox="0 0 24 24" width="28" height="28" fill="none">
+        <path
+          d="M3 2.5L3 19.2L7.7 14.9L10.8 21.5L13.5 20.2L10.4 13.7L16.8 13.7L3 2.5Z"
+          fill="#111116"
+          stroke="#ffffff"
+          stroke-width="1.8"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </div>
+  </div>
+</div>
+
+<script>
+  import '../scripts/hero-sequence';
+</script>

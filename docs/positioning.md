@@ -1,6 +1,6 @@
 # Mistico positioning
 
-Source: `research/cloudkit-pain-points.md` (ranked pain points in §3, feature map in §4, taglines in §5).
+Source: [`cloudkit-pain-points.md`](https://github.com/brightdigit/Mistico/blob/main/docs/research/cloudkit-pain-points.md) in the app repo, brightdigit/Mistico (ranked pain points in §3, feature map in §4, taglines in §5).
 
 ## One line
 

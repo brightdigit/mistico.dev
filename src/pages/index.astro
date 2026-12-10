@@ -1,13 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Shot from '../components/Shot.astro';
-import Plans from '../components/Plans.astro';
+import HeroSequence from '../components/HeroSequence.astro';
 import BetaBand from '../components/BetaBand.astro';
 import ProductionConfirm from '../components/ProductionConfirm.astro';
 import CtaButton from '../components/CtaButton.astro';
 import Schema from '../components/Schema.astro';
 import { softwareApplication } from '../data/schema';
-import { PRICE_LINE, PRICING } from '../config';
 
 const title = 'Mistico';
 const description =
@@ -18,26 +17,33 @@ const description =
   <Schema slot="head" data={softwareApplication(description)} />
   <section class="hero wrap">
     <div class="hero-copy">
-      <span class="eyebrow">A CloudKit database client for macOS</span>
-      <h1>Your CloudKit data, in an app <em>that feels like a Mac.</em></h1>
-      <p class="lede">Browse records, query with real conditions, read your schema, and review every edit as a diff before it reaches iCloud.</p>
-      <div class="cta-row">
-        <CtaButton position="hero" />
-        <a class="btn btn-ghost" href="#features">See the features</a>
-        <small>{PRICE_LINE}</small>
+      <img class="hero-icon" src="/assets/icon-320.png" alt="Mistico app icon" width="160" height="160" />
+      <span class="eyebrow">CloudKit database client for Mac</span>
+      <h1>Your CloudKit database, <em>in a real Mac app.</em></h1>
+      <p class="lede">See which environment you're in, the indexes behind each query, and exactly what you're about to change before it reaches iCloud.</p>
+      <div class="cta-row hero-cta">
+        <CtaButton position="hero" large />
       </div>
     </div>
     <div class="hero-shot">
-      <Shot name="02-main" eager alt="Mistico showing the Player record type in a development public database, with three edited rows and one deleted row staged." />
+      <HeroSequence />
     </div>
   </section>
 
   <div class="strip">
     <div class="wrap">
-      <div><b>Public, Private, Shared</b><span>All three databases, one sidebar</span></div>
-      <div><b>Live schema</b><span>Indexes and security roles</span></div>
-      <div><b>Staged edits</b><span>Review the diff, then commit</span></div>
-      <div><b>Production lock</b><span>Unlock on purpose, confirm by name</span></div>
+      <div>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5" /><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5" /></svg>
+        <b>Public, Private, Shared</b>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3" /><path d="M9.5 9.5h5M12 7v5M9.5 16h5" /></svg>
+        <b>Review the diff, then commit</b>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" /><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3" /></svg>
+        <b>Production opens locked</b>
+      </div>
     </div>
   </div>
 
@@ -45,23 +51,51 @@ const description =
     <div class="section-head">
       <span class="eyebrow">Why it exists</span>
       <h2>CloudKit is a great backend with a hard-to-love console.</h2>
-      <p>Developers keep running into the same walls when they manage a container by hand in the CloudKit Console.</p>
     </div>
     <div class="pains">
       <article class="pain">
+        <svg class="pain-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5M8 8l5 5M13 8l-5 5" /></svg>
         <h3>Queries fail without an index</h3>
-        <p>Records can't even be listed until <code>recordName</code> has a Queryable index, and the errors don't always name the right field. You find out after you hit Run.</p>
-        <p class="quote">Field 'recordName' is not marked queryable</p>
+        <p>You find out after you hit Run.</p>
+        <figure class="says error">
+          <figcaption>
+            <span>CloudKit error</span>
+            <span class="says-links">
+              <a href="https://developer.apple.com/documentation/cloudkit/inspecting-and-editing-an-icloud-container-s-schema" target="_blank" rel="noopener">Apple docs &#8599;</a>
+              <a href="/guides/recordname-not-marked-queryable/">Guide</a>
+            </span>
+          </figcaption>
+          <code>Field 'recordName' is not marked queryable</code>
+        </figure>
       </article>
       <article class="pain">
+        <svg class="pain-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 21 19.5H3z" /><path d="M12 10v4.5M12 17v.01" /></svg>
         <h3>Production changes are forever</h3>
-        <p>Schema deployed to Production can't be removed, and Development and Production look the same in the CloudKit Console. One wrong tab changes live data for every user.</p>
-        <p class="quote">"you can't delete record types or fields that are already in production"</p>
+        <p>One wrong tab changes live data for every user.</p>
+        <figure class="says docs">
+          <figcaption>
+            <span>Apple's docs</span>
+            <span class="says-links">
+              <a href="https://developer.apple.com/documentation/cloudkit/deploying-an-icloud-container-s-schema" target="_blank" rel="noopener">Source &#8599;</a>
+              <a href="/guides/cloudkit-development-vs-production/">Guide</a>
+            </span>
+          </figcaption>
+          <blockquote>you can't delete record types or fields that are already in production</blockquote>
+        </figure>
       </article>
       <article class="pain">
+        <svg class="pain-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5" /><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" /><path d="m3 3 18 18" /></svg>
         <h3>No preview, no undo</h3>
-        <p>The CloudKit Console has no batch edit, no diff, and no history. Developers who delete or overwrite the wrong records are told the data can't be recovered.</p>
-        <p class="quote">serverRecordChanged</p>
+        <p>Delete or overwrite the wrong records and they're gone.</p>
+        <figure class="says error">
+          <figcaption>
+            <span>CloudKit error</span>
+            <span class="says-links">
+              <a href="https://developer.apple.com/documentation/cloudkit/ckerror/serverrecordchanged" target="_blank" rel="noopener">Apple docs &#8599;</a>
+            </span>
+          </figcaption>
+          <code>serverRecordChanged</code>
+        </figure>
       </article>
     </div>
   </section>
@@ -74,9 +108,8 @@ const description =
 
     <div class="feature">
       <div class="feature-copy">
-        <h3>Query the way you think about the data.</h3>
-        <p>Build conditions from fields, operators, and values. Pick a zone, sort by any Sortable field, and save the queries you run every week.</p>
-        <ul class="ticks"><li>Field, operator, value conditions</li><li>Zone picker and sort order</li><li>Saved queries in folders</li><li>Count Exactly when you need the real total</li></ul>
+        <h3>Query any record type, in any zone.</h3>
+        <p>Filter and sort indexed fields, organize saved queries in folders, and get exact record counts.</p>
       </div>
       <div class="shot"><Shot name="04-query-tab" alt="The query tab with Match records sorted by startedAt, descending." /></div>
     </div>
@@ -84,8 +117,7 @@ const description =
     <div class="feature flip">
       <div class="feature-copy">
         <h3>See the schema behind every query.</h3>
-        <p>The Structure view lists each field's type with its Queryable, Sortable, and Searchable indexes, plus the system fields and security roles for <code>_creator</code>, <code>_icloud</code>, and <code>_world</code>.</p>
-        <ul class="ticks"><li>Live schema with a management token</li><li>Or read a .ckdb file, or infer it from results</li><li>Know why a query will fail before you run it</li></ul>
+        <p>Inspect Queryable, Sortable, and Searchable indexes alongside <code>_creator</code>, <code>_icloud</code>, and <code>_world</code> security roles.</p>
       </div>
       <div class="shot"><Shot name="05-structure" alt="The Structure view for Player, listing fields, indexes and security roles." /></div>
     </div>
@@ -93,8 +125,7 @@ const description =
     <div class="feature">
       <div class="feature-copy">
         <h3>Follow references in both directions.</h3>
-        <p>Select a record and see what it points to and what points back. Mistico tells you when a reference target is missing, or when a field can't be searched because it isn't Queryable.</p>
-        <ul class="ticks"><li>Points to and Referenced by panes</li><li>Broken references flagged as Not found</li></ul>
+        <p>See what a record points to and what points back, with missing targets flagged as Not found.</p>
       </div>
       <div class="shot"><Shot name="06-references" alt="The References view for a Match record." /></div>
     </div>
@@ -102,7 +133,7 @@ const description =
     <div class="feature flip">
       <div class="feature-copy">
         <h3>Review every change before you commit.</h3>
-        <p>Edits stage locally. Review Diff shows each field's old and new value, and you can revert any single change. Commits carry each record's original change tag, so if someone changed a record after you loaded it, you get a conflict instead of silently overwriting their work.</p>
+        <p>Edits stage locally with old and new values, catching remote conflicts instead of silently overwriting.</p>
       </div>
       <div class="shot"><Shot name="07-review-diff" alt="The Review Changes sheet listing three edits and one delete." /></div>
     </div>
@@ -113,27 +144,16 @@ const description =
       <div class="prod-copy">
         <span class="pill">PRODUCTION · LOCKED</span>
         <h2>Edit <span>production</span> without holding your breath.</h2>
-        <p>Every connection carries its environment badge. Production opens read-only, a red band runs across the window when you unlock it, and committing asks you to type the record type's name.</p>
+        <p>Production opens read-only. Unlock it and a red band runs across the window; committing asks you to type the record type's name.</p>
         <div class="badges"><span class="badge dev">DEVELOPMENT</span><span class="badge prod">PRODUCTION</span></div>
       </div>
       <ProductionConfirm />
     </div>
   </section>
 
-  <section class="block wrap" id="pricing">
-    <div class="section-head">
-      <span class="eyebrow">Pricing</span>
-      <h2>Free for Development. Pro when it's Production.</h2>
-      <p>Download Mistico free. {PRICING.summary}.</p>
-    </div>
-    <Plans />
-    <div class="cta-row plans-cta"><CtaButton position="pricing" /><small>{PRICE_LINE}</small></div>
-    <p class="note">Coming from the CloudKit Console? <a href="/cloudkit-console-alternative/">See how Mistico compares</a>.</p>
-  </section>
-
   <BetaBand
     title="Try Mistico before it ships."
-    body="The beta is open on TestFlight. Connect a Development container, poke around, and tell us what breaks."
-    note="Needs TestFlight for Mac. Keys and tokens are stored in your iCloud Keychain."
+    body="Connect a Development container, poke around, and tell us what breaks."
+    note="Needs TestFlight for Mac."
   />
 </Layout>

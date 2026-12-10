@@ -6,10 +6,13 @@ interface Props {
   eager?: boolean;
 }
 const { name, alt, eager = false } = Astro.props;
-const base = `/assets/screenshots/web/${name}`;
+const dir = '/assets/screenshots/web';
+// 800px copies for phones (npm run generate:responsive); content is never wider than the 1180px wrap.
+const srcset = (scheme: string) => `${dir}/800/${name}-${scheme}.jpg 800w, ${dir}/${name}-${scheme}.jpg 1600w`;
+const sizes = '(max-width: 1180px) 100vw, 1132px';
 ---
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset={`${base}-dark.jpg`} />
-  <img src={`${base}-light.jpg`} alt={alt} width="1600" height="1000" loading={eager ? 'eager' : 'lazy'} />
+  <source media="(prefers-color-scheme: dark)" srcset={srcset('dark')} sizes={sizes} />
+  <img src={`${dir}/${name}-light.jpg`} srcset={srcset('light')} sizes={sizes} alt={alt} width="1600" height="1000" loading={eager ? 'eager' : 'lazy'} />
 </picture>

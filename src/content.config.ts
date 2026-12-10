@@ -16,4 +16,24 @@ const guides = defineCollection({
   }),
 });
 
-export const collections = { guides };
+const releases = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/releases' }),
+  schema: z.object({
+    version: z.string(),
+    tag: z.string(),
+    build: z.number().int().optional(),
+    date: z.coerce.date(),
+    channel: z.enum(['stable', 'beta']),
+    notes: z
+      .array(
+        z.object({
+          label: z.enum(['New', 'Improved', 'Fixed', 'Changed']),
+          text: z.string(),
+        }),
+      )
+      .default([]),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { guides, releases };

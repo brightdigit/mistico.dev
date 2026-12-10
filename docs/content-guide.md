@@ -4,7 +4,7 @@ Guides live in `src/content/guides/*.md` and are published at `/guides/<slug>/`.
 
 ## Picking a topic
 
-Start from the ranked pain points in `research/cloudkit-pain-points.md` §3. Prefer topics with a searchable error string or a question developers type verbatim ("Field 'recordName' is not marked queryable", "works in Xcode but not TestFlight").
+Start from the ranked pain points in [`cloudkit-pain-points.md`](https://github.com/brightdigit/Mistico/blob/main/docs/research/cloudkit-pain-points.md) §3 (in the app repo, brightdigit/Mistico). Prefer topics with a searchable error string or a question developers type verbatim ("Field 'recordName' is not marked queryable", "works in Xcode but not TestFlight").
 
 ## Frontmatter
 
@@ -32,7 +32,7 @@ The layout adds related guides and the call to action, so don't add a CTA in the
 
 ## Rules
 
-- Every factual claim about CloudKit links to Apple docs, a WWDC session, or a forum answer from Apple staff. Use `research/cloudkit-pain-points.md` sources.
+- Every factual claim about CloudKit links to Apple docs, a WWDC session, or a forum answer from Apple staff. Use the sources in [`cloudkit-pain-points.md`](https://github.com/brightdigit/Mistico/blob/main/docs/research/cloudkit-pain-points.md).
 - Use the exact error strings, in code formatting.
 - No claims outside `docs/positioning.md` ("never say" list).
 - Write for people who know Swift and Xcode but not CloudKit's server side.
