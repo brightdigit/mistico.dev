@@ -10,7 +10,7 @@ const summary = `# ${APP_NAME}
 - Platform: macOS
 - Price: free to download; ${PRICING.summary}
 - Get it: ${CTA.url}
-- Website: ${WEBSITE_URL}
+- Website: ${WEBSITE_URL}/
 - Support: ${SUPPORT_EMAIL}
 - Developer: ${COMPANY_NAME} (${COMPANY_WEBSITE_URL})`;
 

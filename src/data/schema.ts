@@ -5,7 +5,7 @@ export const softwareApplication = (description: string) => ({
   '@type': 'SoftwareApplication',
   name: APP_NAME,
   description,
-  url: WEBSITE_URL,
+  url: `${WEBSITE_URL}/`,
   image: `${WEBSITE_URL}/assets/icon-512.png`,
   screenshot: `${WEBSITE_URL}/assets/screenshots/web/02-main-light.jpg`,
   applicationCategory: 'DeveloperApplication',
