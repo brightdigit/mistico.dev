@@ -1,0 +1,47 @@
+---
+import Prose from '../layouts/Prose.astro';
+import { APP_NAME, COMPANY_NAME, SUPPORT_EMAIL, LEGAL_UPDATED } from '../config';
+---
+
+<Prose
+  title={`Privacy Policy · ${APP_NAME}`}
+  description={`How ${APP_NAME} handles your CloudKit credentials and data: stored in your iCloud Keychain, sent only to Apple's CloudKit Web Services, and never collected by ${COMPANY_NAME}.`}
+  eyebrow="Privacy"
+  heading="Privacy Policy"
+  updated={LEGAL_UPDATED}
+>
+  <p>{APP_NAME} is a Mac app for working with your own CloudKit containers. It's made by {COMPANY_NAME}. The short version: your keys, tokens and records stay between your Mac, your iCloud account and Apple. We don't run a server that sees them.</p>
+
+  <h2>What the app stores</h2>
+  <ul>
+    <li><strong>Connection details</strong>: container identifier, environment (Development or Production), database, a name and color you choose, and whether the connection is read-only. These are saved on your Mac and synced through your iCloud account.</li>
+    <li><strong>Credentials</strong>: server-to-server keys, API tokens, web sign-in tokens and management tokens are stored in your <strong>iCloud Keychain</strong>, so they sync to your other Macs signed in to the same Apple Account. You can turn off Keychain sync in System Settings.</li>
+    <li><strong>Saved queries and preferences</strong>: stored on your Mac and synced through your iCloud account.</li>
+    <li><strong>Staged edits</strong>: kept on your Mac until you commit or discard them.</li>
+  </ul>
+
+  <h2>Where your data goes</h2>
+  <p>{APP_NAME} sends requests only to <strong>Apple's CloudKit Web Services</strong> (<code>api.apple-cloudkit.com</code>) and Apple's sign-in pages, using the credentials you give it. The records you browse, query, edit and export move between your Mac and Apple. They are never sent to {COMPANY_NAME} or anyone else.</p>
+  <p>Exports to CSV or JSON are written to files you choose on your Mac.</p>
+
+  <h2>Analytics and crash reports</h2>
+  <p>The app contains no third-party analytics, advertising or crash-reporting SDKs, and doesn't track you. If you've chosen to share analytics with app developers in macOS, Apple may share anonymous crash reports with us. You control that in System Settings ▸ Privacy &amp; Security ▸ Analytics &amp; Improvements.</p>
+
+  <h2>Purchases</h2>
+  <p>{APP_NAME} Pro and the free trial are handled by Apple through the App Store. We don't receive your payment details. Apple tells the app whether Pro is active so it can unlock Pro features.</p>
+
+  <h2>This website</h2>
+  <p>mistico.dev uses <a href="https://plausible.io/privacy-focused-web-analytics">Plausible Analytics</a> to count page views, clicks on download buttons and links to other sites, FAQ questions opened, and use of the demo on the home page. Plausible doesn't use cookies, doesn't collect personal data or store IP addresses, and doesn't track you across sites. Fonts and images are served from mistico.dev itself.</p>
+
+  <h2>Email</h2>
+  <p>If you email us at <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>, we use your address and message only to answer you. We don't add you to a mailing list.</p>
+
+  <h2>Children</h2>
+  <p>{APP_NAME} is a developer tool and isn't directed at children.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, we'll update this page and the date at the top.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about privacy: <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.</p>
+</Prose>

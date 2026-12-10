@@ -1,0 +1,256 @@
+<title>Mistico · Diff</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Mistico is a native Mac app for CloudKit and a CloudKit Console alternative for your data: browse and query records, review every edit as a diff, and keep Production locked until you mean it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: the page reads like a reviewed changeset. Each section is a diff hunk; red/green carry meaning, the app's violet is the only accent. Dark-first, light supported. */
+:root {
+  --bg: #15141c;
+  --panel: #1d1c26;
+  --ink: #e9e7f3;
+  --muted: #9895ab;
+  --line: #2d2b3a;
+  --accent: #8a7cf5;
+  --del: #f2716b;
+  --del-bg: rgba(242, 113, 107, .12);
+  --add: #5fd38a;
+  --add-bg: rgba(95, 211, 138, .12);
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --sans: "IBM Plex Sans", -apple-system, "Helvetica Neue", sans-serif;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
+  --bg: #fbfbfd; --panel: #f1f0f6; --ink: #1a1924; --muted: #5f5c72; --line: #dedce8;
+  --accent: #5b4bdb; --del: #c4322b; --del-bg: rgba(196, 50, 43, .09); --add: #1d8a4a; --add-bg: rgba(29, 138, 74, .1);
+  color-scheme: light;
+} }
+:root[data-theme="light"] {
+  --bg: #fbfbfd; --panel: #f1f0f6; --ink: #1a1924; --muted: #5f5c72; --line: #dedce8;
+  --accent: #5b4bdb; --del: #c4322b; --del-bg: rgba(196, 50, 43, .09); --add: #1d8a4a; --add-bg: rgba(29, 138, 74, .1);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 400 1rem/1.65 var(--sans); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 600; }
+p { margin: 0; }
+.mono, code, pre { font-family: var(--mono); }
+
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+.topbar .wrap { display: flex; align-items: center; gap: 16px; padding-block: 12px; font: 500 .85rem var(--mono); }
+.topbar img { width: 24px; height: 24px; border-radius: 22%; }
+.topbar .path { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1; }
+.topbar .path b { color: var(--ink); font-weight: 500; }
+.topbar a.cta { color: var(--bg); background: var(--accent); padding: 6px 12px; border-radius: 6px; text-decoration: none; white-space: nowrap; }
+
+.hero { padding-block: 72px 40px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.hero h1 { font: 600 clamp(2.2rem, 5vw, 3.6rem)/1.08 var(--sans); letter-spacing: -.02em; }
+.hero h1 .strike { color: var(--del); text-decoration: line-through; text-decoration-thickness: 3px; }
+.hero h1 .ins { color: var(--add); }
+.hero p { color: var(--muted); font-size: 1.1rem; margin-top: 20px; max-width: 34em; }
+.hero .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; font: 500 .9rem var(--mono); }
+.hero .actions a { padding: 10px 16px; border-radius: 6px; text-decoration: none; }
+.hero .actions .primary { background: var(--accent); color: var(--bg); }
+.hero .actions .secondary { color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+
+.diff { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font: 400 .86rem/1.7 var(--mono); }
+.diff header { display: flex; justify-content: space-between; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: .78rem; flex-wrap: wrap; }
+.diff .scroll { overflow-x: auto; }
+.diff table { border-collapse: collapse; width: 100%; min-width: 440px; }
+.diff td { padding: 2px 16px; white-space: nowrap; vertical-align: top; }
+.diff td.sign { width: 1%; padding-right: 0; color: var(--muted); }
+.diff tr.hunk td { color: var(--accent); background: transparent; padding-top: 10px; }
+.diff tr.del td { background: var(--del-bg); color: var(--del); }
+.diff tr.add td { background: var(--add-bg); color: var(--add); }
+.diff tr.ctx td { color: var(--muted); }
+.diff footer { padding: 12px 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .78rem; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.diff footer b { color: var(--ink); font-weight: 500; }
+
+.shot { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); }
+.shot img { display: block; width: 100%; height: auto; }
+.shot figcaption { font: 400 .78rem var(--mono); color: var(--muted); padding: 10px 14px; border-top: 1px solid var(--line); }
+
+.hunk-head { font: 500 .85rem var(--mono); color: var(--accent); border-top: 1px solid var(--line); padding-top: 18px; display: flex; gap: 12px; flex-wrap: wrap; }
+.hunk-head span { color: var(--muted); }
+section { padding-block: 64px; }
+section h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); line-height: 1.15; letter-spacing: -.01em; margin-top: 18px; max-width: 24em; }
+section .intro { color: var(--muted); margin-top: 12px; max-width: 40em; }
+
+.issues { margin-top: 32px; display: grid; gap: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.issue { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) minmax(0, 1fr); gap: 20px; padding: 20px; border-top: 1px solid var(--line); align-items: start; }
+.issue:first-child { border-top: 0; }
+.issue .id { font: 500 .78rem var(--mono); color: var(--del); }
+.issue h3 { font-size: 1.05rem; }
+.issue p { color: var(--muted); font-size: .95rem; margin-top: 4px; }
+.issue .fix { font-size: .92rem; }
+.issue .fix b { font: 500 .78rem var(--mono); color: var(--add); display: block; margin-bottom: 4px; }
+
+.split { margin-top: 32px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: start; }
+.split .notes { display: grid; gap: 18px; }
+.split .notes div { border-left: 2px solid var(--line); padding-left: 16px; }
+.split .notes b { display: block; font: 500 .85rem var(--mono); }
+.split .notes p { color: var(--muted); font-size: .95rem; }
+
+pre.code { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; overflow-x: auto; font-size: .84rem; line-height: 1.7; margin: 0; }
+pre.code .k { color: var(--accent); }
+pre.code .c { color: var(--muted); }
+pre.code .s { color: var(--add); }
+
+.commit { margin-top: 32px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+.plans { display: grid; gap: 14px; font-family: var(--mono); font-size: .86rem; }
+.plan { display: grid; gap: 2px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.plan b { color: var(--accent); font-weight: 500; margin-bottom: 4px; }
+.plan span { color: var(--add); }
+.plan span.ctx { color: var(--muted); }
+.plans .join { justify-self: start; background: var(--accent); color: var(--bg); padding: 10px 16px; border-radius: 6px; text-decoration: none; font-weight: 500; }
+.plans .note { color: var(--muted); font-size: .78rem; }
+
+footer.site { border-top: 1px solid var(--line); }
+footer.site .wrap { padding-block: 24px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font: 400 .8rem var(--mono); color: var(--muted); }
+
+@media (max-width: 860px) {
+  .hero, .split, .commit { grid-template-columns: minmax(0, 1fr); }
+  .issue { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}
+
+.vs { display: grid; gap: 16px; }
+.vs-eyebrow { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.vs h2 { margin: 0; }
+.vs-intro { color: var(--muted); max-width: 44em; }
+.vs-table { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+.vs table { width: 100%; min-width: 460px; border-collapse: collapse; font-size: .95rem; }
+.vs th, .vs td { padding: 12px 16px; text-align: left; border-top: 1px solid var(--line); }
+.vs thead th { border-top: 0; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.vs tbody th { font-weight: 500; }
+.vs td { width: 7.5rem; text-align: center; color: var(--muted); }
+.vs td:first-of-type { color: var(--accent, var(--blue)); font-weight: 600; }
+.vs-note { font-size: .9rem; color: var(--muted); }
+</style>
+
+<div class="topbar"><div class="wrap">
+  <img src="../../public/assets/app-icon.png" alt="">
+  <span class="path">iCloud.com.example.Tabletop › <b>Development</b> › Public › Player</span>
+  <a class="cta" href="https://testflight.apple.com/join/MISTICO0">Join beta</a>
+</div></div>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>Edit CloudKit records like you review code: <span class="strike">blind</span> <span class="ins">with a diff.</span></h1>
+      <p>Mistico is a native Mac client for CloudKit. Query your public, private, and shared databases, stage edits, and read the exact change set before a single byte goes to iCloud.</p>
+      <div class="actions"><a class="primary" href="https://testflight.apple.com/join/MISTICO0">$ testflight join mistico</a><a class="secondary" href="#hunks">Read the changeset ↓</a></div>
+    </div>
+    <div class="diff" aria-label="Example staged changes">
+      <header><span>Review Changes · Player · Public database</span><span>4 changes</span></header>
+      <div class="scroll"><table>
+        <tr class="hunk"><td class="sign">@@</td><td>77ED8532-…-000000000002 · Player · edit</td></tr>
+        <tr class="del"><td class="sign">-</td><td>rating: 1898</td></tr>
+        <tr class="add"><td class="sign">+</td><td>rating: 1750</td></tr>
+        <tr class="hunk"><td class="sign">@@</td><td>1624FEEB-…-000000000003 · Player · edit</td></tr>
+        <tr class="del"><td class="sign">-</td><td>handle: "jonas"</td></tr>
+        <tr class="add"><td class="sign">+</td><td>handle: "jonas.w"</td></tr>
+        <tr class="hunk"><td class="sign">@@</td><td>8F02E5CF-…-000000000007 · Player · edit</td></tr>
+        <tr class="del"><td class="sign">-</td><td>country: "US"</td></tr>
+        <tr class="add"><td class="sign">+</td><td>country: "CA"</td></tr>
+        <tr class="hunk"><td class="sign">@@</td><td>07E0CCB3-…-00000000000B · Player · delete</td></tr>
+        <tr class="del"><td class="sign">-</td><td>all fields, record and its assets</td></tr>
+      </table></div>
+      <footer><span>1 modifyRecords request · original recordChangeTag per record</span><b>Commit 4 Changes…</b></footer>
+    </div>
+  </div>
+
+  <section class="wrap" id="hunks">
+    <div class="hunk-head">@@ -console +mistico @@ <span>why this exists</span></div>
+    <h2>Where the CloudKit Console slows you down.</h2>
+    <p class="intro">These are the complaints that come up again and again on the Apple Developer Forums from people who manage containers by hand.</p>
+    <div class="issues">
+      <div class="issue"><span class="id">ERR · QUERY</span><div><h3>"Field 'recordName' is not marked queryable"</h3><p>Nothing is listable until you add the index, indexes build asynchronously, and the error sometimes names a field the query never used.</p></div><div class="fix"><b>+ Structure view</b>See Queryable, Sortable, and Searchable for every field. Sort pickers only list Sortable fields.</div></div>
+      <div class="issue"><span class="id">RISK · PROD</span><div><h3>Production is one dropdown away</h3><p>Development and Production look the same in the Console. Schema deployed to Production can never be removed.</p></div><div class="fix"><b>+ Production lock</b>Production opens read-only. Unlock on purpose, then type the record type name to commit.</div></div>
+      <div class="issue"><span class="id">SLOW · BULK</span><div><h3>No bulk edit, no undo</h3><p>No batch edit, no preview of what changed, and no audit trail. Deleted data can't be recovered.</p></div><div class="fix"><b>+ Staged edits</b>Edit many rows, review the diff, revert any single change, commit once.</div></div>
+      <div class="issue"><span class="id">OPAQUE · CD_</span><div><h3>Core Data writes records you never designed</h3><p>Mirrored <code>CD_</code> types and fields land in CloudKit, and Apple's own advice is to check the Console to see what synced.</p></div><div class="fix"><b>+ Server view</b>Browse the server copy of every record, not the device copy, and see what actually reached iCloud.</div></div>
+      <div class="issue"><span class="id">RACE · SYNC</span><div><h3>Silent overwrites</h3><p>A write that ignores <code>recordChangeTag</code> replaces whatever a user just saved.</p></div><div class="fix"><b>+ Change tags</b>Every commit sends each record's original recordChangeTag. Conflicts come back as conflicts.</div></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="hunk-head">@@ browse +query @@ <span>Record types, zones, saved queries</span></div>
+    <h2>A query builder that knows your indexes.</h2>
+    <div class="split">
+      <div class="notes">
+        <div><b>conditions</b><p>Field, operator, value. Add as many as the query needs.</p></div>
+        <div><b>zone · sort · limit</b><p>Pick a zone, sort by a Sortable field, cap the results.</p></div>
+        <div><b>saved queries</b><p>Keep "Mei's recent matches" one click away, grouped in folders.</p></div>
+        <div><b>Count Exactly</b><p>The grid loads the first 200. Ask for the real total when it matters.</p></div>
+      </div>
+      <figure class="shot" style="margin:0"><picture><source media="(prefers-color-scheme: dark)" srcset="../../public/assets/screenshots/web/04-query-tab-dark.jpg"><img src="../../public/assets/screenshots/web/04-query-tab-light.jpg" alt="The query tab in Mistico." loading="lazy" width="1600" height="1000"></picture><figcaption>Match · sort startedAt desc · 1 row · 41 ms</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="hunk-head">@@ schema +references @@ <span>What the data looks like, and how it connects</span></div>
+    <h2>Read the schema. Follow the references.</h2>
+    <div class="split">
+      <pre class="code"><span class="c"># Player · live schema via management token</span>
+<span class="k">RECORD TYPE</span> Player (
+  avatar       ASSET,
+  displayName  STRING  <span class="s">QUERYABLE SORTABLE SEARCHABLE</span>,
+  gamesPlayed  INT64   <span class="s">SORTABLE</span>,
+  handle       STRING  <span class="s">QUERYABLE</span>,
+  lastSeen     TIMESTAMP <span class="s">QUERYABLE SORTABLE</span>,
+  rating       INT64   <span class="s">QUERYABLE SORTABLE</span>,
+  <span class="k">GRANT WRITE TO</span> "_creator",
+  <span class="k">GRANT CREATE TO</span> "_icloud",
+  <span class="k">GRANT READ TO</span> "_world"
+);</pre>
+      <figure class="shot" style="margin:0"><picture><source media="(prefers-color-scheme: dark)" srcset="../../public/assets/screenshots/web/06-references-dark.jpg"><img src="../../public/assets/screenshots/web/06-references-light.jpg" alt="The References view in Mistico." loading="lazy" width="1600" height="1000"></picture><figcaption>match-001 → players (2), winner · referenced by Match.rematchOf</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap" id="console">
+    <div class="vs">
+      <span class="vs-eyebrow">Mistico and the CloudKit Console</span>
+      <h2>Looking for a CloudKit Console alternative?</h2>
+      <p class="vs-intro">Mistico covers the work you do with records every day, in a Mac app built for it. Apple's CloudKit Console still handles keys, schema deploys, and logs.</p>
+      <div class="vs-table">
+        <table>
+          <thead><tr><th scope="col">Task</th><th scope="col">Mistico</th><th scope="col">CloudKit Console</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Browse and query records</th><td>✓</td><td>✓</td></tr>
+          <tr><th scope="row">Native Mac app</th><td>✓</td><td>Web</td></tr>
+          <tr><th scope="row">Stage edits and review a diff before saving</th><td>✓</td><td>—</td></tr>
+          <tr><th scope="row">Production read-only until you unlock it</th><td>✓</td><td>—</td></tr>
+          <tr><th scope="row">Conflict-safe saves with change tags</th><td>✓</td><td>—</td></tr>
+          <tr><th scope="row">Export to CSV and JSON</th><td>Pro</td><td>—</td></tr>
+          <tr><th scope="row">Create server-to-server keys and API tokens</th><td>—</td><td>✓</td></tr>
+          <tr><th scope="row">Deploy and reset schema</th><td>—</td><td>✓</td></tr>
+          <tr><th scope="row">Logs, telemetry, and alerts</th><td>—</td><td>✓</td></tr>
+          <tr><th scope="row">Act As another iCloud user</th><td>—</td><td>✓</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="vs-note">You'll create the server-to-server key or API token that Mistico connects with in Apple's CloudKit Console.</p>
+    </div>
+  </section>
+
+  <section class="wrap" id="commit">
+    <div class="hunk-head">@@ production @@ <span>Type to confirm</span></div>
+    <h2>Free for Development. Pro when it's Production.</h2>
+    <div class="commit">
+      <figure class="shot" style="margin:0"><picture><source media="(prefers-color-scheme: dark)" srcset="../../public/assets/screenshots/web/08-commit-production-dark.jpg"><img src="../../public/assets/screenshots/web/08-commit-production-light.jpg" alt="Committing two changes to Production." loading="lazy" width="1600" height="1000"></picture><figcaption>PRODUCTION · UNLOCKED · 2 edits</figcaption></figure>
+      <div class="plans">
+        <div class="plan"><b>@@ free @@</b><span>+ unlimited connections</span><span>+ Public, Private, Shared</span><span>+ queries, Structure, References</span><span>+ edits and commits in Development</span><span class="ctx">  Production read-only</span></div>
+        <div class="plan"><b>@@ pro · $39.99 once @@</b><span>+ commit to Production</span><span>+ unlimited saved queries</span><span>+ export to CSV and JSON</span><span class="ctx">  14-day free trial</span></div>
+        <div class="plan"><b>@@ business · per seat @@</b><span class="ctx">  after launch; tell us in the beta</span></div>
+        <a class="join" href="https://testflight.apple.com/join/MISTICO0">$ testflight join mistico</a>
+        <p class="note">Dummy TestFlight link. Keys and tokens live in your iCloud Keychain.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap"><span>Mistico · BrightDigit</span><span>CloudKit is a trademark of Apple Inc.</span></div></footer>
+

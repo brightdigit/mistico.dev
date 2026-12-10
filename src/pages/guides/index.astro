@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import Prose from '../../layouts/Prose.astro';
+import { APP_NAME } from '../../config';
+import { CLUSTERS } from '../../data/guides';
+
+const guides = (await getCollection('guides', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.published.getTime() - a.data.published.getTime());
+const clusters = (Object.keys(CLUSTERS) as (keyof typeof CLUSTERS)[])
+  .map((key) => ({ key, title: CLUSTERS[key], guides: guides.filter((g) => g.data.cluster === key) }))
+  .filter((c) => c.guides.length > 0);
+---
+
+<Prose
+  title={`CloudKit guides · ${APP_NAME}`}
+  description="Fixes for the CloudKit problems developers search for: query and index errors, Development vs Production schema, and more."
+  eyebrow="Guides"
+  heading="CloudKit guides"
+>
+  <p>Fixes for the CloudKit problems we see developers run into most, with Apple's own documentation linked for every claim.</p>
+  {clusters.map((c) => (
+    <>
+      <h2 id={c.key}>{c.title}</h2>
+      <ul class="guide-list">
+        {c.guides.map((g) => (
+          <li><a href={`/guides/${g.id}/`}><b>{g.data.title}</b><span>{g.data.description}</span></a></li>
+        ))}
+      </ul>
+    </>
+  ))}
+</Prose>

@@ -1,0 +1,31 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import LaunchBanner from '../components/LaunchBanner.astro';
+import { SHOW_LAUNCH_BANNER } from '../config';
+import '../styles/global.css';
+
+type Props = import('astro').ComponentProps<typeof BaseHead>;
+
+const props = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead {...props} />
+    <slot name="head" />
+  </head>
+  <body>
+    {SHOW_LAUNCH_BANNER && <LaunchBanner />}
+    <Nav />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import '../scripts/analytics';
+    </script>
+  </body>
+</html>

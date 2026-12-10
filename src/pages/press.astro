@@ -1,0 +1,217 @@
+---
+import { existsSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import Layout from '../layouts/Layout.astro';
+import Shot from '../components/Shot.astro';
+import { APP_NAME, COMPANY_NAME, COMPANY_WEBSITE_URL, PRICING, SUPPORT_EMAIL, WEBSITE_URL } from '../config';
+
+const PUBLIC = join(process.cwd(), 'public');
+const hasPublic = (rel: string) => existsSync(join(PUBLIC, rel));
+
+const iconDownloads = [
+  hasPublic('assets/icons/icon-1024.png') && {
+    href: '/assets/icons/icon-1024.png',
+    label: '1024 × 1024 PNG',
+    filename: 'mistico-icon-1024.png',
+  },
+  {
+    href: '/assets/icon-512.png',
+    label: '512 × 512 PNG',
+    filename: 'mistico-icon-512.png',
+  },
+  {
+    href: '/apple-touch-icon.png',
+    label: '180 × 180 PNG',
+    filename: 'mistico-icon-180.png',
+  },
+  {
+    href: '/assets/icon-64.png',
+    label: '64 × 64 PNG',
+    filename: 'mistico-icon-64.png',
+  },
+].filter((x): x is { href: string; label: string; filename: string } => Boolean(x));
+
+// Discover all macOS Icon Composer appearances generated into public/assets/icons/.
+const VARIANT_ORDER = [
+  'default',
+  'light',
+  'dark',
+  'clear-light',
+  'clear-dark',
+  'tinted-light',
+  'tinted-dark',
+  'tinted-light-purple-medium',
+  'tinted-dark-purple-medium',
+  'tinted-light-magenta-vivid',
+  'tinted-dark-magenta-vivid',
+  'tinted-light-sky-subtle',
+  'tinted-dark-sky-subtle',
+];
+
+function describeVariant(slug: string): { label: string; tile: 'light' | 'dark' } {
+  const tile: 'light' | 'dark' = slug.includes('dark') ? 'dark' : 'light';
+  if (slug === 'default' || slug === 'light') return { label: 'Default', tile: 'light' };
+  if (slug === 'dark') return { label: 'Dark', tile: 'dark' };
+  if (slug === 'clear-light') return { label: 'Clear light', tile: 'light' };
+  if (slug === 'clear-dark') return { label: 'Clear dark', tile: 'dark' };
+  const tinted = slug.match(/^tinted-(light|dark)(?:-(.+))?$/);
+  if (tinted) {
+    const mode = tinted[1] === 'dark' ? 'Tinted dark' : 'Tinted light';
+    if (!tinted[2]) return { label: mode, tile };
+    const color = tinted[2].split('-')[0];
+    const pretty = color.charAt(0).toUpperCase() + color.slice(1);
+    return { label: `${mode} · ${pretty}`, tile };
+  }
+  const pretty = slug.replace(/-/g, ' ');
+  return { label: pretty.charAt(0).toUpperCase() + pretty.slice(1), tile };
+}
+
+const iconsDir = join(PUBLIC, 'assets', 'icons');
+const discovered = existsSync(iconsDir)
+  ? readdirSync(iconsDir)
+      .filter((n) => /^icon-.+-256\.png$/.test(n))
+      .map((n) => {
+        const slug = n.slice('icon-'.length, -'-256.png'.length);
+        return { slug, src: `/assets/icons/${n}`, ...describeVariant(slug) };
+      })
+      .sort((a, b) => {
+        const ai = VARIANT_ORDER.indexOf(a.slug);
+        const bi = VARIANT_ORDER.indexOf(b.slug);
+        if (ai !== -1 || bi !== -1) return (ai === -1 ? 999 : ai) - (bi === -1 ? 999 : bi);
+        return a.slug.localeCompare(b.slug);
+      })
+  : [];
+
+const composerVariants = discovered;
+const iconVariants =
+  discovered.length > 0
+    ? discovered
+    : [
+        { src: '/assets/icon-512.png', label: 'On light', tile: 'light' as const },
+        { src: '/assets/icon-512.png', label: 'On dark', tile: 'dark' as const },
+      ];
+
+const facts: [string, string][] = [
+  ['Platform', 'macOS'],
+  ['Works with', 'Apple CloudKit: Public, Private and Shared databases'],
+  ['Price', `Free to download. ${PRICING.summary}.`],
+  ['Developer', COMPANY_NAME],
+  ['Website', WEBSITE_URL.replace('https://', '')],
+  ['Press contact', SUPPORT_EMAIL],
+];
+
+const shots: [string, string][] = [
+  ['02-main', 'Records in a Development public database, with edits staged.'],
+  ['07-review-diff', 'Review Changes: every edit and delete before it is committed.'],
+  ['08-commit-production', 'Committing to Production asks you to type the record type.'],
+  ['05-structure', 'The Structure view: fields, indexes and security roles.'],
+];
+
+const zipPath = join(PUBLIC, 'press', 'mistico-press-kit.zip');
+const zipSizeMb = existsSync(zipPath) ? Math.round(statSync(zipPath).size / 1e6) : null;
+
+const title = `Press Kit · ${APP_NAME}`;
+const description = `Press kit for ${APP_NAME}, the native Mac app for CloudKit: description, key facts, features, app icon and screenshots.`;
+---
+
+<Layout title={title} description={description}>
+  <article class="prose-page wrap press-page">
+    <header class="prose-head">
+      <span class="eyebrow">Press</span>
+      <h1>{APP_NAME} press kit</h1>
+      <p class="lede">App icon in several sizes, 2880px screenshots in light and dark, a 1200×628 share image, and key facts.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/press/mistico-press-kit.zip" download>
+          Download the press kit (.zip{zipSizeMb ? `, ${zipSizeMb} MB` : ''})
+        </a>
+      </div>
+    </header>
+
+    <section class="press-sec" aria-labelledby="icon">
+      <h2 id="icon">App icon</h2>
+      <div class="press-icon-row">
+        <div class="press-icon-card">
+          <img
+            src="/assets/icon-512.png"
+            width="200"
+            height="200"
+            loading="lazy"
+            decoding="async"
+            alt={`The ${APP_NAME} macOS app icon.`}
+          />
+          <p class="press-icon-lbl">Download PNG</p>
+          <ul class="press-icon-links" aria-label="Download the app icon">
+            {iconDownloads.map((item) => (
+              <li>
+                <a href={item.href} download={item.filename}>
+                  <span class="sr-only">Download the app icon, </span>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="press-icon-aside">
+          <ul
+            class:list={['press-icon-variants', iconVariants.length <= 2 && 'press-icon-variants-compact']}
+            aria-label="App icon previews"
+          >
+            {iconVariants.map((v) => (
+              <li>
+                <div class:list={['press-tile', `press-tile-${v.tile}`]}>
+                  <img src={v.src} width="128" height="128" loading="lazy" decoding="async" alt={`${v.label} appearance`} />
+                </div>
+                <span>{v.label}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="press-icon-usage">
+            Please don't recolor, distort, or crop the icon. Full-resolution PNGs{composerVariants.length > 0 ? ' and all macOS Icon Composer appearances' : ''} are included in the press kit zip.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="press-sec prose" aria-labelledby="about">
+      <h2 id="about">About {APP_NAME}</h2>
+      <p>{APP_NAME} is a native Mac app for CloudKit databases, made by <a href={COMPANY_WEBSITE_URL}>{COMPANY_NAME}</a>. Developers use it to browse and query the records in their app's CloudKit container, read the live schema, review every edit as a diff before it reaches iCloud, and commit to Production only after unlocking it on purpose. It's the day-to-day data tool that Apple's web-based CloudKit Console isn't.</p>
+
+      <h2 id="facts">Key facts</h2>
+      <table>
+        <tbody>
+          {facts.map(([k, v]) => (<tr><th scope="row">{k}</th><td>{v}</td></tr>))}
+        </tbody>
+      </table>
+
+      <h2 id="features">Features</h2>
+      <ul>
+        <li>Query builder with field, operator and value conditions, zones, sorting and saved queries</li>
+        <li>Structure view with each field's Queryable, Sortable and Searchable indexes and security roles</li>
+        <li>References in both directions, with broken references flagged</li>
+        <li>Staged edits, Review Diff and conflict-safe commits using change tags</li>
+        <li>Production opens read-only; commits ask you to type the record type's name</li>
+        <li>Export to CSV and JSON (Pro)</li>
+        <li>Keys and tokens stored in the user's iCloud Keychain; requests go only to Apple</li>
+      </ul>
+    </section>
+
+    <section class="press-sec" aria-labelledby="screenshots">
+      <h2 id="screenshots">Screenshots</h2>
+      <p class="press-sub">Full-resolution light and dark versions are in the press kit.</p>
+      <div class="press-shots">
+        {shots.map(([name, caption]) => (
+          <figure class="shot">
+            <Shot name={name} alt={caption} />
+            <figcaption>{caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <section class="press-sec prose" aria-labelledby="contact">
+      <h2 id="contact">Contact</h2>
+      <p>For interviews, review builds or anything else: <a href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`${APP_NAME} press`)}`}>{SUPPORT_EMAIL}</a>.</p>
+      <p class="note">Apple, CloudKit, iCloud, Mac and macOS are trademarks of Apple Inc.</p>
+    </section>
+  </article>
+</Layout>

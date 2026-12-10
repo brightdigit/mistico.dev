@@ -1,0 +1,132 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { APP_NAME, CTA, PRIMARY_CTA, SUPPORT_EMAIL } from '../../config';
+import { ctaClasses } from '../../data/analytics';
+
+const allReleases = (await getCollection('releases', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+
+const rendered = await Promise.all(
+  allReleases.map(async (entry) => ({
+    entry,
+    Content: entry.body?.trim() ? (await render(entry)).Content : null,
+  })),
+);
+
+const fmtDate = (d: Date) =>
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+const title = `Release Notes · ${APP_NAME}`;
+const description = `What's new in each version of ${APP_NAME}, stable releases and TestFlight betas.`;
+---
+
+<Layout title={title} description={description}>
+  <section class="prose-page wrap releases-page">
+    <header class="prose-head">
+      <span class="eyebrow">Releases</span>
+      <h1>Release Notes</h1>
+      <p class="lede">What's new in each version of {APP_NAME}. Stable releases ship on the Mac App Store; betas go out through TestFlight.</p>
+      <div class="releases-tools">
+        <div class="seg" data-release-filter role="group" aria-label="Show releases" hidden>
+          <button type="button" data-value="all" aria-pressed="true">All</button>
+          <button type="button" data-value="stable" aria-pressed="false">Stable</button>
+          <button type="button" data-value="beta" aria-pressed="false">Beta</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="releases-layout">
+      <div class="releases-main">
+        <ol class="release-entries" reversed>
+          {rendered.map(({ entry, Content }, i) => {
+            const { version, tag, build, date, channel, notes } = entry.data;
+            const isLatest = i === 0;
+            return (
+              <li id={tag} data-release data-channel={channel} class="release-entry">
+                <div class="release-rail">
+                  <time datetime={date.toISOString()}>{fmtDate(date)}</time>
+                  <span class="release-tag">{tag}</span>
+                </div>
+                <article class="release-body" aria-labelledby={`${tag}-title`}>
+                  <h2 id={`${tag}-title`}>
+                    <span>{APP_NAME} {version}</span>
+                    {build !== undefined && <span class="release-build"><span class="sr-only">build </span>({build})</span>}
+                    <span class:list={['release-badge', `release-badge-${channel}`]}>
+                      {channel === 'beta' ? 'Beta' : 'Stable'}
+                    </span>
+                    {isLatest && <span class="release-badge release-badge-latest">Latest</span>}
+                  </h2>
+
+                  {notes.length > 0 && (
+                    <ul class="release-notes">
+                      {notes.map((n) => (
+                        <li class="release-note-labelled">
+                          <span class="release-note-label">{n.label}</span>
+                          <span>{n.text}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {Content && (
+                    <div class="prose release-extra">
+                      <Content />
+                    </div>
+                  )}
+
+                  {isLatest && (
+                    <ul class="release-actions" aria-label={`Get ${APP_NAME} ${version}`}>
+                      <li>
+                        <a class:list={ctaClasses('releases')} href={CTA.url} data-cta="releases">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" />
+                          </svg>
+                          {PRIMARY_CTA === 'appstore' ? 'Mac App Store' : 'Join TestFlight beta'}
+                        </a>
+                      </li>
+                    </ul>
+                  )}
+                </article>
+              </li>
+            );
+          })}
+        </ol>
+
+        <p class="releases-empty" data-release-filter-empty hidden>
+          No <span data-channel-name>stable releases</span> yet.
+        </p>
+      </div>
+
+      <aside class="release-sidebar" aria-label="About updates">
+        <section class="release-card" aria-labelledby="release-sidebar-updates">
+          <h2 id="release-sidebar-updates">Getting updates</h2>
+          <p>{APP_NAME} updates automatically through Apple's distribution channels.</p>
+          <dl>
+            <div>
+              <dt>TestFlight beta</dt>
+              <dd>New builds arrive automatically in TestFlight for Mac while the beta is open.</dd>
+            </div>
+            <div>
+              <dt>Mac App Store</dt>
+              <dd>Stable releases will ship on the Mac App Store at 1.0.</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="release-card" aria-labelledby="release-sidebar-feedback">
+          <h2 id="release-sidebar-feedback">Send feedback</h2>
+          <p>
+            Hit a bug or missing index edge case? Use <strong>Send Beta Feedback</strong> in TestFlight or email{' '}
+            <a href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`${APP_NAME} beta feedback`)}`}>{SUPPORT_EMAIL}</a>.
+          </p>
+        </section>
+      </aside>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import '../../scripts/release-filter';
+</script>

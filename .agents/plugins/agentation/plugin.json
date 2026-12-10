@@ -1,0 +1,5 @@
+{
+  "name": "agentation",
+  "version": "1.0.0",
+  "description": "Connect to the local Agentation visual feedback annotation server."
+}
