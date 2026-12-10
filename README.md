@@ -37,8 +37,7 @@ Node 24 (see `.mise.toml`).
 | `media/app-assets/` | Icons, screenshots and `manifest.json` copied by hand from the app repo's `Marketing/Web/`. See App assets below. |
 | `media/screenshots/` | Original 2880px screenshots (the build is in `media/app-assets.json`). Not deployed directly; zipped into the press kit. |
 | `src/content/guides/` | CloudKit guides (Markdown), published at `/guides/<slug>/`. See `docs/content-guide.md` |
-| `docs/` | `positioning.md` (what we claim and never claim) and `content-guide.md` (how guides are written) |
-| `research/cloudkit-pain-points.md` | What developers find painful about managing CloudKit containers, with sources. Source material for site copy and guides. |
+| `docs/` | `positioning.md` (what we claim and never claim) and `content-guide.md` (how guides are written). The research behind them (CloudKit pain points, developer vocabulary) lives in the app repo, [brightdigit/Mistico `docs/research/`](https://github.com/brightdigit/Mistico/tree/main/docs/research). |
 | `designs/` | The four original design directions (open `designs/index.html` from a local server at the repo root). Not deployed. |
 
 ## App assets: icons and screenshots
@@ -61,7 +60,7 @@ If you add a new screenshot, also add it to the page with `Shot.astro`.
 
 ## Deploy
 
-`.github/workflows/deploy.yml` builds the site and runs `check:links` and `check:schema` on every pull request (any base branch, so stacked PRs get checks) and on every push to `main`. Only a push to `main` (or a run by hand from the Actions tab) publishes `dist/` to GitHub Pages. Only `dist/` is published, so `designs/`, `media/` and `research/` never go live.
+`.github/workflows/deploy.yml` builds the site and runs `check:links` and `check:schema` on every pull request (any base branch, so stacked PRs get checks) and on every push to `main`. Only a push to `main` (or a run by hand from the Actions tab) publishes `dist/` to GitHub Pages. Only `dist/` is published, so `designs/` and `media/` never go live.
 
 `.github/workflows/lighthouse.yml` runs Lighthouse CI on pull requests only, against every page in `dist/` (mobile preset, 3 runs each). Budgets are in `lighthouserc.json`: performance ≥ 0.90, accessibility, best practices and SEO ≥ 0.95 (SEO is off for `/404.html`, which is `noindex`). The reports are uploaded as the `lighthouse-results` artifact.
 
