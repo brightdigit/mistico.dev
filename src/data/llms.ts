@@ -19,6 +19,7 @@ const links = `## Pages
 - [Home](${WEBSITE_URL}/): features, Production lock
 - [CloudKit Console alternative](${WEBSITE_URL}/cloudkit-console-alternative/): side-by-side comparison with Apple's CloudKit Console and FAQ
 - [Guides](${WEBSITE_URL}/guides/): fixes for common CloudKit problems
+- [Release Notes](${WEBSITE_URL}/releases/): changelog for beta and stable releases
 - [Support](${WEBSITE_URL}/support/): setup, querying, commits, purchases
 - [Privacy Policy](${WEBSITE_URL}/privacy/)
 - [Terms of Use](${WEBSITE_URL}/terms/)

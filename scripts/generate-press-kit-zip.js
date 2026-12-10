@@ -23,9 +23,10 @@ const OUT = join(OUT_DIR, 'mistico-press-kit.zip');
 const files = [];
 const add = (src, name) => { if (existsSync(join(ROOT, src))) files.push([join(ROOT, src), name]); };
 
-add('media/app-icon-1024.png', 'icon/mistico-icon-1024.png');
-for (const name of readdirSync(join(ROOT, 'media')).filter((n) => /^app-icon-macos-.*\.png$/.test(n)).sort()) {
-  add(`media/${name}`, `icon/mistico-${name.slice('app-'.length)}`);
+const iconDir = existsSync(join(ROOT, 'media', 'icons')) ? 'media/icons' : 'media';
+add(`${iconDir}/app-icon-1024.png`, 'icon/mistico-icon-1024.png');
+for (const name of readdirSync(join(ROOT, iconDir)).filter((n) => /^app-icon-macos.*\.png$/.test(n)).sort()) {
+  add(`${iconDir}/${name}`, `icon/mistico-${name.slice('app-'.length)}`);
 }
 add('public/assets/icon-512.png', 'icon/mistico-icon-512.png');
 add('public/apple-touch-icon.png', 'icon/mistico-icon-180.png');

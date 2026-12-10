@@ -55,8 +55,17 @@ console.log('import:app-assets — from media/app-assets/');
 const { width, height } = await sharp(icon).metadata();
 if (width !== 1024 || height !== 1024) fail(`app-icon-1024.png is ${width}×${height}, expected 1024×1024.`);
 copy(icon, join(ROOT, 'media', 'app-icon-1024.png'));
+const WEB_ICONS = join(ROOT, 'public', 'assets', 'icons');
+mkdirSync(WEB_ICONS, { recursive: true });
+copy(icon, join(WEB_ICONS, 'icon-1024.png'));
+await sharp(icon).resize(256, 256, { fit: 'cover', kernel: 'lanczos3' }).png({ compressionLevel: 9 }).toFile(join(WEB_ICONS, 'icon-default-256.png'));
+console.log(`  ${rel(join(WEB_ICONS, 'icon-default-256.png'))}`);
 for (const name of readdirSync(ICONS).filter((n) => /^app-icon-macos.*\.png$/.test(n)).sort()) {
   copy(join(ICONS, name), join(ROOT, 'media', name));
+  const variant = name.replace(/^app-icon-macos-?/, '').replace(/\.png$/, '') || 'default';
+  const tileDest = join(WEB_ICONS, `icon-${variant}-256.png`);
+  await sharp(join(ICONS, name)).resize(256, 256, { fit: 'cover', kernel: 'lanczos3' }).png({ compressionLevel: 9 }).toFile(tileDest);
+  console.log(`  ${rel(tileDest)}`);
 }
 
 // Screenshots

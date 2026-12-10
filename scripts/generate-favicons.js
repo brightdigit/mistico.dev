@@ -12,13 +12,15 @@
 //
 // Usage: npm run generate:icons
 
-import { existsSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const HI_RES = join(ROOT, 'media', 'app-icon-1024.png');
+const ICONS_DIR = join(ROOT, 'media', 'icons');
+const HI_RES_CANDIDATES = [join(ICONS_DIR, 'app-icon-1024.png'), join(ROOT, 'media', 'app-icon-1024.png')];
+const HI_RES = HI_RES_CANDIDATES.find((p) => existsSync(p)) ?? HI_RES_CANDIDATES[0];
 const FALLBACK = join(ROOT, 'public', 'assets', 'app-icon.png');
 const source = existsSync(HI_RES) ? HI_RES : FALLBACK;
 const HERO = join(ROOT, 'media', 'screenshots', '02-main-dark.png');
@@ -91,3 +93,33 @@ await write(await sharp(await icon(180)).flatten({ background: '#ffffff' }).toBu
 await write(await icon(64), 'public/assets/icon-64.png');
 await write(await icon(512), 'public/assets/icon-512.png');
 await write(await ogImage(), 'public/assets/og-image.png');
+
+// Publish 1024px download PNG and 256px macOS appearance tiles for /press/.
+const variantDir = existsSync(ICONS_DIR) ? ICONS_DIR : join(ROOT, 'media');
+const macosVariants = readdirSync(variantDir)
+  .filter((n) => /^app-icon-macos.*\.png$/.test(n))
+  .sort();
+if (existsSync(HI_RES) || macosVariants.length > 0) {
+  const webIconsDir = join(ROOT, 'public', 'assets', 'icons');
+  mkdirSync(webIconsDir, { recursive: true });
+  for (const old of readdirSync(webIconsDir).filter((n) => n.endsWith('.png'))) {
+    rmSync(join(webIconsDir, old));
+  }
+  if (existsSync(HI_RES)) {
+    copyFileSync(HI_RES, join(webIconsDir, 'icon-1024.png'));
+    console.log('  public/assets/icons/icon-1024.png');
+  }
+  for (const name of macosVariants) {
+    const slug =
+      name
+        .replace(/^app-icon-macos-?/, '')
+        .replace(/\.png$/, '')
+        .replace(/(?:^|-)1024$/, '') || 'default';
+    const dest = `public/assets/icons/icon-${slug}-256.png`;
+    await sharp(join(variantDir, name))
+      .resize(256, 256, { fit: 'cover', kernel: 'lanczos3' })
+      .png({ compressionLevel: 9 })
+      .toFile(join(ROOT, dest));
+    console.log(`  ${dest}`);
+  }
+}
