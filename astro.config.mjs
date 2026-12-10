@@ -6,6 +6,7 @@ import agentation from 'astro-agentation';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://mistico.dev',
+  trailingSlash: 'always',
   // Keep whitespace-safe minification (Astro 7 defaults to 'jsx').
   compressHTML: true,
   integrations: [sitemap(), agentation()],
