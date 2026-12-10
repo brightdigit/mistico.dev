@@ -20,7 +20,9 @@ npm run lighthouse   # Lighthouse CI budgets, after a build
 npm run qa           # screenshots at 4 widths × light/dark, demo, keyboard and overflow checks
 ```
 
-`npm run qa` needs Playwright with Chromium (`npm i --no-save playwright`); it writes screenshots to `qa-output/`.
+`npm run qa` needs Playwright with Chromium (`npm i --no-save playwright`); it writes screenshots to `qa-output/`. CI runs it on every pull request (`.github/workflows/deploy.yml`).
+
+`npm run lighthouse` needs Chrome. Running as root (a container, say) needs `--collect.chromePath=/path/to/chrome` and `--no-sandbox` (`npx lhci autorun --collect.chromePath=… --collect.settings.chromeFlags=--no-sandbox`).
 
 Node 24 (see `.mise.toml`).
 
@@ -28,7 +30,7 @@ Node 24 (see `.mise.toml`).
 
 | Path | Contents |
 | --- | --- |
-| `src/pages/` | `index.astro` (home) and `cloudkit-console-alternative.astro` |
+| `src/pages/` | `index.astro` (home), `cloudkit-console-alternative.astro`, `press`, `privacy`, `support`, `terms`, `guides/` and `releases/` indexes, `404`, and `llms.txt` and `llms-full.txt` (generated from `src/data/`) |
 | `src/components/` | Head tags, nav, footer, screenshots, pricing, beta band, the Production type-to-confirm demo |
 | `src/config.ts` | Links, pricing and the primary call to action, in one place |
 | `src/styles/global.css` | Site styles and light/dark tokens |
