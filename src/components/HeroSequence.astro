@@ -1,36 +1,60 @@
 ---
-// The hero window, animated by scrolling: the window pins in place and steps through a sequence of
-// app screenshots, like a flip book. Frames come from the app repo (`make web-assets` → hero/NN-<light|dark>.png,
-// imported by `make assets` into public/assets/screenshots/hero/). Until those exist, it steps through
-// three existing screenshots: staged edits → review diff → commit to Production.
+// The hero window, scrubbing through a sequence of app screenshots as the user scrolls down:
+// an animated cursor glides to each frame's interactive target, clicks, and advances to the next frame.
+// Frames come from the app repo (`make web-assets` → hero/NN-<light|dark>.png, imported by
+// `make assets` into public/assets/screenshots/hero/). Until those exist, it steps through three
+// existing screenshots: staged edits → review diff → commit to Production.
 //
-// Without JavaScript, on narrow screens, or with reduced motion, only the first frame shows and nothing pins.
+// Without JavaScript or with prefers-reduced-motion: reduce, only the first frame shows statically.
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-const HERO_DIR = join(process.cwd(), 'public', 'assets', 'screenshots', 'hero');
-const FALLBACK = ['web/02-main', 'web/07-review-diff', 'web/08-commit-production'];
+interface HeroFrame {
+  base: string;
+  targetX?: number;
+  targetY?: number;
+  dwell?: number;
+}
 
-const imported = existsSync(HERO_DIR)
+const HERO_DIR = join(process.cwd(), 'public', 'assets', 'screenshots', 'hero');
+// Coordinates are percentages of the 1600×1000 screenshot canvas pointing at real UI controls:
+//   02-main: "Review Diff" button in bottom status bar
+//   07-review-diff: "Commit..." primary button in the Review Changes sheet
+//   08-commit-production: "Cancel" button to close the sheet and loop back cleanly
+const FALLBACK: HeroFrame[] = [
+  { base: 'web/02-main', targetX: 61.0, targetY: 98.1, dwell: 1300 },
+  { base: 'web/07-review-diff', targetX: 70.2, targetY: 66.8, dwell: 1800 },
+  { base: 'web/08-commit-production', targetX: 57.2, targetY: 60.5, dwell: 2100 },
+];
+
+const imported: HeroFrame[] = existsSync(HERO_DIR)
   ? readdirSync(HERO_DIR)
       .filter((n) => /^\d{2}-light\.jpg$/.test(n))
       .sort()
-      .map((n) => `hero/${n.replace(/-light\.jpg$/, '')}`)
+      .map((n) => ({ base: `hero/${n.replace(/-light\.jpg$/, '')}` }))
   : [];
-const frames = (imported.length > 0 ? imported : FALLBACK).map((f) => `/assets/screenshots/${f}`);
+const frames = (imported.length > 0 ? imported : FALLBACK).map((f) => ({
+  ...f,
+  base: `/assets/screenshots/${f.base}`,
+}));
 
-// Scroll distance while pinned: about 40% of a screen per frame, capped so long sequences don't drag.
-const scrollVh = Math.min(160, frames.length * 40);
 const alt = 'Mistico editing Player records in a Development database: edits are staged, reviewed as a diff, then committed.';
 ---
 
-<div class="hero-seq" data-hero-seq style={`--seq-scroll: ${scrollVh}vh`}>
+<div class="hero-seq" data-hero-seq data-start-x="89" data-start-y="41">
   <div class="hero-seq-stage">
-    {frames.map((base, i) => (
-      <picture class="hero-frame" data-frame={i} aria-hidden={i > 0 ? 'true' : undefined}>
-        <source media="(prefers-color-scheme: dark)" srcset={`${base}-dark.jpg`} />
+    {frames.map((frame, i) => (
+      <picture
+        class="hero-frame"
+        data-frame={i}
+        data-target-x={frame.targetX}
+        data-target-y={frame.targetY}
+        data-dwell={frame.dwell}
+        aria-hidden={i > 0 ? 'true' : undefined}
+      >
+        <source media="(prefers-color-scheme: dark)" srcset={`${frame.base}-dark.jpg`} />
         <img
-          src={`${base}-light.jpg`}
+          src={`${frame.base}-light.jpg`}
           alt={i === 0 ? alt : ''}
           width="1600"
           height="1000"
@@ -39,6 +63,18 @@ const alt = 'Mistico editing Player records in a Development database: edits are
         />
       </picture>
     ))}
+    <div class="hero-cursor" data-hero-cursor aria-hidden="true">
+      <span class="hero-cursor-ripple" data-hero-ripple></span>
+      <svg class="hero-cursor-pointer" viewBox="0 0 24 24" width="28" height="28" fill="none">
+        <path
+          d="M3 2.5L3 19.2L7.7 14.9L10.8 21.5L13.5 20.2L10.4 13.7L16.8 13.7L3 2.5Z"
+          fill="#111116"
+          stroke="#ffffff"
+          stroke-width="1.8"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </div>
   </div>
 </div>
 
