@@ -62,7 +62,7 @@ If you add a new screenshot, also add it to the page with `Shot.astro`.
 
 `.github/workflows/deploy.yml` builds the site and runs `check:links` and `check:schema` on every pull request (any base branch, so stacked PRs get checks) and on every push to `main`. Only a push to `main` (or a run by hand from the Actions tab) publishes `dist/` to GitHub Pages. Only `dist/` is published, so `designs/` and `media/` never go live.
 
-`.github/workflows/lighthouse.yml` runs Lighthouse CI on pull requests only, against every page in `dist/` (mobile preset, 3 runs each). Budgets are in `lighthouserc.json`: performance ≥ 0.90, accessibility, best practices and SEO ≥ 0.95 (SEO is off for `/404.html`, which is `noindex`). The reports are uploaded as the `lighthouse-results` artifact.
+`.github/workflows/lighthouse.yml` runs Lighthouse CI on pull requests only, against every page in `dist/` (mobile and desktop presets in parallel, 3 runs each). Budgets are in `lighthouserc.json`: performance ≥ 0.90, accessibility, best practices and SEO ≥ 0.95 (SEO is off for `/404.html`, which is `noindex`). The reports are uploaded as the `lighthouse-results-mobile` and `lighthouse-results-desktop` artifacts.
 
 Screenshots are served at 800px to phones through `srcset`. After changing anything in `public/assets/screenshots/`, run `npm run generate:responsive` (`npm run import:app-assets` already does).
 

@@ -15,6 +15,10 @@ concurrency:
 
 jobs:
   lighthouse:
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [mobile, desktop]
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -34,8 +38,8 @@ jobs:
       - name: Build site
         run: npm run build
 
-      - name: Run Lighthouse CI
-        run: npm run lighthouse
+      - name: Run Lighthouse CI (${{ matrix.preset }})
+        run: npm run lighthouse:${{ matrix.preset }}
         env:
           LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
 
@@ -43,6 +47,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: lighthouse-results
+          name: lighthouse-results-${{ matrix.preset }}
           path: .lighthouseci/
           include-hidden-files: true
