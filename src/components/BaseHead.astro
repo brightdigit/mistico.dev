@@ -10,6 +10,15 @@ import '@fontsource/inter-tight/latin-700.css';
 import '@fontsource/jetbrains-mono/latin-400.css';
 import '@fontsource/jetbrains-mono/latin-500.css';
 import '@fontsource/jetbrains-mono/latin-600.css';
+// Preload the faces used above the fold so text paints in its final font,
+// instead of swapping from the fallback and shifting the layout (CLS).
+import interTight700 from '@fontsource/inter-tight/files/inter-tight-latin-700-normal.woff2?url';
+import interTight600 from '@fontsource/inter-tight/files/inter-tight-latin-600-normal.woff2?url';
+import inter400 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
+import inter600 from '@fontsource/inter/files/inter-latin-600-normal.woff2?url';
+import mono400 from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2?url';
+import mono500 from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2?url';
+const preloadFonts = [interTight700, interTight600, inter400, inter600, mono400, mono500];
 
 interface Props {
   title: string;
@@ -49,6 +58,7 @@ const csp = [
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta http-equiv="Content-Security-Policy" content={csp} />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
+{preloadFonts.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
 <title>{title}</title>
 <meta name="description" content={description} />
 {noindex && <meta name="robots" content="noindex" />}
