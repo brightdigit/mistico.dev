@@ -18,10 +18,55 @@ import { ctaClasses } from '../data/analytics';
 
   <h2 id="quick-links">Quick links</h2>
   <ul class="quick-links">
-    <li><a href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`${APP_NAME} support`)}`}>Email support<span>{SUPPORT_EMAIL}</span></a></li>
-    <li><a class:list={ctaClasses('support')} href={CTA.url} data-cta="support">{CTA.label}<span>Get the latest build</span></a></li>
-    <li><a href="/cloudkit-console-alternative/#faq">Switching from the Console<span>What stays in Apple's CloudKit Console</span></a></li>
-    <li><a href="/privacy/">Privacy Policy<span>Where your keys and data go</span></a></li>
+    <li class="quick-link-featured">
+      <a href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`${APP_NAME} support`)}`}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+        Email support
+        <span>{SUPPORT_EMAIL}</span>
+      </a>
+    </li>
+    <li>
+      <a class:list={ctaClasses('support')} href={CTA.url} data-cta="support">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" /></svg>
+        {CTA.label}
+        <span>Get the latest build</span>
+      </a>
+    </li>
+    <li>
+      <a href="/releases/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" /></svg>
+        Release Notes
+        <span>What's new in each version</span>
+      </a>
+    </li>
+    <li>
+      <a href="/cloudkit-console-alternative/#faq">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 16V4m0 0-3 3m3-3 3 3M17 8v12m0 0-3-3m3 3 3-3" /></svg>
+        Switching from the Console
+        <span>What stays in Apple's CloudKit Console</span>
+      </a>
+    </li>
+    <li>
+      <a href="/press/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" /><circle cx="8.5" cy="9.5" r="1.5" /><path d="m20.5 15-4.5-4.5L6.5 19.5" /></svg>
+        Press kit
+        <span>App icon, screenshots and facts</span>
+      </a>
+    </li>
+    <li>
+      <a href="/privacy/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6l-7-3Z" /></svg>
+        Privacy Policy
+        <span>Where your keys and data go</span>
+      </a>
+    </li>
+    <li>
+      <a href="/terms/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></svg>
+        Terms of use
+        <span>License and terms</span>
+      </a>
+    </li>
   </ul>
 
   <h2 id="faq">Frequently asked questions</h2>
