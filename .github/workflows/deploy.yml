@@ -57,12 +57,6 @@ jobs:
           npm i --no-save --no-package-lock playwright
           npx playwright install --with-deps chromium
 
-      - name: Start preview server
-        if: github.event_name == 'pull_request'
-        run: |
-          npm run preview -- --port 4321 > preview.log 2>&1 &
-          npx --yes wait-on@8 http-get://localhost:4321/ --timeout 60000
-
       - name: Run QA
         if: github.event_name == 'pull_request'
         run: npm run qa
@@ -72,9 +66,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: qa-output
-          path: |
-            qa-output/
-            preview.log
+          path: qa-output/
 
       - name: Configure Pages
         if: github.ref == 'refs/heads/main'
