@@ -5,8 +5,8 @@ export const WEBSITE_URL = 'https://mistico.dev';
 export const COMPANY_NAME = 'BrightDigit';
 export const COMPANY_WEBSITE_URL = 'https://brightdigit.com';
 
-// Dummy until the public TestFlight link exists (mistico.dev#5).
-export const TESTFLIGHT_URL = 'https://testflight.apple.com/join/MISTICO0';
+// Public TestFlight beta link.
+export const TESTFLIGHT_URL = 'https://testflight.apple.com/join/WNRNFYBa';
 // Empty until the app is live on the Mac App Store.
 export const APP_STORE_URL = '';
 // Numeric App Store ID (from App Store Connect). Adds the apple-itunes-app Smart App Banner meta when set.
