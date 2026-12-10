@@ -95,8 +95,7 @@ Every "Join the beta" / "Download" button comes from `src/config.ts`:
 
 Done in code; these steps need a person:
 
-- [ ] Ask GitHub Support to delete closed PRs #1 and #2 (they show private research) **before** making the repo public (#3).
-- [ ] Settings ▸ Pages ▸ Source: GitHub Actions; merge to `main` (#3).
+- [ ] Make the repo public, then Settings ▸ Pages ▸ Source: GitHub Actions; merge to `main` (#3). Closed PRs #1 and #2 still show the old private research in their commits; that's accepted, not worth a GitHub Support ticket.
 - [ ] Verify the domain, set DNS and turn on Enforce HTTPS (see Domain above, #4).
 - [ ] Create the public TestFlight link and set `TESTFLIGHT_URL`; then set the repo variable `REQUIRE_REAL_CTA=1` (#5).
 - [ ] Check every Console claim on `/cloudkit-console-alternative/` against the live CloudKit Console (#6).
