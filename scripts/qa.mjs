@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Visual and accessibility QA for the built site (mistico.dev#9). Not part of CI.
+// Visual and accessibility QA for the built site (mistico.dev#9). Runs in CI on pull requests (deploy.yml, "Run QA" step; qa-output/ is uploaded on failure).
 //
 // Serves dist/, then for every page × width × color scheme: checks for horizontal
 // scroll, images without alt, and console/CSP errors, and saves a screenshot.
@@ -72,6 +72,14 @@ for (const scheme of SCHEMES) {
       const noAlt = await page.$$eval('img:not([alt])', (els) => els.map((e) => e.getAttribute('src')));
       if (noAlt.length) fail(`${label}: images without alt: ${noAlt.join(', ')}`);
       if (errors.length) fail(`${label}: console errors: ${errors.join(' | ')}`);
+      // Scroll through the page so lazy images load (and fail loudly if they're broken) before the screenshot.
+      await page.evaluate(async () => {
+        for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight / 2) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 40)); }
+        scrollTo(0, 0);
+      });
+      await page.waitForLoadState('networkidle');
+      const broken = await page.$$eval('img', (els) => els.filter((e) => e.complete && e.naturalWidth === 0 && e.offsetParent !== null).map((e) => e.getAttribute('src')));
+      if (broken.length) fail(`${label}: images failed to load: ${broken.join(', ')}`);
       const name = `${path.replace(/\/$/, '').replace(/^\//, '').replace(/[/.]/g, '_') || 'home'}-${width}-${scheme}.png`;
       await page.screenshot({ path: join(OUT, name), fullPage: true });
       await page.close();
@@ -102,7 +110,7 @@ for (const scheme of SCHEMES) {
 }
 
 // Keyboard: every focusable element shows a visible focus indicator.
-for (const path of ['/', '/cloudkit-console-alternative/', '/support/']) {
+for (const path of PAGES) {
   const page = await browser.newPage();
   await page.goto(BASE + path, { waitUntil: 'networkidle' });
   const count = await page.$$eval('a[href], button, input, summary', (els) => els.filter((e) => e.offsetParent !== null).length);
