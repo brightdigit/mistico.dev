@@ -17,10 +17,12 @@ npm run dev          # http://localhost:4321
 npm run build        # static site in dist/
 npm run check        # links + JSON-LD, after a build
 npm run lighthouse   # Lighthouse CI budgets, after a build
-npm run qa           # screenshots at 4 widths × light/dark, demo, keyboard and overflow checks
+npm run qa           # screenshots at 4 widths × light/dark, demo, keyboard and overflow checks (Chromium)
+npm run qa -- --browser webkit   # or firefox; WebKit also runs an iPhone viewport
+npm run qa:all       # Chromium, Firefox and WebKit in turn
 ```
 
-`npm run qa` needs Playwright with Chromium (`npm i --no-save playwright`); it writes screenshots to `qa-output/`. CI runs it on every pull request (`.github/workflows/deploy.yml`).
+`npm run qa` needs Playwright and its browsers (`npm i --no-save playwright && npx playwright install chromium firefox webkit`); it writes screenshots to `qa-output/<browser>/`. CI runs it in all three browsers on every pull request (`.github/workflows/qa.yml`). On macOS, WebKit's keyboard check steps with Option-Tab, as Safari skips links on Tab by default.
 
 `npm run lighthouse` needs Chrome. Running as root (a container, say) needs `--collect.chromePath=/path/to/chrome` and `--no-sandbox` (`npx lhci autorun --collect.chromePath=… --collect.settings.chromeFlags=--no-sandbox`).
 
@@ -58,7 +60,7 @@ If you add a new screenshot, also add it to the page with `Shot.astro`.
 
 ## Press kit
 
-`npm run build` first runs `npm run generate:press-kit`, which zips the icons, the 2880px screenshots, the share image and a README into `public/press/mistico-press-kit.zip` (not committed) for `/press/`. Add `media/app-icon-1024.png` and `media/brightdigit-logo.svg` (or `.png`) and they're included.
+`npm run build` first runs `npm run generate:press-kit`, which zips the icons, the 2880px screenshots, the share image and a README into `public/press/mistico-press-kit.zip` (not committed) for `/press/`. It includes the 1024px icon from `media/icons/` (or `media/`, after `make assets`) and the BrightDigit logo from `media/brightdigit-logo{,-white}.{svg,png}`. `npm run generate:logo` re-renders the logo PNGs and copies them to `public/assets/press/` for the logo downloads on `/press/`.
 
 ## Deploy
 
@@ -95,13 +97,7 @@ Every "Join the beta" / "Download" button comes from `src/config.ts`:
 
 ## Before launch
 
-Done in code; these steps need a person:
+Everything in the Site launch milestone is done. Two checks are left once the site is deployed:
 
-- [ ] Make the repo public, then Settings ▸ Pages ▸ Source: GitHub Actions; merge to `main` (#3). Closed PRs #1 and #2 still show the old private research in their commits; that's accepted, not worth a GitHub Support ticket.
-- [ ] Verify the domain, set DNS and turn on Enforce HTTPS (see Domain above, #4).
-- [ ] Create the public TestFlight link and set `TESTFLIGHT_URL`; then set the repo variable `REQUIRE_REAL_CTA=1` (#5).
-- [ ] Check every Console claim on `/cloudkit-console-alternative/` against the live CloudKit Console (#6).
-- [ ] Check `/privacy/` and the support FAQ against the app, set up `support@mistico.dev`, and enter the privacy and support URLs in App Store Connect (#7).
-- [ ] Import the 1024px icon (see App assets above); add `media/brightdigit-logo.svg` for the press kit (#8, #13).
-- [ ] Add the site in Plausible (#11).
-- [ ] Check link previews in Slack/iMessage and Google's Rich Results Test once live (#8); run `npm run qa` on Safari/iOS devices by hand (#9).
+- [ ] Check link previews in Slack, iMessage and Mastodon, and Google's Rich Results Test, on the live pages (#8).
+- [ ] A quick VoiceOver pass in Safari: screenshot alt text and the demo's live region (#9). `npm run qa:all` covers the rest in Chromium, Firefox and WebKit.

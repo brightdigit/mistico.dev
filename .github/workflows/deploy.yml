@@ -1,7 +1,8 @@
 name: Build and deploy
 
 # Every PR (any base branch, so stacked PRs get checks) builds and checks the
-# site. Only a push to main deploys to GitHub Pages. Lighthouse lives in lighthouse.yml.
+# site. Only a push to main deploys to GitHub Pages. Lighthouse lives in lighthouse.yml,
+# browser QA in qa.yml.
 on:
   push:
     branches: [main]
@@ -49,24 +50,6 @@ jobs:
 
       - name: Validate JSON-LD
         run: npm run check:schema
-
-      # Visual and accessibility QA (scripts/qa.mjs) on pull requests only.
-      - name: Install Playwright Chromium
-        if: github.event_name == 'pull_request'
-        run: |
-          npm i --no-save --no-package-lock playwright
-          npx playwright install --with-deps chromium
-
-      - name: Run QA
-        if: github.event_name == 'pull_request'
-        run: npm run qa
-
-      - name: Upload QA output
-        if: failure() && github.event_name == 'pull_request'
-        uses: actions/upload-artifact@v7
-        with:
-          name: qa-output
-          path: qa-output/
 
       - name: Configure Pages
         if: github.ref == 'refs/heads/main'

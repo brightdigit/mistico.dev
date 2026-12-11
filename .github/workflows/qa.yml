@@ -1,0 +1,54 @@
+name: QA
+
+# Visual and accessibility QA (scripts/qa.mjs) in Chromium, Firefox and WebKit
+# (WebKit also runs an iPhone viewport, as a stand-in for iOS Safari).
+# Pull requests only (any base branch, so stacked PRs get checks).
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qa-${{ github.head_ref }}
+  cancel-in-progress: true
+
+jobs:
+  qa:
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+        env:
+          SHARP_IGNORE_GLOBAL_LIBVIPS: '1'
+
+      - name: Build site
+        run: npm run build
+
+      - name: Install Playwright ${{ matrix.browser }}
+        run: |
+          npm i --no-save --no-package-lock playwright
+          npx playwright install --with-deps ${{ matrix.browser }}
+
+      - name: Run QA
+        run: npm run qa -- --browser ${{ matrix.browser }}
+
+      - name: Upload QA output
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: qa-output-${{ matrix.browser }}
+          path: qa-output/${{ matrix.browser }}/
