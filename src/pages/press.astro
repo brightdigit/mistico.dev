@@ -91,6 +91,13 @@ const iconVariants =
         { src: '/assets/icon-512.png', label: 'On dark', tile: 'dark' as const },
       ];
 
+const logoDownloads = [
+  { href: '/assets/press/brightdigit-logo.svg', label: 'SVG', filename: 'brightdigit-logo.svg' },
+  { href: '/assets/press/brightdigit-logo.png', label: 'PNG', filename: 'brightdigit-logo.png' },
+  { href: '/assets/press/brightdigit-logo-white.svg', label: 'White SVG', filename: 'brightdigit-logo-white.svg' },
+  { href: '/assets/press/brightdigit-logo-white.png', label: 'White PNG', filename: 'brightdigit-logo-white.png' },
+];
+
 const facts: [string, string][] = [
   ['Platform', 'macOS'],
   ['Works with', 'Apple CloudKit: Public, Private and Shared databases'],
@@ -168,6 +175,29 @@ const description = `Press kit for ${APP_NAME}, the native Mac app for CloudKit:
           <p class="press-icon-usage">
             Please don't recolor, distort, or crop the icon. Full-resolution PNGs{composerVariants.length > 0 ? ' and all macOS Icon Composer appearances' : ''} are included in the press kit zip.
           </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="press-sec" aria-labelledby="logo">
+      <h2 id="logo">{COMPANY_NAME} logo</h2>
+      <p class="press-sub">The logo of the company behind {APP_NAME}. Dark for light backgrounds, white for dark ones.</p>
+      <div class="press-icon-row">
+        <div class="press-icon-card">
+          <div class="press-tile press-tile-light">
+            <img src="/assets/press/brightdigit-logo.png" width="200" height="51" loading="lazy" decoding="async" alt={`The ${COMPANY_NAME} logo.`} />
+          </div>
+          <p class="press-icon-lbl">Download</p>
+          <ul class="press-icon-links" aria-label={`Download the ${COMPANY_NAME} logo`}>
+            {logoDownloads.map((item) => (
+              <li>
+                <a href={item.href} download={item.filename}>
+                  <span class="sr-only">Download the {COMPANY_NAME} logo, </span>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

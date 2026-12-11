@@ -7,7 +7,7 @@
 //              plus the macOS renditions (light, dark, tinted) in media/app-icon-macos-*.png
 //   screenshots/  the 2880px originals from media/screenshots/, light and dark
 //   share/     the 1200×628 Open Graph image
-//   logo/      the BrightDigit logo, if media/brightdigit-logo.* exists
+//   logo/      the BrightDigit logo (dark and white), if media/brightdigit-logo*.* exists
 //   README.txt description, key facts and contact
 
 import { createWriteStream, existsSync, mkdirSync, readdirSync } from 'node:fs';
@@ -37,6 +37,7 @@ for (const name of readdirSync(join(ROOT, 'media', 'screenshots')).filter((n) =>
 }
 add('public/assets/og-image.png', 'share/mistico-share-1200x628.png');
 for (const ext of ['svg', 'png', 'pdf']) add(`media/brightdigit-logo.${ext}`, `logo/brightdigit-logo.${ext}`);
+for (const ext of ['svg', 'png']) add(`media/brightdigit-logo-white.${ext}`, `logo/brightdigit-logo-white.${ext}`);
 
 mkdirSync(OUT_DIR, { recursive: true });
 const output = createWriteStream(OUT);
